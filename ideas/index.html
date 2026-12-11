@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share an idea · Rise &amp; Shine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="An easy whiteboard where anyone can draw, write, type, or pick pictures to answer a question, then share it on a wall.">
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d2327; --muted:#4a555c; --line:#d6d9d6;
+  --brand:#0b6b6b; --brand-ink:#ffffff; --brand-soft:#e1f1ef; --accent:#b4521f; --accent-soft:#fbeee6;
+  --ok:#1f7a3a; --ok-soft:#e5f4ea; --warn:#8a5a00; --warn-soft:#fff4d6; --danger:#a1262b; --danger-soft:#fde8e8;
+  --focus:#1a5fd0; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  --radius:14px; --fs:1.0625rem; --rule:#c4d6e6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121617; --card:#1b2123; --ink:#eef2f1; --muted:#b5c0c0; --line:#33403f;
+    --brand:#4fc1b8; --brand-ink:#08201f; --brand-soft:#183331; --accent:#f0a073; --accent-soft:#3a271c;
+    --ok:#6fd18c; --ok-soft:#173424; --warn:#f2c55c; --warn-soft:#352b12; --danger:#ff8f93; --danger-soft:#3a1c1e;
+    --focus:#8fb6ff; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121617; --card:#1b2123; --ink:#eef2f1; --muted:#b5c0c0; --line:#33403f;
+  --brand:#4fc1b8; --brand-ink:#08201f; --brand-soft:#183331; --accent:#f0a073; --accent-soft:#3a271c;
+  --ok:#6fd18c; --ok-soft:#173424; --warn:#f2c55c; --warn-soft:#352b12; --danger:#ff8f93; --danger-soft:#3a1c1e;
+  --focus:#8fb6ff; --shadow:none;
+}
+:root[data-size="lg"]{--fs:1.25rem}
+:root[data-size="xl"]{--fs:1.45rem}
+*{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--brand);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:var(--brand-ink);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.topbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;padding:.75rem 0 .25rem}
+.seg{display:inline-flex;border:2px solid var(--brand);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--brand);font:inherit;font-weight:700;padding:.35rem .9rem;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.tbtn{display:inline-flex;align-items:center;gap:.35rem;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:.35rem .85rem;border-radius:999px;min-height:44px;cursor:pointer}
+main{padding:.75rem 0 2rem}
+main>*+*{margin-top:1rem}
+h1{font-size:1.75em;line-height:1.2;margin:.1em 0 .3em}
+h2{font-size:1.35em;line-height:1.25;margin:0 0 .5em}
+h3{font-size:1.12em;line-height:1.3;margin:0 0 .3em}
+p{margin:.5em 0}
+.lead{font-size:1.08em;color:var(--muted)}
+.kicker{margin:0;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-size:.85em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem}
+.prompt{border-top:6px solid var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:700;border-radius:12px;padding:.7rem 1.2rem;min-height:52px;cursor:pointer;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.small{min-height:48px;padding:.45rem .9rem;font-size:.95em}
+.btn.big{font-size:1.1em;min-height:60px;padding:.8rem 1.6rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{border-color:var(--danger);background:var(--danger);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.between{justify-content:space-between}
+.hint{color:var(--muted);margin:.2rem 0 .6rem}
+.note{border-left:5px solid var(--warn);background:var(--warn-soft);padding:.7rem 1rem;border-radius:10px}
+.good{border-left:5px solid var(--ok);background:var(--ok-soft);padding:.7rem 1rem;border-radius:10px}
+.bad{border-left:5px solid var(--danger);background:var(--danger-soft);padding:.7rem 1rem;border-radius:10px}
+.ico{font-size:1.25em;line-height:1}
+/* answer modes */
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+@media (max-width:430px){.modes{grid-template-columns:repeat(2,1fr)}}
+.mode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:76px;padding:.5rem;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.mode .ico{font-size:1.7em}
+.mode[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 2px var(--brand)}
+.panel{margin:.8rem 0 .6rem}
+.panel .lbl{font-weight:700;margin:0 0 .3rem}
+.swatches{display:flex;flex-wrap:wrap;gap:.45rem}
+.sw{width:52px;height:52px;border-radius:50%;border:3px solid var(--line);cursor:pointer;display:grid;place-items:center;padding:0;font-size:1.3em;color:#fff;font-weight:900}
+.sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
+.sw.light{color:#1d2327}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;min-height:52px;padding:.4rem .9rem;border:3px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.chip .dot{display:inline-block;border-radius:50%;background:currentColor}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.45rem}
+.pic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:92px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:.9em;cursor:pointer;padding:.35rem;text-align:center;line-height:1.2}
+.pic .em{font-size:2.1em;line-height:1.1}
+.pic:hover,.mode:hover,.chip:hover{border-color:var(--brand)}
+/* board */
+.boardwrap{position:relative;border:3px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;aspect-ratio:10/7}
+.boardwrap.lines{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(100%/7 - 2px),var(--rule) calc(100%/7 - 2px),var(--rule) calc(100%/7))}
+#board{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#board:focus-visible{outline:4px solid var(--focus);outline-offset:-4px}
+.empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#6b7378;font-size:1.05em;text-align:center;padding:1rem}
+#kcur{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid #1a5fd0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px #fff}
+#kcur.down{background:rgba(26,95,208,.35)}
+#kcur::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#1a5fd0;border-radius:50%}
+.under{margin-top:.6rem}
+details.kb summary{cursor:pointer;font-weight:600;color:var(--brand);min-height:44px;display:flex;align-items:center}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:12px;padding:.7rem .9rem}
+textarea{min-height:6.5em;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:var(--focus)}
+label.lbl{display:block;font-weight:700;font-size:1.08em;margin-top:1rem}
+.mic[aria-pressed="true"]{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.typed-hl{box-shadow:0 0 0 4px var(--brand-soft)}
+/* result + wall */
+#resImg{display:block;width:100%;max-width:640px;height:auto;border:2px solid var(--line);border-radius:12px;background:#fff;margin:.4rem 0 .8rem}
+.sharebox{border:2px solid var(--brand);background:var(--brand-soft);border-radius:var(--radius);padding:1rem;margin:.8rem 0}
+.hp{position:absolute;left:-9999px}
+.wallgrid{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}
+.post{border:2px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.post .img{background:#fff;aspect-ratio:10/7;display:grid;place-items:center;color:#6b7378;border-bottom:2px solid var(--line)}
+.post img{display:block;width:100%;height:100%;object-fit:contain}
+.post .body{padding:.6rem .8rem}
+.post .words{margin:0;font-size:1.05em;white-space:pre-wrap;overflow-wrap:anywhere}
+.post .who{margin:.3rem 0 0;color:var(--muted);font-size:.92em}
+.badge{display:inline-block;background:var(--warn-soft);color:var(--ink);border-radius:999px;padding:.05rem .6rem;font-size:.8em;font-weight:700}
+.asl{margin-top:.8rem}
+.asl .frame{position:relative;height:min(560px,75vh);max-width:460px;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.asl iframe,.asl video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.asl .vid{position:relative;aspect-ratio:16/9;max-width:560px;border-radius:12px;overflow:hidden;background:#000}
+.small{font-size:.92em}
+.privacy{color:var(--muted);font-size:.92em;text-align:center}
+
+/* ===== Refined look (same brand colors as the Colorado IDD Roadmap) ===== */
+:root{--radius:10px;--r-sm:8px;--line-strong:#b9bfbb;--dot:#e2e5e1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--line-strong:#4a5755}}
+:root[data-theme="dark"]{--line-strong:#4a5755}
+body{letter-spacing:-.003em}
+.wrap{max-width:900px}
+.topbar{padding:1rem 0 .4rem}
+.seg{border-width:1.5px;border-radius:var(--r-sm)}
+.seg button{font-weight:600;padding:.3rem 1rem}
+.tbtn{border-width:1.5px;border-radius:var(--r-sm);font-weight:600;color:var(--muted)}
+.tbtn:hover{border-color:var(--brand);color:var(--ink)}
+.card{border-radius:var(--radius);padding:1.5rem;box-shadow:0 1px 2px rgba(20,30,30,.04),0 8px 24px rgba(20,30,30,.04)}
+@media (max-width:520px){.card{padding:1.1rem}}
+.prompt{border-top:0;position:relative;overflow:hidden;padding-left:1.9rem}
+.prompt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--brand)}
+.kicker{font-size:.78em;letter-spacing:.14em;font-weight:700;display:flex;align-items:center;gap:.6rem}
+.kicker::after{content:"";flex:0 0 2.5rem;height:2px;background:var(--accent);opacity:.6}
+h1{font-size:clamp(1.6em,4.2vw,2.15em);letter-spacing:-.02em;line-height:1.15;margin:.35em 0 .35em;font-weight:750}
+h2{font-size:1.3em;letter-spacing:-.01em;font-weight:700}
+.lead{font-size:1.05em;max-width:42em}
+.ico{display:inline-flex;font-size:1.2em;line-height:1}
+.ico svg{display:block}
+.btn{border-radius:var(--r-sm);border-width:1.5px;font-weight:650;min-height:50px;letter-spacing:.005em}
+.btn.ghost{color:var(--ink);border-color:var(--line-strong);background:var(--card)}
+.btn.ghost .ico{color:var(--brand)}
+.btn.ghost:hover{border-color:var(--brand)}
+.btn:not(.ghost):not(.danger):hover{filter:brightness(1.08)}
+.btn.big{min-height:56px;padding:.75rem 1.7rem;font-size:1.05em}
+.note,.good,.bad{border-left-width:4px;border-radius:var(--r-sm)}
+/* modes: one clean segmented row */
+.modes{gap:0;border:1.5px solid var(--line-strong);border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
+.mode{flex-direction:row;gap:.55rem;min-height:58px;border:0;border-radius:0;font-weight:650;color:var(--muted);background:transparent}
+.mode+.mode{border-left:1.5px solid var(--line-strong)}
+@media (max-width:430px){.mode:nth-child(3){border-left:0}.mode:nth-child(n+3){border-top:1.5px solid var(--line-strong)}}
+.mode .ico{font-size:1.3em}
+.mode:hover{color:var(--ink);background:var(--bg)}
+.mode[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);box-shadow:none}
+.panel{margin:1.1rem 0 .9rem}
+.panel .lbl{font-size:.8em;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:.45rem}
+.sw{width:46px;height:46px;border-width:2px;border-color:rgba(0,0,0,.12);font-size:1.05em}
+.sw[aria-pressed="true"]{border-color:transparent;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+.chip{border-width:1.5px;border-radius:var(--r-sm);font-weight:600;min-height:48px;border-color:var(--line-strong)}
+.chip[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.chip .ico{color:var(--brand)}
+.pics{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.5rem}
+.pic{border-width:1.5px;border-radius:var(--r-sm);border-color:var(--line);background:var(--bg);font-weight:600;font-size:.88em;min-height:88px;color:var(--ink)}
+.pic .em{font-size:1.7em;margin-bottom:.2rem}
+.pic:hover{background:var(--card)}
+/* board */
+.boardwrap{border:1.5px solid var(--line-strong);border-radius:var(--radius);background-color:#fff;background-image:radial-gradient(var(--dot) 1.3px,transparent 1.4px);background-size:22px 22px;box-shadow:inset 0 1px 3px rgba(0,0,0,.04)}
+.boardwrap.lines{background-size:auto;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(100%/7 - 1.5px),var(--rule) calc(100%/7 - 1.5px),var(--rule) calc(100%/7))}
+.empty{color:#7a8287;font-size:1em;letter-spacing:.01em}
+#board:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+details.kb summary{font-weight:600;font-size:.95em}
+textarea,input[type=text]{border-width:1.5px;border-color:var(--line-strong);border-radius:var(--r-sm)}
+textarea:focus,input[type=text]:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 18%,transparent);outline:none}
+label.lbl{font-size:1.02em;margin-top:1.4rem}
+#resImg{border-width:1px;border-radius:var(--radius)}
+.sharebox{border-width:1.5px;border-color:var(--line);background:var(--bg);border-radius:var(--radius);padding:1.2rem}
+.post{border-width:1px;border-radius:var(--radius)}
+.post .img{border-bottom-width:1px}
+.privacy{font-size:.88em}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{
+  header,.skip,#answer,#wall,.privacy,.prompt,#result>*:not(#resImg){display:none!important}
+  body{background:#fff}#result{border:0;box-shadow:none;padding:0}#resImg{max-width:100%;border:0}
+}
+/* ===== Website look: white, Jost capitals, sharp outlined rectangles ===== */
+:root{--bg:#ffffff;--card:#ffffff;--ink:#1a1a1a;--muted:#555b5e;--line:#e4e4e0;--line-strong:#1a1a1a;--brand:#1a1a1a;--brand-ink:#ffffff;--brand-soft:#f4f4f2;--accent:#1a1a1a;--accent-soft:#f4f4f2;--focus:#1a1a1a;--radius:0px;--r-sm:0px;--rule:#d9d9d4;--dot:#e6e6e2;--shadow:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121212;--card:#181818;--ink:#f2f2f0;--muted:#b9b9b4;--line:#2c2c2a;--line-strong:#f2f2f0;--brand:#f2f2f0;--brand-ink:#121212;--brand-soft:#242424;--accent:#f2f2f0;--accent-soft:#242424;--focus:#f2f2f0}}
+:root[data-theme="dark"]{--bg:#121212;--card:#181818;--ink:#f2f2f0;--muted:#b9b9b4;--line:#2c2c2a;--line-strong:#f2f2f0;--brand:#f2f2f0;--brand-ink:#121212;--brand-soft:#242424;--accent:#f2f2f0;--accent-soft:#242424;--focus:#f2f2f0}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:400;letter-spacing:.01em}
+h2,h3,.kicker,.panel .lbl,label.lbl,.btn,.tbtn,.seg button,.mode,.chip,.pic,details.kb summary,.badge{font-family:Jost,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-weight:400}
+h2{font-size:1.25em}
+.kicker{color:var(--muted)}.kicker::after{background:var(--ink);opacity:1;height:1px}
+.card{border-radius:0;box-shadow:none;border:1px solid var(--line)}
+.prompt::before{width:2px;background:var(--ink)}
+.btn,.tbtn,.seg,.chip,.pic,.modes,textarea,input[type=text],.boardwrap,.note,.good,.bad,.sharebox,.post,#resImg,.asl .frame,.asl .vid,:focus-visible{border-radius:0!important}
+.btn{border:1px solid var(--line-strong);background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost .ico,.chip .ico{color:var(--ink)}
+.btn.ghost:hover,.tbtn:hover,.chip:hover,.pic:hover,.mode:hover{background:var(--brand-soft);border-color:var(--line-strong);filter:none}
+.btn:not(.ghost):not(.danger):hover{filter:none;opacity:.88}
+.tbtn,.seg,.chip,.pic{border:1px solid var(--line-strong)}
+.tbtn{color:var(--ink)}
+.seg button{color:var(--ink)}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"],.mode[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);box-shadow:none;border-color:var(--line-strong)}
+.modes{border:1px solid var(--line-strong)}
+.mode+.mode{border-left:1px solid var(--line-strong)}
+.pic{background:var(--card)}
+textarea,input[type=text]{border:1px solid var(--line-strong)}
+textarea:focus,input[type=text]:focus{box-shadow:none;outline:2px solid var(--ink);outline-offset:1px}
+.boardwrap{border:1px solid var(--line-strong);box-shadow:none}
+.note,.good,.bad{border-left-width:2px}
+.note{border-left-color:var(--ink);background:var(--brand-soft)}
+.sharebox{border:1px solid var(--line);background:var(--brand-soft)}
+.post{border:1px solid var(--line)}
+a{color:var(--ink)}
+body{font-family:Jost,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<a class="skip" href="#board" data-t="skip">Skip to the board</a>
+<div class="wrap">
+<header class="topbar">
+  <div class="seg" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="es" lang="es">Español</button>
+  </div>
+  <button type="button" class="tbtn" id="sizeBtn"><span class="ico" aria-hidden="true" data-icon="text"></span> <span id="sizeLbl"></span></button>
+</header>
+
+<main>
+<section class="card prompt" aria-labelledby="q">
+  <p class="kicker" data-t="kicker"></p>
+  <h1 id="q"></h1>
+  <p class="lead" id="helpText"></p>
+  <div class="row">
+    <button type="button" class="btn ghost small" id="readBtn"><span class="ico" aria-hidden="true" data-icon="speaker"></span> <span data-t="read"></span></button>
+    <button type="button" class="btn ghost small" id="aslBtn" aria-expanded="false" aria-controls="aslBox"><span class="ico" aria-hidden="true" data-icon="hand"></span> <span data-t="asl"></span></button>
+  </div>
+  <div id="aslBox" class="asl" hidden></div>
+</section>
+
+<section class="card" id="answer" aria-labelledby="ansH">
+  <h2 id="ansH" data-t="yourAnswer"></h2>
+  <div role="group" aria-labelledby="howH">
+    <p id="howH" class="hint" data-t="how"></p>
+    <div class="modes">
+      <button type="button" class="mode" data-mode="draw"><span class="ico" aria-hidden="true" data-icon="pencil"></span><span data-t="mDraw"></span></button>
+      <button type="button" class="mode" data-mode="write"><span class="ico" aria-hidden="true" data-icon="pen"></span><span data-t="mWrite"></span></button>
+      <button type="button" class="mode" data-mode="type"><span class="ico" aria-hidden="true" data-icon="keyboard"></span><span data-t="mType"></span></button>
+      <button type="button" class="mode" data-mode="pics" id="picsMode"><span class="ico" aria-hidden="true" data-icon="image"></span><span data-t="mPics"></span></button>
+    </div>
+  </div>
+
+  <div class="panel" id="p-draw">
+    <p class="lbl" id="colLbl" data-t="color"></p>
+    <div class="swatches" role="group" aria-labelledby="colLbl" id="colors"></div>
+    <p class="lbl" id="sizeLbl2" style="margin-top:.7rem" data-t="size"></p>
+    <div class="chips" role="group" aria-labelledby="sizeLbl2" id="sizes"></div>
+  </div>
+  <div class="panel" id="p-write" hidden>
+    <p class="hint" data-t="writeHint"></p>
+    <div class="chips" role="group" aria-label="Pen" id="pens"></div>
+  </div>
+  <div class="panel" id="p-type" hidden><p class="hint" data-t="typeHint"></p></div>
+  <div class="panel" id="p-pics" hidden>
+    <p class="hint" data-t="picsHint"></p>
+    <div class="pics" id="pics"></div>
+  </div>
+
+  <div class="boardwrap" id="boardwrap">
+    <canvas id="board" tabindex="0" role="img" aria-describedby="kbHelp"></canvas>
+    <div class="empty" id="emptyMsg" aria-hidden="true" data-t="emptyBoard"></div>
+    <div id="kcur" hidden></div>
+  </div>
+  <div class="row under">
+    <button type="button" class="btn ghost small" id="undoBtn"><span class="ico" aria-hidden="true" data-icon="undo"></span> <span data-t="undo"></span></button>
+    <button type="button" class="chip" id="eraserBtn" aria-pressed="false"><span class="ico" aria-hidden="true" data-icon="eraser"></span> <span data-t="eraser"></span></button>
+    <button type="button" class="btn ghost small" id="clearBtn"><span class="ico" aria-hidden="true" data-icon="trash"></span> <span data-t="clear"></span></button>
+  </div>
+  <div class="note" id="confirm" hidden role="alertdialog" aria-labelledby="confirmQ">
+    <p id="confirmQ" style="margin-top:0;font-weight:700" data-t="clearQ"></p>
+    <div class="row"><button type="button" class="btn danger small" id="clearYes" data-t="clearYes"></button><button type="button" class="btn ghost small" id="clearNo" data-t="clearNo"></button></div>
+  </div>
+  <details class="kb"><summary data-t="kbSum"></summary><p id="kbHelp" class="small" data-t="kbHelp"></p></details>
+
+  <label class="lbl" for="words" data-t="wordsLbl"></label>
+  <p class="hint" id="wordsHint" data-t="wordsHint"></p>
+  <textarea id="words" aria-describedby="wordsHint" maxlength="1000"></textarea>
+  <div class="row" style="margin-top:.5rem">
+    <button type="button" class="btn ghost small mic" id="micBtn" aria-pressed="false" hidden><span class="ico" aria-hidden="true" data-icon="mic"></span> <span id="micLbl"></span></button>
+  </div>
+  <div class="row" style="margin-top:1rem">
+    <button type="button" class="btn big" id="doneBtn"><span class="ico" aria-hidden="true" data-icon="check"></span> <span data-t="done"></span></button>
+  </div>
+  <p id="doneMsg" class="bad" hidden role="alert"></p>
+</section>
+
+<section class="card" id="result" hidden tabindex="-1" aria-labelledby="resH">
+  <h2 id="resH" data-t="resH"></h2>
+  <img id="resImg" alt="">
+  <div class="sharebox" id="shareBox">
+    <h3 data-t="shareH"></h3>
+    <p data-t="shareP"></p>
+    <p class="note" data-t="shareSafe"></p>
+    <label class="lbl" for="nm" data-t="nameLbl"></label>
+    <p class="hint" id="nmHint" data-t="nameHint"></p>
+    <input type="text" id="nm" maxlength="40" autocomplete="off" aria-describedby="nmHint">
+    <input type="text" class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row" style="margin-top:.8rem"><button type="button" class="btn" id="shareBtn"><span class="ico" aria-hidden="true" data-icon="send"></span> <span data-t="share"></span></button></div>
+    <p id="shareMsg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="row">
+    <a class="btn ghost small" id="saveLink" download="my-answer.png" href="#"><span class="ico" aria-hidden="true" data-icon="download"></span> <span data-t="save"></span></a>
+    <button type="button" class="btn ghost small" id="printBtn"><span class="ico" aria-hidden="true" data-icon="print"></span> <span data-t="print"></span></button>
+    <button type="button" class="btn ghost small" id="backBtn"><span class="ico" aria-hidden="true" data-icon="edit"></span> <span data-t="back"></span></button>
+    <button type="button" class="btn ghost small" id="newBtn"><span class="ico" aria-hidden="true" data-icon="plus"></span> <span data-t="newAns"></span></button>
+  </div>
+</section>
+
+<section class="card" id="wall" aria-labelledby="wallH">
+  <div class="row between">
+    <h2 id="wallH" style="margin:0" data-t="wallH"></h2>
+    <button type="button" class="btn ghost small" id="refreshBtn"><span class="ico" aria-hidden="true" data-icon="refresh"></span> <span data-t="refresh"></span></button>
+  </div>
+  <p class="hint" data-t="wallP"></p>
+  <p class="note" id="wallDemo" hidden data-t="demo"></p>
+  <p id="wallStatus" role="status" aria-live="polite"></p>
+  <ul class="wallgrid" id="wallList"></ul>
+</section>
+<p class="privacy" id="privacy"></p>
+</main>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   SETTINGS: change these to fit your page.
+   You can also change the question in the embed link, without editing
+   this file. See README.md.
+   ===================================================================== */
+var SETTINGS = {
+  // The question people answer. Plain words, short.
+  prompt: {
+    en: "What fun activities do you want to do?",
+    es: "¿Qué actividades divertidas quieres hacer?"
+  },
+  // The small line under the question.
+  help: {
+    en: "Draw it, write it, type it, or pick pictures. There are no wrong answers.",
+    es: "Dibújalo, escríbelo, tecléalo o elige dibujos. No hay respuestas incorrectas."
+  },
+  // Paste your Google Apps Script web app link here to turn on the real wall.
+  // Leave it "" and the wall runs in practice mode (only on that device).
+  wallUrl: "https://script.google.com/macros/s/AKfycbyZ3QnRhyy95ZeO7p18Akxd5gqzD7_i4pAmTdXYcyDCSUoT1s4f3dRFCxkTOtt_92TU/exec",
+  // true shows the wall and the "Share on the wall" box. false hides both.
+  wall: true,
+  // The "Pictures" choices. Change them to fit your question, or set
+  // pictures: false to hide the Pictures button.
+  pictures: true,
+  stickers: [
+    ["🏊","Swimming","Nadar"],["🎳","Bowling","Boliche"],["🎵","Music","Música"],
+    ["🎨","Art","Arte"],["🎬","Movies","Películas"],["⚽","Sports","Deportes"],
+    ["🍳","Cooking","Cocinar"],["🥾","Hiking","Caminatas"],["🎮","Video games","Videojuegos"],
+    ["💃","Dancing","Bailar"],["🌳","Park","Parque"],["👫","Friends","Amigos"],
+    ["🐶","Animals","Animales"],["📚","Reading","Leer"],["🛍️","Shopping","Ir de compras"],
+    ["🚲","Bike riding","Andar en bici"],["🎤","Singing","Cantar"],["🏕️","Camping","Acampar"],
+    ["🧩","Puzzles","Rompecabezas"],["✈️","Travel","Viajar"]
+  ],
+  // ASL button. "rylo" = free AI signer from Rylo (labeled as AI).
+  // To use a real ASL video instead, paste links in aslVideo (YouTube, Vimeo, or .mp4).
+  asl: "off",            // "off" hides the ASL button. "rylo" turns on a free AI signer.
+  aslVideo: { en: "", es: "" },
+  // Keep a visitor's unfinished answer on their device if they leave.
+  // Set false for shared tablets or kiosks.
+  remember: true,
+  // Name of this wall. Blank = made from the question. Use a new name to start a fresh wall.
+  board: ""
+};
+</script>
+<script>
+(function(){
+"use strict";
+var S = window.SETTINGS || {};
+var P; try { P = new URLSearchParams(location.search); } catch(e) { P = { get: function(){ return null; } }; }
+function flag(name, dflt){ var v = P.get(name); if (v === null) return dflt; return !(v === "0" || v === "off" || v === "false" || v === "no"); }
+
+var PROMPT = { en: P.get("q") || S.prompt.en, es: P.get("q_es") || (P.get("q") ? "" : S.prompt.es) };
+var HELP = { en: P.get("help") || S.help.en, es: P.get("help_es") || (P.get("help") ? "" : S.help.es) };
+var SHOW_PICS = flag("pictures", S.pictures !== false) && S.stickers && S.stickers.length > 0;
+var SHOW_WALL = flag("wall", S.wall !== false);
+var ASL = flag("asl", S.asl !== "off") ? "rylo" : "off";
+var REMEMBER = flag("remember", S.remember !== false);
+var WALL_URL = S.wallUrl || "";
+var DEMO = !WALL_URL || P.get("demo") === "1";
+function slug(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "wall"; }
+var BOARD = slug(P.get("board") || S.board || PROMPT.en);
+
+var T = {
+ en:{skip:"Skip to the board",kicker:"Question",read:"Read it to me",stop:"Stop reading",asl:"ASL",yourAnswer:"Your answer",
+  how:"How do you want to answer? Pick one. You can use more than one.",mDraw:"Draw",mWrite:"Write",mType:"Type",mPics:"Pictures",
+  color:"Color",size:"Size",thin:"Thin",medium:"Medium",thick:"Thick",
+  writeHint:"Write with your finger, a pen, or a mouse. The lines help you write straight.",pen:"Pen",
+  typeHint:"Type in the box under the board.",picsHint:"Tap a picture to put it on the board.",
+  emptyBoard:"Draw or write here",undo:"Undo",eraser:"Eraser",clear:"Start over",
+  clearQ:"Erase everything and start over?",clearYes:"Yes, erase it",clearNo:"No, keep it",
+  kbSum:"How to draw with a keyboard",
+  kbHelp:"Tab to the board. Arrow keys move the pen. Press Space to put the pen down and draw. Press Space again to lift it. Hold Shift to move faster. Press Ctrl+Z to undo.",
+  wordsLbl:"Type your answer",wordsHint:"You can skip this if you drew or picked pictures.",
+  talk:"Talk to type",listening:"Listening. Tap to stop.",
+  done:"I'm done",needSomething:"Add something first. You can draw, write, type, or pick a picture.",
+  resH:"Here is your answer",shareH:"Share it on the wall?",
+  shareP:"Other people who visit this page can see the wall. We check every answer before it goes on the wall.",
+  shareSafe:"Keep it safe: do not put your last name, address, phone number, or email.",
+  nameLbl:"Name to show (you can skip this)",nameHint:"First name or a nickname",share:"Share on the wall",
+  sending:"Sending…",sent:"Thank you! We got your answer. It will show on the wall after we check it.",
+  sentDemo:"Done! Practice mode: it is on the wall on this device only.",sendFail:"Sorry, it did not send. Check your internet and try again.",
+  already:"You already shared this answer.",
+  save:"Save picture",print:"Print",back:"Keep working",newAns:"Start a new answer",
+  wallH:"The wall",wallP:"See what other people said.",refresh:"Refresh",
+  demo:"Practice mode. The wall is not connected yet, so answers are only saved on this device.",
+  loading:"Loading the wall…",wallEmpty:"No answers on the wall yet. Be the first!",wallFail:"The wall did not load. Try Refresh.",
+  wallCount:"{n} answers on the wall.",wallCount1:"1 answer on the wall.",by:"From",anon:"Someone",picOf:"Picture",picLoad:"Loading picture…",
+  practice:"Practice",
+  privacyDemo:"Your answer stays on this device unless you share it.",
+  privacyLive:"Your answer stays on this device unless you tap Share on the wall.",
+  textSize:"Text size",tsN:"Normal",tsL:"Big",tsX:"Biggest",
+  boardEmpty:"Drawing board. It is empty.",boardHas:"Drawing board. It has {s} drawn lines.",boardHas1:"Drawing board. It has 1 drawn line.",boardPics:"Pictures on the board: {p}.",
+  andDrawing:"and a drawing",drawing:"A drawing",
+  undone:"Undone.",nothingUndo:"Nothing to undo.",cleared:"The board is empty now.",added:"{p} added to the board.",
+  penDown:"Pen down. Move with arrow keys to draw.",penUp:"Pen up.",eraserOn:"Eraser on.",eraserOff:"Eraser off.",
+  restored:"We brought back your answer from last time.",
+  aslAI:"AI signer from Rylo. It is a computer, not a person. Not checked by a Deaf reviewer.",aslCredit:"Rylo terms",aslOpen:"Open in a new tab",
+  modeNow:"{m} is on.",colorNames:{}},
+ es:{skip:"Ir a la pizarra",kicker:"Pregunta",read:"Léemelo",stop:"Parar",asl:"ASL",yourAnswer:"Tu respuesta",
+  how:"¿Cómo quieres responder? Elige uno. Puedes usar más de uno.",mDraw:"Dibujar",mWrite:"Escribir",mType:"Teclear",mPics:"Dibujos",
+  color:"Color",size:"Tamaño",thin:"Delgado",medium:"Mediano",thick:"Grueso",
+  writeHint:"Escribe con el dedo, un lápiz o el ratón. Las líneas te ayudan a escribir derecho.",pen:"Lápiz",
+  typeHint:"Escribe en el cuadro debajo de la pizarra.",picsHint:"Toca un dibujo para ponerlo en la pizarra.",
+  emptyBoard:"Dibuja o escribe aquí",undo:"Deshacer",eraser:"Borrador",clear:"Empezar de nuevo",
+  clearQ:"¿Borrar todo y empezar de nuevo?",clearYes:"Sí, bórralo",clearNo:"No, déjalo",
+  kbSum:"Cómo dibujar con el teclado",
+  kbHelp:"Usa Tab para llegar a la pizarra. Las flechas mueven el lápiz. Presiona Espacio para bajar el lápiz y dibujar. Presiona Espacio otra vez para levantarlo. Mantén Shift para moverte más rápido. Presiona Ctrl+Z para deshacer.",
+  wordsLbl:"Escribe tu respuesta",wordsHint:"Puedes saltar esto si dibujaste o elegiste dibujos.",
+  talk:"Habla para escribir",listening:"Escuchando. Toca para parar.",
+  done:"Terminé",needSomething:"Primero agrega algo. Puedes dibujar, escribir, teclear o elegir un dibujo.",
+  resH:"Aquí está tu respuesta",shareH:"¿Compartirla en el muro?",
+  shareP:"Otras personas que visitan esta página pueden ver el muro. Revisamos cada respuesta antes de ponerla en el muro.",
+  shareSafe:"Cuídate: no pongas tu apellido, dirección, teléfono ni correo.",
+  nameLbl:"Nombre para mostrar (puedes saltar esto)",nameHint:"Tu primer nombre o un apodo",share:"Compartir en el muro",
+  sending:"Enviando…",sent:"¡Gracias! Recibimos tu respuesta. Saldrá en el muro después de que la revisemos.",
+  sentDemo:"¡Listo! Modo de práctica: está en el muro solo en este aparato.",sendFail:"Lo sentimos, no se envió. Revisa tu internet e inténtalo otra vez.",
+  already:"Ya compartiste esta respuesta.",
+  save:"Guardar imagen",print:"Imprimir",back:"Seguir trabajando",newAns:"Empezar otra respuesta",
+  wallH:"El muro",wallP:"Mira lo que dijeron otras personas.",refresh:"Actualizar",
+  demo:"Modo de práctica. El muro todavía no está conectado, así que las respuestas solo se guardan en este aparato.",
+  loading:"Cargando el muro…",wallEmpty:"Todavía no hay respuestas en el muro. ¡Sé la primera persona!",wallFail:"El muro no cargó. Toca Actualizar.",
+  wallCount:"{n} respuestas en el muro.",wallCount1:"1 respuesta en el muro.",by:"De",anon:"Alguien",picOf:"Dibujo",picLoad:"Cargando dibujo…",
+  practice:"Práctica",
+  privacyDemo:"Tu respuesta se queda en este aparato a menos que la compartas.",
+  privacyLive:"Tu respuesta se queda en este aparato a menos que toques Compartir en el muro.",
+  textSize:"Tamaño de letra",tsN:"Normal",tsL:"Grande",tsX:"Más grande",
+  boardEmpty:"Pizarra para dibujar. Está vacía.",boardHas:"Pizarra para dibujar. Tiene {s} trazos.",boardHas1:"Pizarra para dibujar. Tiene 1 trazo.",boardPics:"Dibujos en la pizarra: {p}.",
+  andDrawing:"y un dibujo",drawing:"Un dibujo",
+  undone:"Deshecho.",nothingUndo:"No hay nada que deshacer.",cleared:"La pizarra está vacía.",added:"Se agregó {p} a la pizarra.",
+  penDown:"Lápiz abajo. Muévelo con las flechas para dibujar.",penUp:"Lápiz arriba.",eraserOn:"Borrador activado.",eraserOff:"Borrador desactivado.",
+  restored:"Recuperamos tu respuesta de la última vez.",
+  aslAI:"Intérprete de IA de Rylo. Es una computadora, no una persona. No lo revisó una persona sorda.",aslCredit:"Términos de Rylo",aslOpen:"Abrir en otra pestaña",
+  modeNow:"{m} activado.",colorNames:{}}
+};
+var COLORS = [
+  ["#1d2327","Black","Negro"],["#0b6b6b","Teal","Verde azulado"],["#1f3a68","Navy","Azul marino"],["#2f6fb5","Blue","Azul"],
+  ["#b4521f","Rust","Óxido"],["#a1262b","Red","Rojo"],["#d4a22c","Gold","Dorado",1],["#2f6b3a","Green","Verde"],
+  ["#5e3a6e","Plum","Ciruela"],["#6b737a","Gray","Gris"]
+];
+var SIZES = [[6,"thin",12],[14,"medium",20],[28,"thick",30]];
+var PENS = [["#1d2327","Black","Negro"],["#1f3a68","Navy","Azul marino"]];
+var W = 1000, H = 700;
+var FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+var EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+
+var ICONS = {
+  speaker:'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+  pencil:'<path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  pen:'<path d="M3 20c3-1 5-4 7-4s1.5 3 4 3 3-2 7-2"/><path d="M15.5 3.5a2.1 2.1 0 0 1 3 3L11 14l-4 1 1-4Z"/>',
+  keyboard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M7 16h10"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  eraser:'<path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L11 21"/><path d="M22 21H7M5 11l9 9"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  refresh:'<path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
+  text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>'
+};
+document.querySelectorAll("[data-icon]").forEach(function(el){ el.innerHTML = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + (ICONS[el.getAttribute("data-icon")] || "") + '</svg>'; });
+var lang = (P.get("lang") === "es") ? "es" : "en";
+var st = { mode:"draw", color:COLORS[0][0], size:14, pen:PENS[0][0], eraser:false };
+var items = [], cur = null, activeId = null, shared = false;
+var kx = 500, ky = 350, kDown = false;
+var $ = function(id){ return document.getElementById(id); };
+var board = $("board"), ctx = board.getContext("2d"), base = document.createElement("canvas"), bctx = base.getContext("2d");
+var k = 1, dpr = 1;
+
+function t(key, vars){ var s = (T[lang][key] != null) ? T[lang][key] : T.en[key]; if (vars) for (var v in vars) s = s.replace("{"+v+"}", vars[v]); return s; }
+function say(msg){ var l = $("live"); l.textContent = ""; setTimeout(function(){ l.textContent = msg; }, 50); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function prompt(){ return PROMPT[lang] || PROMPT.en; }
+function store(key, val){ try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || "null"); if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch(e) { return null; } }
+function stickerLabel(it){ for (var i=0;i<S.stickers.length;i++) if (S.stickers[i][0] === it.k) return S.stickers[i][lang === "es" ? 2 : 1] || S.stickers[i][1]; return it.l || ""; }
+
+/* ---------- language + text ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.getAttribute("data-t")); });
+  document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+  $("q").textContent = prompt();
+  $("helpText").textContent = HELP[lang] || HELP.en;
+  document.title = prompt();
+  $("micLbl").textContent = rec ? t("listening") : t("talk");
+  $("privacy").textContent = DEMO ? t("privacyDemo") : t("privacyLive");
+  $("pens").setAttribute("aria-label", t("pen"));
+  buildTools(); sizeLabel(); describe(); paint();
+  if (!$("aslBox").hidden) showASL();
+  if (!$("result").hidden) buildResult();
+  if (SHOW_WALL) renderWall(lastPosts);
+}
+
+function buildTools(){
+  $("colors").innerHTML = COLORS.map(function(c){
+    var on = !st.eraser && st.color === c[0];
+    return '<button type="button" class="sw'+(c[3]?' light':'')+'" style="background:'+c[0]+'" data-color="'+c[0]+'" aria-pressed="'+on+'" aria-label="'+esc(c[lang==="es"?2:1])+'" title="'+esc(c[lang==="es"?2:1])+'">'+(on?'✓':'')+'</button>';
+  }).join("");
+  $("sizes").innerHTML = SIZES.map(function(s){
+    return '<button type="button" class="chip" data-size="'+s[0]+'" aria-pressed="'+(st.size===s[0])+'"><span class="dot" aria-hidden="true" style="width:'+s[2]+'px;height:'+s[2]+'px"></span>'+esc(t(s[1]))+'</button>';
+  }).join("");
+  $("pens").innerHTML = PENS.map(function(p){
+    return '<button type="button" class="chip" data-pen="'+p[0]+'" aria-pressed="'+(!st.eraser && st.pen===p[0])+'"><span class="dot" aria-hidden="true" style="width:18px;height:18px;color:'+p[0]+'"></span>'+esc(p[lang==="es"?2:1])+'</button>';
+  }).join("");
+  if (SHOW_PICS) $("pics").innerHTML = S.stickers.map(function(s, i){
+    return '<button type="button" class="pic" data-pic="'+i+'"><span class="em" aria-hidden="true">'+s[0]+'</span><span>'+esc(s[lang==="es"?2:1] || s[1])+'</span></button>';
+  }).join("");
+  $("eraserBtn").setAttribute("aria-pressed", String(st.eraser));
+}
+
+/* ---------- modes ---------- */
+function setMode(m, quiet){
+  st.mode = m;
+  if (m !== "draw" && m !== "write") st.eraser = false;
+  document.querySelectorAll(".mode").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
+  ["draw","write","type","pics"].forEach(function(id){ $("p-"+id).hidden = id !== m; });
+  $("boardwrap").classList.toggle("lines", m === "write");
+  buildTools();
+  if (!quiet) say(t("modeNow", { m: t({draw:"mDraw",write:"mWrite",type:"mType",pics:"mPics"}[m]) }));
+  if (m === "type") { var w = $("words"); w.classList.add("typed-hl"); w.focus(); w.scrollIntoView({ block:"center", behavior:"smooth" }); setTimeout(function(){ w.classList.remove("typed-hl"); }, 1500); }
+}
+
+/* ---------- drawing ---------- */
+function resize(){
+  var r = board.getBoundingClientRect(); if (!r.width) return;
+  dpr = Math.min(window.devicePixelRatio || 1, 3);
+  board.width = base.width = Math.round(r.width * dpr);
+  board.height = base.height = Math.round(r.width * 0.7 * dpr);
+  k = board.width / W;
+  rebuild(); paint();
+}
+function drawItem(c, it, s){
+  c.save();
+  if (it.t === "s"){
+    c.globalCompositeOperation = it.e ? "destination-out" : "source-over";
+    c.strokeStyle = c.fillStyle = it.e ? "#000" : it.c;
+    c.lineWidth = it.w * s; c.lineCap = "round"; c.lineJoin = "round";
+    var p = it.p;
+    if (p.length === 1){ c.beginPath(); c.arc(p[0][0]*s, p[0][1]*s, it.w*s/2, 0, Math.PI*2); c.fill(); }
+    else {
+      c.beginPath(); c.moveTo(p[0][0]*s, p[0][1]*s);
+      for (var i=1; i<p.length-1; i++){ var mx=(p[i][0]+p[i+1][0])/2, my=(p[i][1]+p[i+1][1])/2; c.quadraticCurveTo(p[i][0]*s, p[i][1]*s, mx*s, my*s); }
+      c.lineTo(p[p.length-1][0]*s, p[p.length-1][1]*s); c.stroke();
+    }
+  } else if (it.t === "p"){
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = Math.round(100*s)+"px "+EMOJI; c.fillStyle = "#1d2327";
+    c.fillText(it.k, it.x*s, it.y*s);
+    c.font = "700 "+Math.round(28*s)+"px "+FONT;
+    c.lineWidth = 6*s; c.strokeStyle = "#fff"; c.lineJoin = "round";
+    var lbl = stickerLabel(it);
+    c.strokeText(lbl, it.x*s, (it.y+78)*s); c.fillText(lbl, it.x*s, (it.y+78)*s);
+  }
+  c.restore();
+}
+function rebuild(){ bctx.setTransform(1,0,0,1,0,0); bctx.clearRect(0,0,base.width,base.height); items.forEach(function(it){ drawItem(bctx, it, k); }); }
+function paint(){
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,board.width,board.height);
+  if (stickersRelabel){ rebuild(); stickersRelabel = false; }
+  ctx.drawImage(base, 0, 0);
+  if (cur) drawItem(ctx, cur, k);
+  $("emptyMsg").hidden = items.length > 0 || !!cur;
+}
+var stickersRelabel = false;
+function newStroke(){
+  var write = st.mode === "write";
+  return { t:"s", c: write ? st.pen : st.color, w: st.eraser ? (write ? 24 : Math.max(st.size*2, 30)) : (write ? 5 : st.size), e: st.eraser, p: [] };
+}
+function addPt(x, y){
+  x = Math.max(0, Math.min(W, x)); y = Math.max(0, Math.min(H, y));
+  var p = cur.p, l = p[p.length-1];
+  if (l && Math.abs(l[0]-x) < 1.2 && Math.abs(l[1]-y) < 1.2) return;
+  p.push([Math.round(x*10)/10, Math.round(y*10)/10]);
+}
+function evPt(e){ var r = board.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+function commit(){ if (cur && cur.p.length) { items.push(cur); drawItem(bctx, cur, k); changed(); } cur = null; paint(); }
+function changed(){ shared = false; describe(); save(); $("doneMsg").hidden = true; }
+
+board.addEventListener("pointerdown", function(e){
+  if (cur || (e.pointerType === "mouse" && e.button !== 0)) return;
+  if (st.mode !== "draw" && st.mode !== "write") setMode("draw", true);
+  try { board.setPointerCapture(e.pointerId); } catch(_) {}
+  activeId = e.pointerId; cur = newStroke(); var p = evPt(e); addPt(p[0], p[1]); paint(); e.preventDefault();
+});
+board.addEventListener("pointermove", function(e){
+  if (e.pointerId !== activeId || !cur) return;
+  var list = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!list.length) list = [e];
+  list.forEach(function(ev){ var p = evPt(ev); addPt(p[0], p[1]); });
+  paint(); e.preventDefault();
+});
+function endPtr(e){ if (e.pointerId !== activeId) return; activeId = null; commit(); }
+board.addEventListener("pointerup", endPtr);
+board.addEventListener("pointercancel", endPtr);
+board.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+/* keyboard drawing */
+function moveCur(){ var c = $("kcur"); c.style.left = (kx/W*100)+"%"; c.style.top = (ky/H*100)+"%"; c.classList.toggle("down", kDown); }
+board.addEventListener("focus", function(){ var fv = false; try { fv = board.matches(":focus-visible"); } catch(_) { fv = true; } if (fv) { $("kcur").hidden = false; moveCur(); } });
+board.addEventListener("blur", function(){ $("kcur").hidden = true; if (kDown){ kDown = false; commit(); } });
+board.addEventListener("pointerdown", function(){ $("kcur").hidden = true; });
+board.addEventListener("keydown", function(e){
+  var step = e.shiftKey ? 60 : 20, dx = 0, dy = 0;
+  if (e.key === "ArrowLeft") dx = -step; else if (e.key === "ArrowRight") dx = step;
+  else if (e.key === "ArrowUp") dy = -step; else if (e.key === "ArrowDown") dy = step;
+  else if (e.key === " " || e.key === "Enter"){
+    e.preventDefault(); $("kcur").hidden = false;
+    if (!kDown){ if (st.mode !== "draw" && st.mode !== "write") setMode("draw", true); kDown = true; cur = newStroke(); addPt(kx, ky); paint(); say(t("penDown")); }
+    else { kDown = false; commit(); say(t("penUp")); }
+    moveCur(); return;
+  } else if (e.key === "Escape" && kDown){ kDown = false; commit(); say(t("penUp")); moveCur(); return; }
+  else return;
+  e.preventDefault(); $("kcur").hidden = false;
+  kx = Math.max(0, Math.min(W, kx+dx)); ky = Math.max(0, Math.min(H, ky+dy));
+  if (kDown && cur){ addPt(kx, ky); paint(); }
+  moveCur();
+});
+
+/* pictures */
+function addSticker(i){
+  var s = S.stickers[i]; if (!s) return;
+  var n = items.filter(function(it){ return it.t === "p"; }).length, slot = n % 15, cyc = Math.floor(n/15);
+  var it = { t:"p", k:s[0], l:s[1], x: 100 + (slot%5)*200 + cyc*22, y: 100 + Math.floor(slot/5)*230 + cyc*22 };
+  items.push(it); drawItem(bctx, it, k); paint(); changed();
+  say(t("added", { p: s[lang==="es"?2:1] || s[1] }));
+}
+
+/* undo / clear */
+function undo(){
+  if (cur) { cur = null; kDown = false; moveCur(); paint(); return; }
+  if (!items.length) { say(t("nothingUndo")); return; }
+  items.pop(); rebuild(); paint(); changed(); say(t("undone"));
+}
+function describe(){
+  var strokes = items.filter(function(i){ return i.t === "s" && !i.e; }).length;
+  var pics = items.filter(function(i){ return i.t === "p"; }).map(stickerLabel);
+  var d = !items.length ? t("boardEmpty") : (strokes === 1 ? t("boardHas1") : t("boardHas", { s: strokes }));
+  if (pics.length) d += " " + t("boardPics", { p: pics.join(", ") });
+  board.setAttribute("aria-label", d);
+}
+
+/* ---------- remember on this device ---------- */
+var saveTimer;
+function save(){ if (!REMEMBER) return; clearTimeout(saveTimer); saveTimer = setTimeout(function(){ store("idd-wb:"+BOARD, (items.length || $("words").value) ? { items: items, words: $("words").value } : null); }, 300); }
+function restore(){
+  if (!REMEMBER) return;
+  var d = store("idd-wb:"+BOARD);
+  if (d && (d.items && d.items.length || d.words)) { items = Array.isArray(d.items) ? d.items : []; $("words").value = d.words || ""; setTimeout(function(){ say(t("restored")); }, 800); }
+}
+
+/* ---------- finished answer ---------- */
+function boardImage(scale, bg){
+  var c = document.createElement("canvas"); c.width = Math.round(W*scale); c.height = Math.round(H*scale);
+  var x = c.getContext("2d"); items.forEach(function(it){ drawItem(x, it, scale); });
+  if (!bg) return c;
+  var o = document.createElement("canvas"); o.width = c.width; o.height = c.height;
+  var ox = o.getContext("2d"); ox.fillStyle = "#fff"; ox.fillRect(0,0,o.width,o.height); ox.drawImage(c,0,0); return o;
+}
+function wrapText(x, text, maxW){
+  var out = [];
+  String(text).split(/\n/).forEach(function(par){
+    var words = par.split(/\s+/), line = "";
+    words.forEach(function(w){
+      var test = line ? line + " " + w : w;
+      if (x.measureText(test).width > maxW && line){ out.push(line); line = w; } else line = test;
+      while (x.measureText(line).width > maxW && line.length > 1){ var cut = line.length - 1; while (cut > 1 && x.measureText(line.slice(0,cut)).width > maxW) cut--; out.push(line.slice(0,cut)); line = line.slice(cut); }
+    });
+    out.push(line);
+  });
+  return out;
+}
+function hasDrawing(){ return items.length > 0; }
+function altText(){
+  var words = $("words").value.trim(), pics = items.filter(function(i){ return i.t === "p"; }).map(stickerLabel);
+  var strokes = items.some(function(i){ return i.t === "s" && !i.e; });
+  var parts = [];
+  if (pics.length) parts.push(t("picOf") + ": " + pics.join(", ") + (strokes ? " " + t("andDrawing") : ""));
+  else if (strokes) parts.push(t("drawing"));
+  return parts.join(". ");
+}
+function answerImage(){
+  var Wd = 1200, pad = 48, bw = Wd - pad*2, bh = Math.round(bw*0.7);
+  var c = document.createElement("canvas"), x = c.getContext("2d");
+  x.font = "700 46px "+FONT; var ql = wrapText(x, prompt(), bw);
+  var words = $("words").value.trim();
+  x.font = "400 36px "+FONT; var wl = words ? wrapText(x, words, bw) : [];
+  var h = pad + ql.length*58 + 20 + (hasDrawing() ? bh + 24 : 0) + (wl.length ? wl.length*50 + 10 : 0) + pad;
+  c.width = Wd; c.height = h; x = c.getContext("2d");
+  x.fillStyle = "#ffffff"; x.fillRect(0,0,Wd,h);
+  x.fillStyle = "#1a1a1a"; x.fillRect(0,0,Wd,12);
+  var y = pad + 8; x.fillStyle = "#1d2327"; x.textBaseline = "top";
+  x.font = "700 46px "+FONT; ql.forEach(function(l){ x.fillText(l, pad, y); y += 58; }); y += 20;
+  if (hasDrawing()){ x.strokeStyle = "#d6d9d6"; x.lineWidth = 3; x.strokeRect(pad, y, bw, bh); x.drawImage(boardImage(bw/W), pad, y, bw, bh); y += bh + 24; }
+  x.font = "400 36px "+FONT; x.fillStyle = "#1d2327"; wl.forEach(function(l){ x.fillText(l, pad, y); y += 50; });
+  return c;
+}
+function buildResult(){
+  var c = answerImage(), url = c.toDataURL("image/png");
+  $("resImg").src = url;
+  var alt = [prompt(), $("words").value.trim(), altText()].filter(Boolean).map(function(x){ return /[.!?]$/.test(x) ? x : x + "."; }).join(" ");
+  $("resImg").alt = alt;
+  $("saveLink").href = url;
+}
+function done(){
+  if (cur) commit();
+  if (!items.length && !$("words").value.trim()){ var m = $("doneMsg"); m.textContent = t("needSomething"); m.hidden = false; return; }
+  buildResult();
+  $("shareBox").hidden = !SHOW_WALL;
+  $("shareMsg").textContent = ""; $("shareMsg").className = "";
+  $("shareBtn").disabled = false;
+  $("answer").hidden = true; $("result").hidden = false; $("result").focus(); $("result").scrollIntoView({ block:"start" });
+}
+function backToWork(){ $("result").hidden = true; $("answer").hidden = false; $("doneBtn").focus(); }
+function newAnswer(){ items = []; cur = null; $("words").value = ""; $("nm").value = ""; rebuild(); paint(); changed(); store("idd-wb:"+BOARD, null); backToWork(); board.focus(); }
+
+/* ---------- the wall ---------- */
+var lastPosts = null;
+function demoPosts(){ return store("idd-wb-demo:"+BOARD) || []; }
+function loadWall(){
+  if (!SHOW_WALL) return;
+  $("wallStatus").textContent = t("loading");
+  if (DEMO){ renderWall(demoPosts()); return; }
+  fetch(WALL_URL + "?action=list&board=" + encodeURIComponent(BOARD), { cache:"no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (!d || !d.ok) throw new Error("bad"); renderWall(d.posts || []); })
+    .catch(function(){ $("wallStatus").textContent = t("wallFail"); });
+}
+function fmtDate(s){ try { return new Date(s).toLocaleDateString(lang === "es" ? "es-US" : "en-US", { month:"short", day:"numeric", year:"numeric" }); } catch(e){ return ""; } }
+var imgCache = {};
+function renderWall(posts){
+  if (!posts) return;
+  lastPosts = posts;
+  $("wallStatus").textContent = !posts.length ? t("wallEmpty") : (posts.length === 1 ? t("wallCount1") : t("wallCount", { n: posts.length }));
+  $("wallList").innerHTML = posts.map(function(p){
+    var img = "";
+    if (p.image || p.hasImage){
+      var src = p.image || imgCache[p.id] || "";
+      img = '<div class="img">' + (src ? '<img src="'+esc(src)+'" alt="'+esc(p.alt || t("drawing"))+'">' : '<span class="ph" data-id="'+esc(p.id)+'" data-alt="'+esc(p.alt || t("drawing"))+'">'+esc(t("picLoad"))+'</span>') + '</div>';
+    }
+    return '<li class="post">' + img + '<div class="body">' +
+      (p.text ? '<p class="words">'+esc(p.text)+'</p>' : '') +
+      '<p class="who">'+esc(t("by"))+' '+esc(p.name || t("anon"))+(p.date ? ' · '+esc(fmtDate(p.date)) : '')+(p.demo ? ' <span class="badge">'+esc(t("practice"))+'</span>' : '')+'</p>' +
+      '</div></li>';
+  }).join("");
+  lazyImages();
+}
+var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ io.unobserve(e.target); fetchImg(e.target); } }); }, { rootMargin:"300px" }) : null;
+function lazyImages(){ document.querySelectorAll("#wallList .ph").forEach(function(el){ if (io) io.observe(el); else fetchImg(el); }); }
+function fetchImg(el){
+  var id = el.getAttribute("data-id");
+  fetch(WALL_URL + "?action=img&id=" + encodeURIComponent(id))
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (!d || !d.ok || !/^data:image\/(png|jpeg);base64,/.test(d.data)) throw 0; imgCache[id] = d.data; var im = new Image(); im.alt = el.getAttribute("data-alt"); im.src = d.data; el.replaceWith(im); })
+    .catch(function(){ el.textContent = ""; });
+}
+function share(){
+  if (shared){ $("shareMsg").textContent = t("already"); return; }
+  var btn = $("shareBtn"), msg = $("shareMsg");
+  var post = { board: BOARD, name: $("nm").value.trim().slice(0,40), text: $("words").value.trim().slice(0,1000), alt: altText(), lang: lang,
+               image: hasDrawing() ? boardImage(0.8, true).toDataURL("image/jpeg", 0.8) : "" };
+  if ($("hp").value) return;
+  btn.disabled = true; msg.className = ""; msg.textContent = t("sending");
+  if (DEMO){
+    var list = demoPosts(); post.id = String(Date.now()); post.date = new Date().toISOString(); post.demo = true;
+    list.unshift(post); store("idd-wb-demo:"+BOARD, list.slice(0, 30));
+    shared = true; msg.className = "good"; msg.textContent = t("sentDemo"); renderWall(demoPosts()); return;
+  }
+  post.action = "add"; post.hp = "";
+  fetch(WALL_URL, { method:"POST", body: JSON.stringify(post) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (!d || !d.ok) throw 0; shared = true; msg.className = "good"; msg.textContent = t("sent"); })
+    .catch(function(){ btn.disabled = false; msg.className = "bad"; msg.textContent = t("sendFail"); });
+}
+
+/* ---------- read aloud, voice typing, ASL ---------- */
+var speaking = false;
+function readAloud(){
+  var ss = window.speechSynthesis; if (!ss) return;
+  if (speaking){ ss.cancel(); return; }
+  var u = new SpeechSynthesisUtterance(prompt() + ". " + (HELP[lang] || HELP.en));
+  u.lang = lang === "es" ? "es-US" : "en-US"; u.rate = 0.9;
+  u.onstart = function(){ speaking = true; $("readBtn").querySelector("[data-t]").textContent = t("stop"); };
+  u.onend = u.onerror = function(){ speaking = false; $("readBtn").querySelector("[data-t]").textContent = t("read"); };
+  ss.cancel(); ss.speak(u);
+}
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+function toggleMic(){
+  if (rec){ rec.stop(); return; }
+  try { rec = new SR(); } catch(e){ return; }
+  rec.lang = lang === "es" ? "es-US" : "en-US"; rec.interimResults = false; rec.continuous = true;
+  rec.onresult = function(e){
+    var w = $("words"), add = "";
+    for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) add += e.results[i][0].transcript;
+    if (add){ w.value = (w.value ? w.value.replace(/\s*$/, " ") : "") + add.trim(); changed(); }
+  };
+  rec.onend = rec.onerror = function(){ rec = null; $("micBtn").setAttribute("aria-pressed","false"); $("micLbl").textContent = t("talk"); };
+  rec.start(); $("micBtn").setAttribute("aria-pressed","true"); $("micLbl").textContent = t("listening");
+}
+function videoEmbed(u){
+  var m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+  if (m) return '<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?cc_load_policy=1" title="ASL" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  m = u.match(/vimeo\.com\/(\d+)/);
+  if (m) return '<iframe src="https://player.vimeo.com/video/'+m[1]+'" title="ASL" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  return '<video controls playsinline src="'+esc(u)+'"></video>';
+}
+function showASL(){
+  var box = $("aslBox"), vid = (S.aslVideo && (S.aslVideo[lang] || S.aslVideo.en)) || "";
+  if (vid && !P.get("q")){ box.innerHTML = '<div class="vid">'+videoEmbed(vid)+'</div>'; return; }
+  var url = "https://rylo.com/sign/translate/?sil=ase&spl="+(lang === "es" ? "es" : "en")+"&text="+encodeURIComponent(prompt());
+  box.innerHTML = '<p class="note small" style="margin-top:0">'+esc(t("aslAI"))+' <a href="https://rylo.com/sign/translate/legal/terms" target="_blank" rel="noopener">'+esc(t("aslCredit"))+'</a></p>' +
+    '<div class="frame"><iframe title="ASL" src="'+esc(url)+'" loading="lazy" referrerpolicy="no-referrer"></iframe></div>' +
+    '<p><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(t("aslOpen"))+'</a></p>';
+}
+
+/* ---------- text size ---------- */
+var SIZES_TXT = ["", "lg", "xl"], sizeI = 0;
+function sizeLabel(){ $("sizeLbl").textContent = t("textSize") + ": " + t(["tsN","tsL","tsX"][sizeI]); }
+
+/* ---------- wire up ---------- */
+document.querySelectorAll("[data-lang]").forEach(function(b){ b.addEventListener("click", function(){ lang = b.getAttribute("data-lang"); stickersRelabel = true; applyLang(); }); });
+document.querySelectorAll(".mode").forEach(function(b){ b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); }); });
+$("colors").addEventListener("click", function(e){ var b = e.target.closest("[data-color]"); if (!b) return; st.color = b.getAttribute("data-color"); st.eraser = false; buildTools(); });
+$("sizes").addEventListener("click", function(e){ var b = e.target.closest("[data-size]"); if (!b) return; st.size = +b.getAttribute("data-size"); buildTools(); });
+$("pens").addEventListener("click", function(e){ var b = e.target.closest("[data-pen]"); if (!b) return; st.pen = b.getAttribute("data-pen"); st.eraser = false; buildTools(); });
+$("pics").addEventListener("click", function(e){ var b = e.target.closest("[data-pic]"); if (b) addSticker(+b.getAttribute("data-pic")); });
+$("eraserBtn").addEventListener("click", function(){ if (st.mode !== "draw" && st.mode !== "write") setMode("draw", true); st.eraser = !st.eraser; buildTools(); say(t(st.eraser ? "eraserOn" : "eraserOff")); });
+$("undoBtn").addEventListener("click", undo);
+$("clearBtn").addEventListener("click", function(){ $("confirm").hidden = false; $("clearNo").focus(); });
+$("clearNo").addEventListener("click", function(){ $("confirm").hidden = true; $("clearBtn").focus(); });
+$("clearYes").addEventListener("click", function(){ items = []; cur = null; rebuild(); paint(); changed(); $("confirm").hidden = true; say(t("cleared")); board.focus(); });
+$("words").addEventListener("input", changed);
+$("doneBtn").addEventListener("click", done);
+$("backBtn").addEventListener("click", backToWork);
+$("newBtn").addEventListener("click", newAnswer);
+$("printBtn").addEventListener("click", function(){ window.print(); });
+$("shareBtn").addEventListener("click", share);
+$("refreshBtn").addEventListener("click", loadWall);
+$("readBtn").addEventListener("click", readAloud);
+$("micBtn").addEventListener("click", toggleMic);
+$("aslBtn").addEventListener("click", function(){ var box = $("aslBox"), open = box.hidden; box.hidden = !open; this.setAttribute("aria-expanded", String(open)); if (open) showASL(); else box.innerHTML = ""; });
+$("sizeBtn").addEventListener("click", function(){ sizeI = (sizeI + 1) % 3; if (SIZES_TXT[sizeI]) document.documentElement.setAttribute("data-size", SIZES_TXT[sizeI]); else document.documentElement.removeAttribute("data-size"); sizeLabel(); say($("sizeLbl").textContent); });
+document.addEventListener("keydown", function(e){
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && document.activeElement !== $("words") && document.activeElement !== $("nm")){ e.preventDefault(); undo(); }
+});
+
+if (!window.speechSynthesis) $("readBtn").hidden = true;
+if (SR) $("micBtn").hidden = false;
+if (ASL === "off") $("aslBtn").hidden = true;
+if (!SHOW_PICS){ $("picsMode").hidden = true; document.querySelector(".modes").style.gridTemplateColumns = "repeat(3,1fr)"; }
+if (!SHOW_WALL) $("wall").hidden = true;
+$("wallDemo").hidden = !DEMO;
+
+restore();
+setMode("draw", true);
+applyLang();
+if ("ResizeObserver" in window) new ResizeObserver(resize).observe(board); else window.addEventListener("resize", resize);
+resize();
+loadWall();
+
+/* Tell the page around the frame how tall we are, so it can grow. */
+function postHeight(){ try { if (window.parent !== window) window.parent.postMessage({ type:"idd-whiteboard:height", height: document.documentElement.scrollHeight }, "*"); } catch(e){} }
+if ("ResizeObserver" in window) new ResizeObserver(postHeight).observe(document.body); else setInterval(postHeight, 1000);
+})();
+</script>
+</body>
+</html>

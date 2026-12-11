@@ -910,5 +910,14 @@ function postHeight(){ try { if (window.parent !== window) window.parent.postMes
 if ("ResizeObserver" in window) new ResizeObserver(postHeight).observe(document.body); else setInterval(postHeight, 1000);
 })();
 </script>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search); if(q.get("inapp")!=="1"||window.parent===window) return;
+ document.documentElement.classList.add("inapp");
+ var st=document.createElement("style"); st.textContent=".inapp .topbar .seg{display:none!important}.inapp .wrap{padding:0;max-width:none}.inapp body{background:#fff}"; document.head.appendChild(st);
+ function send(){ parent.postMessage({rsIdeasH:document.documentElement.scrollHeight+4}, location.origin); }
+ if(window.ResizeObserver) new ResizeObserver(send).observe(document.body); window.addEventListener("load",send); setInterval(send,1500);
+}catch(e){}})();
+</script>
 </body>
 </html>

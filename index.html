@@ -141,7 +141,7 @@ nav.bottom{display:none}
 @media(max-width:760px){
 nav.tabs{display:none}
 .logo span{display:none}
-nav.bottom{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav.bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
 nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:700}
 nav.bottom a svg{width:24px;height:24px}
 nav.bottom a[aria-current=page]{color:var(--greenink)}
@@ -219,6 +219,7 @@ nav.bottom a[aria-current=page]{color:var(--ink)}
 nav.bottom a{font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-weight:400}
 .done svg circle{fill:var(--ink)}
 @media(max-width:760px){.embed nav.tabs a{padding:7px 10px;font-size:13px}.logo img{height:48px}}
+.ideasframe{display:block;width:100%;height:1400px;border:0;margin:8px 0 0;background:#fff}
 </style>
 
 <script>if(window.top!==window)document.documentElement.classList.add('embed')</script>
@@ -232,6 +233,7 @@ nav.bottom a{font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing
       <a href="#catalog" data-tab="catalog" data-t="tabCatalog">Catalog</a>
       <a href="#events" data-tab="events" data-t="tabEvents">Calendar</a>
       <a href="#my" data-tab="my" data-t="tabMy">My stuff</a>
+      <a href="#ideas" data-tab="ideas" data-t="tabIdeas">Ideas</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Idioma"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
     <button class="iconbtn" id="bellBtn" aria-label="Notifications">
@@ -247,6 +249,7 @@ nav.bottom a{font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing
   <a href="#catalog" data-tab="catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-t="tabCatalog">Catalog</span></a>
   <a href="#events" data-tab="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="tabEvents">Calendar</span></a>
   <a href="#my" data-tab="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-t="tabMy">My stuff</span></a>
+<a href="#ideas" data-tab="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg><span data-t="tabIdeas">Ideas</span></a>
 </nav>
 
 <div id="drawer" class="drawer" hidden role="dialog" aria-label="Notifications"></div>
@@ -276,10 +279,10 @@ butter-candles,class,2026-12-15,12:30,12:30–1:30pm,Holiday No-Cook: Butter Can
 // Paste the Google Sheet's "Publish to web" CSV link here (File > Share > Publish to web > CSV). Leave empty to use catalog.csv.
 const SHEET_URL='';
 // Link for the "Share an idea" button (the Answer Whiteboard). Empty hides the button.
-const IDEAS_URL='https://riseshinesupports.github.io/riseshine-catalog/ideas/';
+const IDEAS_URL='ideas/';
 const PHONE='720-378-8442', CONTACT='Ally', TO='ajoel@riseshinesupports.com', ENDPOINT='https://formsubmit.co/ajax/'+TO;
 const T={
-en:{tabCatalog:'Catalog',ideaH:'Have an idea for an outing?',ideaP:'Draw it, write it, or pick pictures. We read every idea when we plan the next catalog.',ideaB:'Share an idea',monthQ:'Choose a month',tabEvents:'Calendar',tabMy:'My stuff',group:'Weekday group',outing:'Outing',class:'Free library class',classNote:'Free and open to everyone, all abilities. No cooking experience needed. Spots are limited, so please sign up ahead.',special:'Special event',all:'All',groups:'Weekday groups',outings:'Outings',specials:'Special events',
+en:{tabCatalog:'Catalog',tabIdeas:'Ideas',ideasH:'Share an idea',ideasP:'We read every idea when we plan the next catalog.',ideaH:'Have an idea for an outing?',ideaP:'Draw it, write it, or pick pictures. We read every idea when we plan the next catalog.',ideaB:'Share an idea',monthQ:'Choose a month',tabEvents:'Calendar',tabMy:'My stuff',group:'Weekday group',outing:'Outing',class:'Free library class',classNote:'Free and open to everyone, all abilities. No cooking experience needed. Spots are limited, so please sign up ahead.',special:'Special event',all:'All',groups:'Weekday groups',outings:'Outings',specials:'Special events',
 catTitle:m=>`${m} activities`,catSub:'These are our supported community outings: small groups out in the community, with support to navigate our social environment. Pick a type below, or tap an activity to learn more and sign up.',noTag:k=>`No ${k} activities this month. Check back next month, or call us to ask.`,typeQ:'What are you into?',search:'Search activities',searchPh:'Search: art, market, bingo…',none:q=>`Nothing matches “${q}”. Try another word.`,
 every:d=>`Every ${d}`,when:'When',time:'Time',where:'Where',cost:'Cost',bring:'What to bring',dates:'Dates',funding:'Ask us about funding',ride:'Rides to and from home are included. Times include travel. Small groups of 3–4.',groupNote:'Each day is its own group. Sign up for one or both.',
 register:'Sign up',remindAll:'Remind me before each group',remindOne:'Remind me',reminderOn:'✓ Reminder on',back:'← Back to catalog',
@@ -301,7 +304,7 @@ welcomeT:'Welcome to Rise & Shine',welcomeB:'Browse this month’s activities an
 testT:t=>`Tomorrow: ${t}`,testB:(tm,p)=>`${tm}${p?' · '+p:''}. Tap for details.`,sentT:'Sign-up sent',sentB:`${CONTACT} will contact you to confirm your spot.`,
 installB:'<b>Get the free app.</b> On your phone, open this page and choose Add to Home Screen (in the Safari share menu or the Chrome menu). No app store needed.',install:'Install',installHow:/iPhone|iPad|iPod/.test(navigator.userAgent)?'Tap the Share button (square with an arrow), then Add to Home Screen.':'Open your browser menu (⋮), then Add to Home Screen or Install app.',
 notifs:'Notifications',close:'Close',questions:`Questions? Call or text ${CONTACT} at ${PHONE}.`,other:'Other'},
-es:{tabCatalog:'Catálogo',ideaH:'¿Tiene una idea para una salida?',ideaP:'Dibújela, escríbala o elija dibujos. Leemos cada idea cuando planeamos el próximo catálogo.',ideaB:'Compartir una idea',monthQ:'Elija un mes',tabEvents:'Calendario',tabMy:'Lo mío',group:'Grupo entre semana',outing:'Salida',class:'Clase gratis en la biblioteca',classNote:'Gratis y abierta a todos, de todas las capacidades. No se necesita experiencia en la cocina. Los lugares son limitados, así que inscríbase con anticipación.',special:'Evento especial',all:'Todo',groups:'Grupos entre semana',outings:'Salidas',specials:'Eventos especiales',
+es:{tabCatalog:'Catálogo',tabIdeas:'Ideas',ideasH:'Compartir una idea',ideasP:'Leemos cada idea cuando planeamos el próximo catálogo.',ideaH:'¿Tiene una idea para una salida?',ideaP:'Dibújela, escríbala o elija dibujos. Leemos cada idea cuando planeamos el próximo catálogo.',ideaB:'Compartir una idea',monthQ:'Elija un mes',tabEvents:'Calendario',tabMy:'Lo mío',group:'Grupo entre semana',outing:'Salida',class:'Clase gratis en la biblioteca',classNote:'Gratis y abierta a todos, de todas las capacidades. No se necesita experiencia en la cocina. Los lugares son limitados, así que inscríbase con anticipación.',special:'Evento especial',all:'Todo',groups:'Grupos entre semana',outings:'Salidas',specials:'Eventos especiales',
 catTitle:m=>`Actividades de ${m}`,catSub:'Estas son nuestras salidas comunitarias con apoyo: grupos pequeños en la comunidad, con apoyo para desenvolverse en nuestro entorno social. Elija un tipo abajo, o toque una actividad para ver más e inscribirse.',noTag:k=>`No hay actividades de ${k} este mes. Vuelva el próximo mes, o llámenos para preguntar.`,typeQ:'¿Qué le interesa?',search:'Buscar actividades',searchPh:'Buscar: arte, mercado, lotería…',none:q=>`No hay resultados para “${q}”. Pruebe otra palabra.`,
 every:d=>`Cada ${d}`,when:'Cuándo',time:'Hora',where:'Dónde',cost:'Costo',bring:'Qué traer',dates:'Fechas',funding:'Pregúntenos sobre el financiamiento',ride:'El transporte de ida y vuelta a casa está incluido. Los horarios incluyen el viaje. Grupos de 3 a 4.',groupNote:'Cada día es un grupo distinto. Inscríbase en uno o en los dos.',
 register:'Inscribirme',remindAll:'Recordarme antes de cada grupo',remindOne:'Recordarme',reminderOn:'✓ Recordatorio activo',back:'← Volver al catálogo',
@@ -405,7 +408,7 @@ function viewCatalog(){
   <div class="search"><input id="q" type="search" placeholder="${esc(t('searchPh'))}" value="${esc(S.q)}" aria-label="${esc(t('search'))}"></div>
   <p class="qlabel" style="margin:4px 0 8px">${t('typeQ')}</p><div class="chips" role="group" aria-label="${esc(t('typeQ'))}">${tags.map(k=>`<button class="chip" data-tag="${esc(k)}" aria-pressed="${S.tag===k}">${esc(k==='all'?t('all'):tagName(k))}</button>`).join('')}</div>
   <div class="grid">${list.length?list.map(card).join(''):`<div class="empty">${esc(q?t('none',S.q):t('noTag',tagName(S.tag)))}</div>`}</div>
-  ${IDEAS_URL?`<div class="install ideas" style="margin:28px 0 0"><p><b>${t('ideaH')}</b> ${t('ideaP')}</p><a class="btn" href="${esc(IDEAS_URL)}" target="_blank" rel="noopener">${t('ideaB')}</a></div>`:''}
+  ${IDEAS_URL?`<div class="install ideas" style="margin:28px 0 0"><p><b>${t('ideaH')}</b> ${t('ideaP')}</p><a class="btn" href="#ideas">${t('ideaB')}</a></div>`:''}
   <p class="contact">${esc(t('questions'))}</p>`;
 }
 
@@ -523,6 +526,11 @@ function drawer(open){
 if(!S.inbox.length)S.inbox=[{t:t('welcomeT'),b:t('welcomeB'),at:new Date().toISOString(),read:false}];
 
 let doneState=null;
+function viewIdeas(){
+  return `<h1>${t('ideasH')}</h1><p class="sub">${t('ideasP')}</p>
+  <iframe id="ideasFrame" class="ideasframe" title="${esc(t('ideasH'))}" src="${IDEAS_URL}?inapp=1&lang=${S.lang}" allow="microphone; autoplay" loading="eager"></iframe>`;
+}
+window.addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data;if(d&&d.rsIdeasH){const f=document.getElementById('ideasFrame');if(f)f.style.height=Math.ceil(d.rsIdeasH)+'px'}});
 function render(keepScroll){
   document.documentElement.lang=S.lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -535,6 +543,7 @@ function render(keepScroll){
   else if(route==='done')html=doneState?viewDone(doneState.ok,doneState.mail,doneState.sms,doneState.txt,doneState.ids):viewCatalog();
   else if(route==='events'){tab='events';html=viewEvents()}
   else if(route==='my'){tab='my';html=viewMy()}
+  else if(route==='ideas'){tab='ideas';html=viewIdeas()}
   else html=viewCatalog();
   document.getElementById('view').innerHTML=html;
   document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

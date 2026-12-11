@@ -225,7 +225,7 @@ waiverMore:'Already get SCC from another agency? That’s okay. You can use more
 cma:'Case management agency (optional)',anything:'Anything that would help us plan (optional)',privacy:'Please don’t include Medicaid ID numbers or medical information here. We’ll collect what we need securely when we follow up.',
 ack:`I understand Rise & Shine will contact me to confirm my spot.`,send:'Send sign-up',sending:'Sending…',
 eReq:'Please fill in the required fields marked *.',eAct:'Please choose at least one activity.',eFund:'Please choose a funding option.',eAck:'Please check the box at the bottom.',eOpt:'Please choose show only or dinner + show.',eContact:'Please add a phone number or email.',
-thanks:'Thank you! Your sign-up was sent.',thanksSub:`${CONTACT} will contact you soon to confirm your spot. Questions? Call ${PHONE}.`,
+addCal:'Add to my calendar',gcal:'Google Calendar',calHint:'Save the dates to your phone or computer calendar so you can find them later.',openFull:'Open the catalog in its own page',thanks:'Thank you! Your sign-up was sent.',thanksSub:`${CONTACT} will contact you soon to confirm your spot. Questions? Call ${PHONE}.`,
 failT:'We couldn’t send that automatically.',failSub:`Tap a button below to send it from your phone instead, or call ${CONTACT} at ${PHONE}.`,byEmail:'Send by email',byText:'Send by text',
 calTitle:'Calendar',calSub:'Every activity and holiday this month. Tap Remind me to get a heads-up the day before.',
 notifOn:'Reminders are on',notifOff:'Get reminders on this phone',notifOnSub:'We’ll remind you the day before each activity you pick.',notifOffSub:'Reminders for activities you pick, plus a note when next month’s catalog is ready.',turnOn:'Turn on reminders',test:'Send a test reminder',
@@ -247,7 +247,7 @@ waiverMore:'¿Ya recibe SCC de otra agencia? No hay problema. Puede usar más de
 cma:'Agencia de manejo de casos (opcional)',anything:'Algo que nos ayude a planificar (opcional)',privacy:'Por favor no incluya números de Medicaid ni información médica aquí. Recopilaremos lo necesario de forma segura cuando le contactemos.',
 ack:'Entiendo que Rise & Shine se comunicará conmigo para confirmar mi lugar.',send:'Enviar inscripción',sending:'Enviando…',
 eReq:'Complete los campos obligatorios marcados con *.',eAct:'Elija al menos una actividad.',eFund:'Elija una opción de financiamiento.',eAck:'Marque la casilla al final.',eOpt:'Elija solo función o cena + función.',eContact:'Agregue un teléfono o correo.',
-thanks:'¡Gracias! Su inscripción fue enviada.',thanksSub:`${CONTACT} se comunicará con usted pronto para confirmar su lugar. ¿Preguntas? Llame al ${PHONE}.`,
+addCal:'Agregar a mi calendario',gcal:'Google Calendar',calHint:'Guarde las fechas en el calendario de su teléfono o computadora para encontrarlas después.',openFull:'Abrir el catálogo en su propia página',thanks:'¡Gracias! Su inscripción fue enviada.',thanksSub:`${CONTACT} se comunicará con usted pronto para confirmar su lugar. ¿Preguntas? Llame al ${PHONE}.`,
 failT:'No pudimos enviarlo automáticamente.',failSub:`Toque un botón para enviarlo desde su teléfono, o llame a ${CONTACT} al ${PHONE}.`,byEmail:'Enviar por correo',byText:'Enviar por mensaje',
 calTitle:'Calendario',calSub:'Todas las actividades y días festivos del mes. Toque Recordarme para recibir un aviso el día antes.',
 notifOn:'Los recordatorios están activos',notifOff:'Reciba recordatorios en este teléfono',notifOnSub:'Le recordaremos el día antes de cada actividad que elija.',notifOffSub:'Recordatorios de las actividades que elija, y un aviso cuando salga el catálogo del próximo mes.',turnOn:'Activar recordatorios',test:'Enviar un recordatorio de prueba',
@@ -379,8 +379,20 @@ function viewRegister(pre){
   <button class="btn gold" type="submit" id="f-send">${t('send')}</button>
   </form>`;
 }
-function viewDone(ok,mail,sms,txt){
-  return ok?`<div class="panel done"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#1F4A2C"/><path d="M22 37l10 10 19-21" stroke="#E3A21A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="margin-top:12px">${t('thanks')}</h1><p>${esc(t('thanksSub'))}</p><div class="row" style="justify-content:center"><a class="btn" href="#my">${t('tabMy')}</a><a class="btn ghost" href="#catalog">${t('back')}</a></div></div>`
+const endOf=i=>{const m=(i.time||'').split(/[–-]/)[1];const x=(m||'').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m/i);if(x){let h=+x[1];if(x[3].toLowerCase()==='p'&&h<12)h+=12;if(x[3].toLowerCase()==='a'&&h===12)h=0;return String(h).padStart(2,'0')+':'+(x[2]||'00')}const[h,mm]=normTime(i.start).split(':');return String(Math.min(23,+h+2)).padStart(2,'0')+':'+mm};
+const stamp=(d,tm)=>d.replace(/-/g,'')+'T'+tm.replace(':','')+'00';
+const icsEsc=x=>String(x||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+function icsFor(ids){
+  const L2=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rise and Shine//Catalog//EN','CALSCALE:GREGORIAN','BEGIN:VTIMEZONE','TZID:America/Denver','BEGIN:STANDARD','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','TZOFFSETFROM:-0600','TZOFFSETTO:-0700','END:STANDARD','BEGIN:DAYLIGHT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','TZOFFSETFROM:-0700','TZOFFSETTO:-0600','END:DAYLIGHT','END:VTIMEZONE'];
+  const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  for(const id of ids){const i=byId[id];if(!i)continue;const td=new Date(),today=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');for(const d of i.dates.filter(x=>x>=today)){L2.push('BEGIN:VEVENT','UID:'+id+'-'+d+'@riseshinesupports.com','DTSTAMP:'+now,'DTSTART;TZID=America/Denver:'+stamp(d,normTime(i.start)),'DTEND;TZID=America/Denver:'+stamp(d,endOf(i)),'SUMMARY:'+icsEsc('Rise & Shine: '+loc(i,'title')),...(i.place?['LOCATION:'+icsEsc(i.place)]:[]),'DESCRIPTION:'+icsEsc(t('pending')+'. '+t('questions')),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(loc(i,'title')),'END:VALARM','END:VEVENT')}}
+  L2.push('END:VCALENDAR');return L2.join('\r\n');
+}
+function gcalLink(i){const d=i.dates[0];const u=new URLSearchParams({action:'TEMPLATE',text:'Rise & Shine: '+loc(i,'title'),dates:stamp(d,normTime(i.start))+'/'+stamp(d,endOf(i)),ctz:'America/Denver',details:t('pending')+'. '+t('questions'),location:i.place||''});if(i.dates.length>1)u.set('recur','RRULE:FREQ=WEEKLY;COUNT='+i.dates.length);return 'https://calendar.google.com/calendar/render?'+u}
+function calBlock(ids){ids=ids.filter(id=>byId[id]);if(!ids.length)return '';const framed=window.top!==window;
+  return `<div class="note-box" style="margin:18px 0;text-align:left"><b>${t('addCal')}</b><br>${esc(t('calHint'))}<div class="row" style="margin-top:10px"><button class="btn" data-ics="${esc(ids.join(','))}">${t('addCal')}</button>${ids.map(id=>`<a class="btn ghost" href="${esc(gcalLink(byId[id]))}" target="_blank" rel="noopener">${t('gcal')}: ${esc(loc(byId[id],'title'))}</a>`).join('')}</div>${framed?`<p style="margin:10px 0 0"><a href="${esc(location.href.split('#')[0])}#my" target="_blank" rel="noopener">${t('openFull')}</a></p>`:''}</div>`}
+function viewDone(ok,mail,sms,txt,ids){
+  return ok?`<div class="panel done"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#1F4A2C"/><path d="M22 37l10 10 19-21" stroke="#E3A21A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="margin-top:12px">${t('thanks')}</h1><p>${esc(t('thanksSub'))}</p>${calBlock(ids||[])}<div class="row" style="justify-content:center"><a class="btn" href="#my">${t('tabMy')}</a><a class="btn ghost" href="#catalog">${t('back')}</a></div></div>`
   :`<div class="panel done"><h1>${t('failT')}</h1><p>${esc(t('failSub'))}</p><p><b style="font-size:22px">${PHONE}</b><br><span class="hint">${TO}</span></p><div class="row" style="justify-content:center">${txt?`<a class="btn gold" href="${esc(sms)}">${t('byText')}</a><a class="btn ghost" href="${esc(mail)}">${t('byEmail')}</a>`:`<a class="btn gold" href="${esc(mail)}">${t('byEmail')}</a><a class="btn ghost" href="${esc(sms)}">${t('byText')}</a>`}</div><p><a href="#catalog">${t('back')}</a></p></div>`;
 }
 
@@ -410,7 +422,7 @@ function viewMy(){
   const rem=Object.keys(S.reminders).map(k=>{const [id,d]=k.split('@');return byId[id]?{i:byId[id],d,k}:null}).filter(Boolean).sort((a,b)=>a.d<b.d?-1:1);
   const row=(i,sub,extra)=>`<div class="mine">${art(i)}<div><h3><a href="#item-${i.id}" style="color:inherit">${esc(loc(i,'title'))}</a></h3><p>${esc(sub)}</p></div>${extra}</div>`;
   return `<h1>${t('myTitle')}</h1><p class="sub">${t('mySub')}</p>
-  <div class="cols"><section><h2 style="margin-top:6px">${t('signups')} (${regs.length})</h2><div class="list">${regs.length?regs.map(i=>row(i,schedule(i),`<span class="tag ${S.regs[i.id].sent?'yes':''}">${S.regs[i.id].sent?t('pending'):t('notSent')}</span>`)).join(''):`<div class="empty">${t('noSign')} <a href="#catalog">${t('browse')}</a></div>`}</div></section>
+  ${calBlock(regs.map(i=>i.id))}<div class="cols"><section><h2 style="margin-top:6px">${t('signups')} (${regs.length})</h2><div class="list">${regs.length?regs.map(i=>row(i,schedule(i),`<span class="tag ${S.regs[i.id].sent?'yes':''}">${S.regs[i.id].sent?t('pending'):t('notSent')}</span>`)).join(''):`<div class="empty">${t('noSign')} <a href="#catalog">${t('browse')}</a></div>`}</div></section>
   <section><h2 style="margin-top:6px">${t('reminders')} (${rem.length})</h2><div class="list">${rem.length?rem.map(r=>row(r.i,`${fmtDay(r.d)} · ${r.i.time}`,`<button class="link" data-unrem="${esc(r.k)}">${t('remove')}</button>`)).join(''):`<div class="empty">${t('noRem')}</div>`}</div></section></div>
   <p class="contact">${esc(t('questions'))}</p>`;
 }
@@ -439,7 +451,7 @@ function render(keepScroll){
   let tab='catalog',html;
   if(route.startsWith('item-'))html=viewItem(route.slice(5));
   else if(route==='register')html=viewRegister(arg);
-  else if(route==='done')html=doneState?viewDone(doneState.ok,doneState.mail,doneState.sms,doneState.txt):viewCatalog();
+  else if(route==='done')html=doneState?viewDone(doneState.ok,doneState.mail,doneState.sms,doneState.txt,doneState.ids):viewCatalog();
   else if(route==='events'){tab='events';html=viewEvents()}
   else if(route==='my'){tab='my';html=viewMy()}
   else html=viewCatalog();
@@ -454,7 +466,7 @@ async function optIn(){
 }
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-go],[data-tag],[data-remind],[data-remindall],[data-unrem],[data-lang],#optIn,#testNote,#bellBtn,#closeDrawer,#installBtn');
+  const el=e.target.closest('[data-go],[data-tag],[data-remind],[data-remindall],[data-unrem],[data-lang],[data-ics],#optIn,#testNote,#bellBtn,#closeDrawer,#installBtn');
   if(!el){if(!e.target.closest('#drawer'))drawer(false);return}
   const ds=el.dataset;
   if(ds.go)location.hash='item-'+ds.go;
@@ -467,6 +479,7 @@ document.addEventListener('click',e=>{
   else if(el.id==='testNote'){const k=Object.keys(S.reminders).sort((a,b)=>a.split('@')[1]<b.split('@')[1]?-1:1)[0];const i=k?byId[k.split('@')[0]]:ITEMS[0];notify(t('testT',loc(i,'title')),t('testB',i.time,i.place))}
   else if(el.id==='bellBtn'){e.stopPropagation();drawer(document.getElementById('drawer').hidden)}
   else if(el.id==='closeDrawer')drawer(false);
+  else if(ds.ics){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([icsFor(ds.ics.split(','))],{type:'text/calendar'}));a.download='rise-and-shine.ics';document.body.appendChild(a);a.click();a.remove()}
   else if(el.id==='installBtn'){if(window._ip){window._ip.prompt();window._ip=null}else toast(t('install'),t('installHow'))}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;render(1);const q=document.getElementById('q');q.focus();q.setSelectionRange(p,p)}});
@@ -489,7 +502,7 @@ document.addEventListener('submit',async e=>{
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl.signal});clearTimeout(tm);ok=r.ok}catch(x){ok=false}
   acts.forEach(id=>S.regs[id]={sent:ok,at:new Date().toISOString()});save();
   const body=Object.entries(data).filter(([k,x])=>!k.startsWith('_')&&x).map(([k,x])=>`${k}: ${x}`).join('\n');
-  doneState={ok,mail:`mailto:${TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`,sms:`sms:${TO}?&body=${encodeURIComponent(data._subject+'\n'+body)}`,txt:pick('reach')===t('text')};
+  doneState={ok,mail:`mailto:${TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`,sms:`sms:${TO}?&body=${encodeURIComponent(data._subject+'\n'+body)}`,ids:acts,txt:pick('reach')===t('text')};
   if(ok)notify(t('sentT'),t('sentB'));
   location.hash='done';
 });

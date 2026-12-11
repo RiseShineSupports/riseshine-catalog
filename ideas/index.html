@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Share an idea · Rise &amp; Shine</title>
@@ -223,7 +223,11 @@ textarea:focus,input[type=text]:focus{box-shadow:none;outline:2px solid var(--in
 .post{border:1px solid var(--line)}
 a{color:var(--ink)}
 body{font-family:Jost,system-ui,sans-serif}
+
+/* always the white website look, even when the phone is in dark mode */
+:root,:root[data-theme]{color-scheme:light!important}
 </style>
+<script>document.documentElement.setAttribute("data-theme","light")</script>
 </head>
 <body>
 <a class="skip" href="#board" data-t="skip">Skip to the board</a>

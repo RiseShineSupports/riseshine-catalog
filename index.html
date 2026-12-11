@@ -1,4 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;background:#fff;color:#1a1a1a}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Rise & Shine App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#ffffff">
@@ -220,9 +226,14 @@ nav.bottom a{font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing
 .done svg circle{fill:var(--ink)}
 @media(max-width:760px){.embed nav.tabs a{padding:7px 10px;font-size:13px}.logo img{height:48px}}
 .ideasframe{display:block;width:100%;height:1400px;border:0;margin:8px 0 0;background:#fff}
+
+/* always the white website look, even when the phone is in dark mode */
+:root,:root[data-theme]{color-scheme:light!important}
 </style>
 
 <script>if(window.top!==window)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
 <header class="top pad">
   <div class="wrap bar">
     <a class="logo" href="#catalog" aria-label="Rise & Shine Community Supports">

@@ -276,7 +276,7 @@ butter-candles,class,2026-12-15,12:30,12:30–1:30pm,Holiday No-Cook: Butter Can
 // Paste the Google Sheet's "Publish to web" CSV link here (File > Share > Publish to web > CSV). Leave empty to use catalog.csv.
 const SHEET_URL='';
 // Link for the "Share an idea" button (the Answer Whiteboard). Empty hides the button.
-const IDEAS_URL='';
+const IDEAS_URL='https://www.riseshinesupports.com/share-your-idea';
 const PHONE='720-378-8442', CONTACT='Ally', TO='ajoel@riseshinesupports.com', ENDPOINT='https://formsubmit.co/ajax/'+TO;
 const T={
 en:{tabCatalog:'Catalog',ideaH:'Have an idea for an outing?',ideaP:'Draw it, write it, or pick pictures. We read every idea when we plan the next catalog.',ideaB:'Share an idea',monthQ:'Choose a month',tabEvents:'Calendar',tabMy:'My stuff',group:'Weekday group',outing:'Outing',class:'Free library class',classNote:'Free and open to everyone, all abilities. No cooking experience needed. Spots are limited, so please sign up ahead.',special:'Special event',all:'All',groups:'Weekday groups',outings:'Outings',specials:'Special events',
@@ -405,7 +405,7 @@ function viewCatalog(){
   <div class="search"><input id="q" type="search" placeholder="${esc(t('searchPh'))}" value="${esc(S.q)}" aria-label="${esc(t('search'))}"></div>
   <p class="qlabel" style="margin:4px 0 8px">${t('typeQ')}</p><div class="chips" role="group" aria-label="${esc(t('typeQ'))}">${tags.map(k=>`<button class="chip" data-tag="${esc(k)}" aria-pressed="${S.tag===k}">${esc(k==='all'?t('all'):tagName(k))}</button>`).join('')}</div>
   <div class="grid">${list.length?list.map(card).join(''):`<div class="empty">${esc(q?t('none',S.q):t('noTag',tagName(S.tag)))}</div>`}</div>
-  ${IDEAS_URL?`<div class="install ideas" style="margin:28px 0 0"><p><b>${t('ideaH')}</b> ${t('ideaP')}</p><a class="btn" href="${esc(IDEAS_URL)}${S.lang==='es'?(IDEAS_URL.includes('?')?'&':'?')+'lang=es':''}" target="_blank" rel="noopener">${t('ideaB')}</a></div>`:''}
+  ${IDEAS_URL?`<div class="install ideas" style="margin:28px 0 0"><p><b>${t('ideaH')}</b> ${t('ideaP')}</p><a class="btn" href="${esc(IDEAS_URL)}" target="_blank" rel="noopener">${t('ideaB')}</a></div>`:''}
   <p class="contact">${esc(t('questions'))}</p>`;
 }
 

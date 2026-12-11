@@ -609,6 +609,7 @@ document.addEventListener('submit',async e=>{
   location.hash='done';
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+if(/^#(ideas|done)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#catalog');
 window.addEventListener('hashchange',()=>render());
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._ip=e});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}

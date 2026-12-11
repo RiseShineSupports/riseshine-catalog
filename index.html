@@ -1,0 +1,507 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rise & Shine App</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1F4A2C">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: warm, calm, plain-language app for the IDD and autism community and their families
+   IDEA the Rise & Shine logo's sunrise over mountains: forest green bands, a gold sun for what matters, sky blue for calm surfaces
+   PICTURE the monthly catalog itself: activity cards with drawn cover art, and a dated list of what's coming up
+   COLOUR white ground, forest green #1F4A2C lead, gold #E3A21A highlights, river blue #24507A support, pale sky #CFE2F0 surfaces
+   TYPE Syne 700 display (from their catalog) + Atkinson Hyperlegible text (designed for low-vision readers)
+   LAYOUT laptop: green header with logo and language switch, card grid; phone: one column with bottom tabs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#1B1F1C,#eef3ee);--soft:light-dark(#4F5751,#a9b5ab);--line:light-dark(#d7ded8,#2a3a2f);--card:light-dark(#ffffff,#16211a);--tint:light-dark(#eaf2f8,#1b2a33);--green:#1F4A2C;--greenink:light-dark(#1F4A2C,#8fd1a2);--gold:#E3A21A;--goldink:light-dark(#8a5d00,#f2c25a);--blue:light-dark(#24507A,#8DBBDF);--ok:light-dark(#1f7a3a,#6fdc8f);--warn:light-dark(#a1361a,#ff9b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',Verdana,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--green);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:#F5EBDD}
+.logo img{height:58px;width:auto;display:block}
+.logo span{font:700 18px/1.1 Syne,sans-serif}
+.logo small{display:block;font:400 13px 'Atkinson Hyperlegible',sans-serif;opacity:.85}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a,.iconbtn{color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px}
+nav.tabs a[aria-current=page]{background:#F5EBDD;color:var(--green)}
+nav.tabs a:hover,.iconbtn:hover{background:rgba(255,255,255,.14)}
+nav.tabs a[aria-current=page]:hover{background:#F5EBDD}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1B1F1C}
+.iconbtn{position:relative;padding:9px 11px}
+.dot{position:absolute;top:5px;right:5px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#1B1F1C;font-size:12px;font-weight:700;line-height:18px;text-align:center;padding:0 4px}
+main{padding-block:22px 110px}
+h1{font:700 clamp(30px,4.2vw,44px)/1.08 Syne,sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+h2{font:700 23px/1.2 Syne,sans-serif;margin:28px 0 12px}
+.sub{color:var(--soft);margin:0 0 18px;max-width:62ch}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search input{flex:1 1 260px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.art{display:block;width:100%;aspect-ratio:16/10}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.kind{font-size:14px;font-weight:700;color:var(--goldink)}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.meta{margin-top:auto;padding-top:8px;font-size:15px;color:var(--soft)}
+.meta b{color:var(--greenink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--tint);white-space:nowrap;margin-top:6px}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tagrow .tag{margin-top:0}
+.tag.yes{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.empty{padding:36px 20px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:16px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.detail .art{border-radius:18px;aspect-ratio:4/3}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--greenink);font-weight:700;text-decoration:none;margin-bottom:14px;min-height:40px}
+.facts{display:grid;gap:10px;margin:18px 0}
+.fact{background:var(--tint);border-radius:12px;padding:11px 14px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
+.fact span{color:var(--soft);font-size:15px}
+.dates{display:flex;gap:6px;flex-wrap:wrap}
+.dates b{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:15px;white-space:nowrap}
+.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:700;cursor:pointer;min-height:50px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.gold{background:var(--gold);color:#1B1F1C}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px)}
+form.panel{max-width:760px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:700 20px Syne,sans-serif;margin-bottom:10px;padding:0}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field label,.qlabel{font-weight:700}
+.req{color:var(--warn)}
+.hint{font-size:15px;color:var(--soft)}
+.field input,.field select,.field textarea{padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:17px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
+.opt input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.opt:has(input:checked){border-color:var(--green);background:color-mix(in srgb,var(--green) 7%,var(--bg))}
+.opt small{display:block;color:var(--soft);font-size:15px}
+.subopts{margin:-2px 0 10px 46px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills .opt{margin:0;padding:8px 14px}
+details.waiver{background:var(--tint);border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+details.waiver summary{font-weight:700;cursor:pointer;color:var(--blue)}
+details.waiver ol{padding-left:20px;margin:10px 0}
+details.waiver li{margin-bottom:6px}
+.err{color:var(--warn);font-weight:700;min-height:24px}
+.note-box{background:color-mix(in srgb,var(--gold) 16%,var(--card));border-radius:12px;padding:12px 14px;font-size:15px}
+.done{text-align:center;padding:30px 18px}
+.done svg{width:72px;height:72px}
+.month{font:700 18px Syne,sans-serif;color:var(--greenink);margin:20px 0 6px;border-bottom:2px solid var(--green);padding-bottom:6px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.day{text-align:center;line-height:1}
+.day b{display:block;font:700 32px Syne,sans-serif;color:var(--green)}
+:root[data-theme=dark] .day b{color:#8fd1a2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day b{color:#8fd1a2}}
+.day span{font-size:14px;color:var(--soft);font-weight:700}
+.ev h3{margin:0 0 2px;font-size:18px;line-height:1.3}
+.ev h3 a{color:inherit;text-decoration:none}
+.ev h3 a:hover{text-decoration:underline}
+.ev p{margin:0;color:var(--soft);font-size:15px}
+.ev.hol{grid-template-columns:64px minmax(0,1fr);padding:8px 0}
+.ev.hol .day b{font-size:20px;color:var(--goldink)}
+.ev.hol p{font-style:italic}
+.ev.closed p{color:var(--warn);font-style:normal;font-weight:700}
+.bell{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:44px}
+.bell[aria-pressed=true]{background:color-mix(in srgb,var(--green) 12%,var(--card));border-color:var(--green);color:var(--greenink)}
+.optin{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--tint);border-radius:16px;padding:16px 18px;margin-bottom:8px}
+.optin svg{width:46px;height:46px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.list{display:flex;flex-direction:column;gap:10px}
+.mine{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.mine .art{border-radius:10px;aspect-ratio:1}
+.mine h3{margin:0;font-size:17px}
+.mine p{margin:0;font-size:15px;color:var(--soft)}
+.link{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:8px;min-height:40px}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(430px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.2);z-index:30;animation:drop .35s ease-out}
+.toast img{width:44px;height:44px;border-radius:10px}
+.toast b{display:block;font-size:16px}
+.toast span{font-size:15px;color:var(--soft)}
+@keyframes drop{from{transform:translate(-50%,-30px);opacity:0}}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:25;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 18px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.note b{font-size:16px}.note p{margin:2px 0 0;font-size:15px;color:var(--soft)}.note time{font-size:14px;color:var(--soft);white-space:nowrap}
+.install{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;padding:12px 16px;margin-bottom:22px}
+.install p{margin:0;flex:1 1 260px;font-size:16px}
+.contact{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+nav.bottom{display:none}
+@media(max-width:760px){
+nav.tabs{display:none}
+.logo span{display:none}
+nav.bottom{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:700}
+nav.bottom a svg{width:24px;height:24px}
+nav.bottom a[aria-current=page]{color:var(--greenink)}
+.detail,.cols{grid-template-columns:minmax(0,1fr)}
+.ev{grid-template-columns:52px minmax(0,1fr);gap:12px}
+.ev .bell{grid-column:2;justify-self:start}
+.day b{font-size:27px}
+.optin{grid-template-columns:auto minmax(0,1fr)}
+.optin .btn{grid-column:1/-1}
+.fact{grid-template-columns:minmax(0,1fr);gap:2px}
+.subopts{margin-left:12px}
+}
+@media(prefers-reduced-motion:reduce){.card,.toast{transition:none;animation:none}}
+</style>
+
+<header class="top pad">
+  <div class="wrap bar">
+    <a class="logo" href="#catalog" aria-label="Rise & Shine Community Supports">
+      <img src="logo-light.png" alt="Rise & Shine Community Supports logo">
+      <span>Rise &amp; Shine<small>Community Supports</small></span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#catalog" data-tab="catalog" data-t="tabCatalog">Catalog</a>
+      <a href="#events" data-tab="events" data-t="tabEvents">Calendar</a>
+      <a href="#my" data-tab="my" data-t="tabMy">My stuff</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Idioma"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    <button class="iconbtn" id="bellBtn" aria-label="Notifications">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+      <span class="dot" id="unread" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main class="pad"><div class="wrap" id="view"></div></main>
+
+<nav class="bottom" aria-label="Main">
+  <a href="#catalog" data-tab="catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-t="tabCatalog">Catalog</span></a>
+  <a href="#events" data-tab="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="tabEvents">Calendar</span></a>
+  <a href="#my" data-tab="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-t="tabMy">My stuff</span></a>
+</nav>
+
+<div id="drawer" class="drawer" hidden role="dialog" aria-label="Notifications"></div>
+<div id="toastHost"></div>
+
+<script type="text/csv" id="seed">
+id,type,dates,start,time,title_en,title_es,desc_en,desc_es,place,cost_en,cost_es,bring_en,bring_es,options_en,options_es,image,tags
+creative-connections,group,2026-12-01;2026-12-08;2026-12-15;2026-12-22;2026-12-29,10:00,10am–2pm,Creative Connections,Conexiones Creativas,"A hands-on art and making group. Each week we try something different, like painting, crafts, clay, or cooking, at our own pace and with no experience needed. It is about trying new things, making choices, and sharing ideas with the group as much as the finished project.","Un grupo práctico de arte y manualidades. Cada semana probamos algo diferente, como pintura, manualidades, barro o cocina, a nuestro ritmo y sin necesidad de experiencia. Se trata de probar cosas nuevas, tomar decisiones y compartir ideas con el grupo, tanto como del proyecto terminado.",,,,,,,,creative-connections.jpg,Art;Skill-Building
+adventure-club,group,2026-12-02;2026-12-09;2026-12-16;2026-12-23;2026-12-30,10:00,10am–2pm,Adventure Club,Club de Aventura,"A get-out-and-explore group. Each Wednesday we head somewhere new around Boulder County and the Front Range, like parks and trails, local businesses, and community spots, with lunch out along the way. Outings are planned around the group's interests and energy levels.","Un grupo para salir y explorar. Cada miércoles vamos a un lugar nuevo en el condado de Boulder y el Front Range, como parques y senderos, negocios locales y lugares de la comunidad, y almorzamos fuera. Las salidas se planean según los intereses y la energía del grupo.",Around Boulder County and the Front Range,,,"Water bottle, money for lunch or a packed lunch, and a warm coat, hat, gloves, and boots (we may be outside in the snow)","Botella de agua, dinero para el almuerzo o un almuerzo empacado, y abrigo, gorro, guantes y botas (podemos estar afuera en la nieve)",,,adventure-club.jpg,Recreation;Outdoors;Skill-Building
+holiday-market,outing,2026-12-05,15:00,3–7pm,Holiday Market & Ice Show,Mercado y show sobre hielo,"Watch the holiday ice skating show at the Longmont Ice Pavilion and skate if you like, then walk down to the holiday market. We will be outside, so dress warm.","Vemos el show navideño de patinaje en el Longmont Ice Pavilion, puede patinar si quiere, y luego caminamos al mercado navideño. Estaremos afuera, así que abríguese.","Longmont Ice Pavilion, 725 8th Ave (Roosevelt Park)",Show is free · skating entry $12–$14 (optional),Show gratis · entrada para patinar $12–$14 (opcional),"A warm coat, hat, gloves and boots","Abrigo, gorro, guantes y botas",,,holiday-market.jpg,Recreation;Outdoors;Holiday
+loteria,special,2026-12-06,13:00,1–4pm,Lotería Mexicana,Lotería Mexicana,"Traditional Mexican bingo with colorful picture cards. The game runs 3–4pm, it is bilingual, and you don't need to know Spanish to play. Prizes include bilingual books.","Bingo tradicional mexicano con cartas de colores. El juego es de 3 a 4pm, es bilingüe y no hace falta hablar español para jugar. Hay libros bilingües de premio.","Longmont Public Library, 355 Emery St",Free,Gratis,,,,,loteria.jpg,Games;Culture
+scrooge,outing,2026-12-11,17:00,5–9pm,Dinner + Scrooge at Jesters Theater,Cena + Scrooge en el teatro Jesters,"A holiday classic on stage at Jesters in downtown Longmont. The show starts at 7:30pm. Choose dinner out before the show, or dinner and the show together at Jesters.","Un clásico navideño en el escenario de Jesters, en el centro de Longmont. La función empieza a las 7:30pm. Elija cenar fuera antes de la función, o cena y función juntas en Jesters.","Jesters Theater, downtown Longmont",Show only $33/pp (dinner out on your own) · Dinner + show $60/pp,Solo función $33 por persona (cena por su cuenta) · Cena + función $60 por persona,,,Show only ($33/pp)|Dinner + show ($60/pp),Solo función ($33 por persona)|Cena + función ($60 por persona),scrooge.jpg,Theater & Music;Holiday
+christkindlmarket,outing,2026-12-19,10:00,10am–2pm,Denver Christkindlmarket,Christkindlmarket de Denver,"Denver's German-style holiday market, with dozens of craft and food vendors, free live entertainment, hot cocoa, and a carousel. Opens at 11am.","El mercado navideño de estilo alemán de Denver, con decenas de puestos de artesanías y comida, música en vivo gratis, chocolate caliente y un carrusel. Abre a las 11am.","Tivoli Quad, Auraria Campus, Denver",Free admission · food and shopping on your own,Entrada gratis · comida y compras por su cuenta,,,,,christkindlmarket.jpg,Holiday;Culture;Recreation
+hanukkah,holiday,2026-12-04,,,Hanukkah begins at sundown,Janucá empieza al atardecer,,,,,,,,,,,
+hanukkah-end,holiday,2026-12-12,,,Last day of Hanukkah,Último día de Janucá,,,,,,,,,,,
+posadas,holiday,2026-12-16,,,Las Posadas begin,Empiezan Las Posadas,,,,,,,,,,,
+solstice,holiday,2026-12-21,,,Winter Solstice,Solsticio,,,,,,,,,,,
+xmas-eve,holiday,2026-12-24,,,Christmas Eve,Nochebuena,,,,,,,,,,,
+xmas,closed,2026-12-25,,,Christmas · no services,Navidad · sin servicios,,,,,,,,,,,
+boxing,holiday,2026-12-26,,,Boxing Day · Kwanzaa begins,Boxing Day · Empieza Kwanzaa,,,,,,,,,,,
+nye,holiday,2026-12-31,,,New Year's Eve,Nochevieja,,,,,,,,,,,
+chocolate-pinecones,class,2026-12-01,12:30,12:30–1:30pm,Holiday No-Cook: Chocolate Pinecones,Cocina sin estufa: Piñas de chocolate,"Build kitchen skills and see what you can make on a budget using only a microwave. We make cake in a bowl and dip it in chocolate to look like pinecones. No cooking experience needed. Creative Connections members join this class as part of their Tuesday group, and anyone else is welcome to sign up for it on its own.","Aprenda habilidades de cocina y vea lo que puede preparar con poco dinero usando solo un microondas. Hacemos pastel en un tazón y lo cubrimos de chocolate para que parezcan piñas. No se necesita experiencia en la cocina. Los miembros de Conexiones Creativas toman esta clase como parte de su grupo del martes, y cualquier otra persona puede inscribirse solo a esta clase.","Longmont Public Library, 355 Emery St · Meeting Room A/B, first floor",Free · all supplies included,Gratis · todos los materiales incluidos,,,,,chocolate-pinecones.jpg,Cooking;Skill-Building;Holiday
+butter-candles,class,2026-12-15,12:30,12:30–1:30pm,Holiday No-Cook: Butter Candles,Cocina sin estufa: Velas de mantequilla,"Build kitchen skills and see what you can make on a budget using only a microwave. We make herb butter shaped like a candle, for dipping bread. A tasty gift! No cooking experience needed. Creative Connections members join this class as part of their Tuesday group, and anyone else is welcome to sign up for it on its own.","Aprenda habilidades de cocina y vea lo que puede preparar con poco dinero usando solo un microondas. Hacemos mantequilla de hierbas en forma de vela, para mojar pan. ¡Un regalo delicioso! No se necesita experiencia en la cocina. Los miembros de Conexiones Creativas toman esta clase como parte de su grupo del martes, y cualquier otra persona puede inscribirse solo a esta clase.","Longmont Public Library, 355 Emery St · Meeting Room A/B, first floor",Free · all supplies included,Gratis · todos los materiales incluidos,,,,,butter-candles.jpg,Cooking;Skill-Building;Holiday
+</script>
+<script>
+{
+// Paste the Google Sheet's "Publish to web" CSV link here (File > Share > Publish to web > CSV). Leave empty to use catalog.csv.
+const SHEET_URL='';
+const PHONE='720-378-8442', CONTACT='Ally', TO='ajoel@riseshinesupports.com', ENDPOINT='https://formsubmit.co/ajax/'+TO;
+const T={
+en:{tabCatalog:'Catalog',tabEvents:'Calendar',tabMy:'My stuff',group:'Weekday group',outing:'Outing',class:'Free library class',classNote:'Free and open to everyone, all abilities. No cooking experience needed. Spots are limited, so please sign up ahead.',special:'Special event',all:'All',groups:'Weekday groups',outings:'Outings',specials:'Special events',
+catTitle:m=>`${m} activities`,catSub:'These are our supported community outings: small groups out in the community, with support to navigate our social environment. Pick a type below, or tap an activity to learn more and sign up.',noTag:k=>`No ${k} activities this month. Check back next month, or call us to ask.`,typeQ:'What are you into?',search:'Search activities',searchPh:'Search: art, market, bingo…',none:q=>`Nothing matches “${q}”. Try another word.`,
+every:d=>`Every ${d}`,when:'When',time:'Time',where:'Where',cost:'Cost',bring:'What to bring',dates:'Dates',funding:'Ask us about funding',ride:'Rides to and from home are included. Times include travel. Small groups of 3–4.',groupNote:'Each day is its own group. Sign up for one or both.',
+register:'Sign up',remindAll:'Remind me before each group',remindOne:'Remind me',reminderOn:'✓ Reminder on',back:'← Back to catalog',
+regTitle:'Sign up for activities',regSub:`Choose the activities you’re interested in and ${CONTACT} will reach out to confirm your spot. Sending this form doesn’t guarantee a spot.`,
+contactInfo:'Contact information',pName:'Participant’s name',rName:'Your name and relationship, if signing up for someone else',phone:'Phone',email:'Email',prefLang:'Preferred language',reach:'Best way to reach you',call:'Call',text:'Text',
+which:'Which activities?',selectAll:'Select all that apply',fundQ:'How will services be funded?',fundHint:'This helps us plan. We’ll confirm funding details with you before your first activity.',
+fSLS:'Medicaid waiver: Supported Living Services (SLS)',fDD:'Medicaid waiver: Developmental Disabilities (DD)',soon:'Coming soon',fGrant:'Grant funding (such as FSSP or the ASD Program through my case management agency)',fPrivate:'Private pay',fUnsure:'Not sure yet. I’d like help exploring options.',
+waiverQ:'Using a Medicaid waiver? Here’s how it works',waiver:['<b>You:</b> Let your case manager (CM) know you’d like Rise & Shine for Supported Community Connections (SCC). A quick call or email is enough.','<b>Us:</b> We reach out to your CM, share the activities and units you need, and follow up until everything is in place.','<b>Your CM:</b> Adds the units to your Person-Centered Support Plan (PCSP/IP) and Prior Authorization Request (PAR). We confirm it before your first activity.'],
+waiverMore:'Already get SCC from another agency? That’s okay. You can use more than one provider agency (PASA) for the same service, as long as your plan has enough units. We’ll work that out with your CM.',
+cma:'Case management agency (optional)',anything:'Anything that would help us plan (optional)',privacy:'Please don’t include Medicaid ID numbers or medical information here. We’ll collect what we need securely when we follow up.',
+ack:`I understand Rise & Shine will contact me to confirm my spot.`,send:'Send sign-up',sending:'Sending…',
+eReq:'Please fill in the required fields marked *.',eAct:'Please choose at least one activity.',eFund:'Please choose a funding option.',eAck:'Please check the box at the bottom.',eOpt:'Please choose show only or dinner + show.',eContact:'Please add a phone number or email.',
+thanks:'Thank you! Your sign-up was sent.',thanksSub:`${CONTACT} will contact you soon to confirm your spot. Questions? Call ${PHONE}.`,
+failT:'We couldn’t send that automatically.',failSub:`Tap a button below to send it from your phone instead, or call ${CONTACT} at ${PHONE}.`,byEmail:'Send by email',byText:'Send by text',
+calTitle:'Calendar',calSub:'Every activity and holiday this month. Tap Remind me to get a heads-up the day before.',
+notifOn:'Reminders are on',notifOff:'Get reminders on this phone',notifOnSub:'We’ll remind you the day before each activity you pick.',notifOffSub:'Reminders for activities you pick, plus a note when next month’s catalog is ready.',turnOn:'Turn on reminders',test:'Send a test reminder',
+myTitle:'My stuff',mySub:'Your sign-ups and reminders, saved on this phone.',signups:'Sign-ups',reminders:'Reminders',noSign:'No sign-ups yet.',noRem:'No reminders yet.',browse:'Browse the catalog',pending:'Waiting for confirmation',notSent:'Not sent yet',remove:'Remove',
+welcomeT:'Welcome to Rise & Shine',welcomeB:'Browse this month’s activities and turn on reminders so you never miss a group.',setT:'Reminder set',setB:(t,d)=>`We’ll remind you the day before ${t} on ${d}.`,notifT:'Reminders are on',notifB:'You’ll get a heads-up the day before your activities.',
+testT:t=>`Tomorrow: ${t}`,testB:(tm,p)=>`${tm}${p?' · '+p:''}. Tap for details.`,sentT:'Sign-up sent',sentB:`${CONTACT} will contact you to confirm your spot.`,
+installB:'<b>Get the free app.</b> On your phone, open this page and choose Add to Home Screen (in the Safari share menu or the Chrome menu). No app store needed.',install:'Install',installHow:'Use Add to Home Screen in your browser’s share or menu button.',
+notifs:'Notifications',close:'Close',questions:`Questions? Call or text ${CONTACT} at ${PHONE}.`,other:'Other'},
+es:{tabCatalog:'Catálogo',tabEvents:'Calendario',tabMy:'Lo mío',group:'Grupo entre semana',outing:'Salida',class:'Clase gratis en la biblioteca',classNote:'Gratis y abierta a todos, de todas las capacidades. No se necesita experiencia en la cocina. Los lugares son limitados, así que inscríbase con anticipación.',special:'Evento especial',all:'Todo',groups:'Grupos entre semana',outings:'Salidas',specials:'Eventos especiales',
+catTitle:m=>`Actividades de ${m}`,catSub:'Estas son nuestras salidas comunitarias con apoyo: grupos pequeños en la comunidad, con apoyo para desenvolverse en nuestro entorno social. Elija un tipo abajo, o toque una actividad para ver más e inscribirse.',noTag:k=>`No hay actividades de ${k} este mes. Vuelva el próximo mes, o llámenos para preguntar.`,typeQ:'¿Qué le interesa?',search:'Buscar actividades',searchPh:'Buscar: arte, mercado, lotería…',none:q=>`No hay resultados para “${q}”. Pruebe otra palabra.`,
+every:d=>`Cada ${d}`,when:'Cuándo',time:'Hora',where:'Dónde',cost:'Costo',bring:'Qué traer',dates:'Fechas',funding:'Pregúntenos sobre el financiamiento',ride:'El transporte de ida y vuelta a casa está incluido. Los horarios incluyen el viaje. Grupos de 3 a 4.',groupNote:'Cada día es un grupo distinto. Inscríbase en uno o en los dos.',
+register:'Inscribirme',remindAll:'Recordarme antes de cada grupo',remindOne:'Recordarme',reminderOn:'✓ Recordatorio activo',back:'← Volver al catálogo',
+regTitle:'Inscripción para actividades',regSub:`Elija las actividades que le interesan y ${CONTACT} se comunicará con usted para confirmar su lugar. Enviar este formulario no garantiza un lugar.`,
+contactInfo:'Información de contacto',pName:'Nombre del participante',rName:'Su nombre y relación, si inscribe a otra persona',phone:'Teléfono',email:'Correo electrónico',prefLang:'Idioma preferido',reach:'Mejor forma de contactarle',call:'Llamada',text:'Mensaje',
+which:'¿Qué actividades?',selectAll:'Marque todas las que apliquen',fundQ:'¿Cómo se financiarán los servicios?',fundHint:'Esto nos ayuda a planificar. Confirmaremos los detalles de financiamiento con usted antes de su primera actividad.',
+fSLS:'Exención de Medicaid: Servicios de Vida con Apoyo (SLS)',fDD:'Exención de Medicaid: Discapacidades del Desarrollo (DD)',soon:'Próximamente',fGrant:'Fondos de subvención (como FSSP o el Programa ASD a través de mi agencia de manejo de casos)',fPrivate:'Pago privado',fUnsure:'Todavía no sé. Quisiera ayuda para ver mis opciones.',
+waiverQ:'¿Va a usar una exención de Medicaid? Así funciona',waiver:['<b>Usted:</b> Avise a su administrador de casos (CM) que quiere a Rise & Shine para Supported Community Connections (SCC). Basta con una llamada o un correo.','<b>Nosotros:</b> Nos comunicamos con su CM, le compartimos las actividades y unidades que necesita, y damos seguimiento hasta que todo esté listo.','<b>Su CM:</b> Agrega las unidades a su Plan de Apoyo Centrado en la Persona (PCSP/IP) y a la Solicitud de Autorización Previa (PAR). Lo confirmamos antes de su primera actividad.'],
+waiverMore:'¿Ya recibe SCC de otra agencia? No hay problema. Puede usar más de una agencia proveedora (PASA) para el mismo servicio, siempre que su plan tenga suficientes unidades. Lo resolvemos con su CM.',
+cma:'Agencia de manejo de casos (opcional)',anything:'Algo que nos ayude a planificar (opcional)',privacy:'Por favor no incluya números de Medicaid ni información médica aquí. Recopilaremos lo necesario de forma segura cuando le contactemos.',
+ack:'Entiendo que Rise & Shine se comunicará conmigo para confirmar mi lugar.',send:'Enviar inscripción',sending:'Enviando…',
+eReq:'Complete los campos obligatorios marcados con *.',eAct:'Elija al menos una actividad.',eFund:'Elija una opción de financiamiento.',eAck:'Marque la casilla al final.',eOpt:'Elija solo función o cena + función.',eContact:'Agregue un teléfono o correo.',
+thanks:'¡Gracias! Su inscripción fue enviada.',thanksSub:`${CONTACT} se comunicará con usted pronto para confirmar su lugar. ¿Preguntas? Llame al ${PHONE}.`,
+failT:'No pudimos enviarlo automáticamente.',failSub:`Toque un botón para enviarlo desde su teléfono, o llame a ${CONTACT} al ${PHONE}.`,byEmail:'Enviar por correo',byText:'Enviar por mensaje',
+calTitle:'Calendario',calSub:'Todas las actividades y días festivos del mes. Toque Recordarme para recibir un aviso el día antes.',
+notifOn:'Los recordatorios están activos',notifOff:'Reciba recordatorios en este teléfono',notifOnSub:'Le recordaremos el día antes de cada actividad que elija.',notifOffSub:'Recordatorios de las actividades que elija, y un aviso cuando salga el catálogo del próximo mes.',turnOn:'Activar recordatorios',test:'Enviar un recordatorio de prueba',
+myTitle:'Lo mío',mySub:'Sus inscripciones y recordatorios, guardados en este teléfono.',signups:'Inscripciones',reminders:'Recordatorios',noSign:'Todavía no hay inscripciones.',noRem:'Todavía no hay recordatorios.',browse:'Ver el catálogo',pending:'Esperando confirmación',notSent:'Sin enviar',remove:'Quitar',
+welcomeT:'Bienvenidos a Rise & Shine',welcomeB:'Vea las actividades del mes y active los recordatorios para no perderse ningún grupo.',setT:'Recordatorio listo',setB:(t,d)=>`Le recordaremos el día antes de ${t}, el ${d}.`,notifT:'Recordatorios activos',notifB:'Recibirá un aviso el día antes de sus actividades.',
+testT:t=>`Mañana: ${t}`,testB:(tm,p)=>`${tm}${p?' · '+p:''}. Toque para ver detalles.`,sentT:'Inscripción enviada',sentB:`${CONTACT} se comunicará con usted para confirmar su lugar.`,
+installB:'<b>Descargue la app gratis.</b> En su teléfono, abra esta página y elija Agregar a pantalla de inicio (en el menú de compartir de Safari o el menú de Chrome). No necesita tienda de apps.',install:'Instalar',installHow:'Use Agregar a pantalla de inicio en el menú de su navegador.',
+notifs:'Notificaciones',close:'Cerrar',questions:`¿Preguntas? Llame o mande mensaje a ${CONTACT} al ${PHONE}.`,other:'Otro'}
+};
+const TAGS={'Art':['Art','Arte'],'Cooking':['Cooking','Cocina'],'Games':['Games','Juegos'],'Recreation':['Recreation','Recreación'],'Outdoors':['Outdoors','Aire libre'],'Skill-Building':['Skill-Building','Desarrollo de habilidades'],'Mentorship':['Mentorship','Mentoría'],'Volunteering':['Volunteering','Voluntariado'],'Culture':['Culture','Cultura'],'Theater & Music':['Theater & Music','Teatro y música'],'Holiday':['Holiday','Festividades']};
+const tagName=k=>(TAGS[k]||[k,k])[S.lang==='es'?1:0];
+const TYPES={group:{c:'#1F4A2C',c2:'#8fd1a2'},class:{c:'#8a5d00',c2:'#fff1c7'},outing:{c:'#24507A',c2:'#B7D2E8'},special:{c:'#E3A21A',c2:'#fff1c7'}};
+let ITEMS=[],DAYS=[],byId={};
+let S={lang:null,regs:{},reminders:{},inbox:[],notify:false,tag:'all',q:''};
+try{const s=JSON.parse(localStorage.getItem('rs-app2')||'null');if(s)S={...S,...s}}catch(e){}
+if(!S.lang) S.lang=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';
+const save=()=>{try{localStorage.setItem('rs-app2',JSON.stringify(S))}catch(e){}};
+const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==='function'?v(...a):v};
+const L=()=>S.lang==='es'?'es-US':'en-US';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loc=(i,k)=>i[k+'_'+S.lang]||i[k+'_en']||'';
+const normDate=x=>{x=x.trim();let m=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m){const u=x.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(u)m=[0,u[3].length===2?'20'+u[3]:u[3],u[1],u[2]]}return m?`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`:null};
+const normTime=x=>{const m=(x||'').trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]\.?m\.?)?$/i);if(!m)return '09:00';let h=+m[1];const ap=(m[3]||'').toLowerCase();if(ap.startsWith('p')&&h<12)h+=12;if(ap.startsWith('a')&&h===12)h=0;return String(h).padStart(2,'0')+':'+m[2]};
+const dt=(d,start)=>new Date(d+'T'+normTime(start));
+const fmtDay=d=>dt(d).toLocaleDateString(L(),{weekday:'short',month:'short',day:'numeric'});
+const fmtShort=d=>dt(d).toLocaleDateString(L(),{month:'short',day:'numeric'});
+const weekday=d=>dt(d).toLocaleDateString(L(),{weekday:'long'});
+
+function parseCSV(x){const rows=[];let row=[],f='',q=false;for(let i=0;i<x.length;i++){const c=x[i];if(q){if(c==='"'){if(x[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&x[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
+function load(text){
+  const rows=parseCSV(text.trim()),h=rows.shift().map(x=>x.trim().toLowerCase());
+  const all=rows.filter(r=>r.length>1&&r[0].trim()).map(r=>{const o=Object.fromEntries(h.map((k,n)=>[k,(r[n]||'').trim()]));o.id=o.id.replace(/[^\w-]/g,'');o.tags=(o.tags||'').split(';').map(x=>x.trim()).filter(Boolean);o.dates=(o.dates||'').split(/[;,]/).map(normDate).filter(Boolean);return o});
+  ITEMS=all.filter(o=>TYPES[o.type]&&o.dates.length);
+  DAYS=all.filter(o=>(o.type==='holiday'||o.type==='closed')&&o.dates.length);
+  byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+}
+const seedEl=document.getElementById('seed');
+load(seedEl.textContent);
+
+function art(i){
+  if(i.image&&(/^([\w-]+\/)*[\w.-]+\.(jpe?g|png|webp)$/i.test(i.image)||/^https:\/\/[^\s"'<>]+$/i.test(i.image)))return `<img class="art" src="${esc(i.image)}" alt="${esc(loc(i,'title'))}" loading="lazy" style="object-fit:cover">`;
+  const k=TYPES[i.type];let s=[...i.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0||1;const r=()=>(s=s*16807%2147483647)/2147483647;
+  let dots='';for(let n=0;n<10;n++)dots+=`<circle cx="${(r()*320)|0}" cy="${(r()*110)|0}" r="${(2+r()*3)|0}" fill="#fff" opacity=".35"/>`;
+  const sun=`<circle cx="160" cy="150" r="46" fill="#E3A21A"/>`;
+  const hills=`<path d="M-10 200 70 120l50 40 60-70 70 70 30-30 60 70Z" fill="${k.c2}" opacity=".55"/>`;
+  const g={
+    'creative-connections':`<path d="M160 52c50 0 84 28 84 60 0 20-18 26-34 22-14-4-24 6-18 18 8 16-8 26-34 26-46 0-80-28-80-64s36-62 82-62Z" fill="#F5EBDD"/><circle cx="124" cy="96" r="11" fill="#E3A21A"/><circle cx="158" cy="78" r="11" fill="#24507A"/><circle cx="196" cy="88" r="11" fill="#c0482b"/><circle cx="118" cy="132" r="11" fill="#8fd1a2"/>`,
+    'adventure-club':`${sun}<path d="M-10 200 90 96l60 50 50-60 130 114Z" fill="#F5EBDD"/><path d="M150 200c-20-30 40-40 20-70" stroke="${k.c}" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+    'holiday-market':`<path d="M110 70h100l-10 80h-80Z" fill="#F5EBDD"/><path d="M100 70h120l-10-26h-100Z" fill="#E3A21A"/><path d="M120 50l10 20M150 50l5 20M180 50l-5 20M200 50l-10 20" stroke="#fff" stroke-width="4"/><path d="M90 168h140" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M130 150v18M190 150v18" stroke="#F5EBDD" stroke-width="5"/>`,
+    loteria:`${[0,1,2].map(x=>[0,1].map(y=>`<rect x="${92+x*48}" y="${50+y*56}" width="40" height="50" rx="5" fill="${(x+y)%2?'#F5EBDD':'#fff'}"/><circle cx="${112+x*48}" cy="${75+y*56}" r="10" fill="${['#c0482b','#1F4A2C','#24507A'][(x+y*2)%3]}"/>`).join('')).join('')}<circle cx="216" cy="131" r="14" fill="#1B1F1C" opacity=".75"/>`,
+    'brookdale-booth':`<rect x="96" y="60" width="128" height="86" rx="6" fill="#F5EBDD" transform="rotate(-6 160 103)"/><path d="M104 66l56 44 56-44" fill="none" stroke="#c0482b" stroke-width="5" transform="rotate(-6 160 103)"/><rect x="190" y="74" width="20" height="24" rx="2" fill="#1F4A2C" transform="rotate(-6 160 103)"/>`,
+    scrooge:`<rect x="128" y="56" width="64" height="70" rx="4" fill="#1B1F1C"/><rect x="104" y="122" width="112" height="16" rx="8" fill="#1B1F1C"/><rect x="128" y="104" width="64" height="12" fill="#c0482b"/><path d="M60 200V40h40c-10 50-10 110 0 160ZM260 200V40h-40c10 50 10 110 0 160Z" fill="#7a1f2b"/>`,
+    christkindlmarket:`<path d="M90 120 160 60l70 60Z" fill="#c0482b"/><rect x="104" y="120" width="112" height="44" fill="#F5EBDD"/><path d="M104 120h112" stroke="#E3A21A" stroke-width="6"/><circle cx="130" cy="142" r="8" fill="#E3A21A"/><circle cx="160" cy="142" r="8" fill="#1F4A2C"/><circle cx="190" cy="142" r="8" fill="#24507A"/><circle cx="160" cy="56" r="6" fill="#E3A21A"/>`
+  }[i.id]||`${sun}<path d="M-10 200 100 110l60 50 60-60 110 100Z" fill="#F5EBDD"/>`;
+  return `<svg class="art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(loc(i,'title'))}"><rect width="320" height="200" fill="${k.c}"/>${dots}${i.id==='adventure-club'?'':hills}${g}</svg>`;
+}
+const kind=i=>t(i.type);
+const schedule=i=>i.type==='group'?`${t('every',weekday(i.dates[0]))} · ${i.time}`:`${fmtDay(i.dates[0])} · ${i.time}`;
+const costShort=i=>{const c=loc(i,'cost');return c?c.split('·')[0].trim():t('funding')};
+const isReg=id=>!!S.regs[id];
+const remKey=(id,d)=>id+'@'+d;
+
+function card(i){
+  return `<button class="card" data-go="${i.id}">${art(i)}<div class="body"><span class="kind">${esc(kind(i))}</span><h3>${esc(loc(i,'title'))}</h3>
+  <div class="meta"><b>${esc(schedule(i))}</b><br>${esc(costShort(i))}</div>${i.tags.length?`<div class="tagrow">${i.tags.map(k=>`<span class="tag">${esc(tagName(k))}</span>`).join('')}</div>`:''}${isReg(i.id)?`<span class="tag yes">${t('pending')}</span>`:''}</div></button>`;
+}
+const monthName=()=>{const d=ITEMS[0]?.dates[0];return d?dt(d).toLocaleDateString(L(),{month:'long'}):''};
+function viewCatalog(){
+  const used=[...new Set(ITEMS.flatMap(i=>i.tags))],tags=['all',...Object.keys(TAGS).filter(k=>used.includes(k)||k==='Mentorship'||k==='Skill-Building'),...used.filter(k=>!TAGS[k])];
+  if(!tags.includes(S.tag))S.tag='all';
+  const q=S.q.trim().toLowerCase();
+  const list=ITEMS.filter(i=>(S.tag==='all'||i.tags.includes(S.tag))&&(!q||[i.title_en,i.title_es,i.desc_en,i.desc_es,i.place,...i.tags,...i.tags.map(k=>(TAGS[k]||[]).join(' '))].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>{const ka=(a.type==='group'?'0':'1')+a.dates[0],kb=(b.type==='group'?'0':'1')+b.dates[0];return ka<kb?-1:ka>kb?1:0});
+  const m=monthName();
+  return `${window.top!==window?'':`<div class="install"><img src="icon-192.png" alt="" width="40" height="40" style="border-radius:9px"><p>${t('installB')}</p><button class="btn ghost" id="installBtn">${t('install')}</button></div>`}
+  <h1>${esc(t('catTitle',m.charAt(0).toUpperCase()+m.slice(1)))}</h1><p class="sub">${t('catSub')}</p>
+  <div class="search"><input id="q" type="search" placeholder="${esc(t('searchPh'))}" value="${esc(S.q)}" aria-label="${esc(t('search'))}"></div>
+  <p class="qlabel" style="margin:4px 0 8px">${t('typeQ')}</p><div class="chips" role="group" aria-label="${esc(t('typeQ'))}">${tags.map(k=>`<button class="chip" data-tag="${esc(k)}" aria-pressed="${S.tag===k}">${esc(k==='all'?t('all'):tagName(k))}</button>`).join('')}</div>
+  <div class="grid">${list.length?list.map(card).join(''):`<div class="empty">${esc(q?t('none',S.q):t('noTag',tagName(S.tag)))}</div>`}</div>
+  <p class="contact">${esc(t('questions'))}</p>`;
+}
+
+function viewItem(id){
+  const i=byId[id];if(!i)return viewCatalog();
+  const allOn=i.dates.every(d=>S.reminders[remKey(id,d)]);
+  const bring=loc(i,'bring'),place=i.place,opts=loc(i,'options');
+  return `<a class="back" href="#catalog">${t('back')}</a>
+  <div class="detail"><div>${art(i)}</div><div>
+  <span class="kind">${esc(kind(i))}</span>${i.tags.length?` <span class="tagrow" style="display:inline-flex">${i.tags.map(k=>`<button class="tag" data-tag="${esc(k)}" style="border:0;cursor:pointer">${esc(tagName(k))}</button>`).join('')}</span>`:''}<h1 style="margin-top:4px">${esc(loc(i,'title'))}</h1><p>${esc(loc(i,'desc'))}</p>
+  <div class="facts">
+   <div class="fact"><span>${i.type==='group'?t('dates'):t('when')}</span><div>${i.type==='group'?`<div style="margin-bottom:6px">${esc(t('every',weekday(i.dates[0])))}</div><div class="dates">${i.dates.map(d=>`<b>${esc(fmtShort(d))}</b>`).join('')}</div>`:`<b>${esc(fmtDay(i.dates[0]))}</b>`}</div></div>
+   <div class="fact"><span>${t('time')}</span><b>${esc(i.time)}</b></div>
+   ${place?`<div class="fact"><span>${t('where')}</span><b>${esc(place)}</b></div>`:''}
+   <div class="fact"><span>${t('cost')}</span><b>${esc(loc(i,'cost')||t('funding'))}</b></div>
+   ${bring?`<div class="fact"><span>${t('bring')}</span><div>${esc(bring)}</div></div>`:''}
+  </div>
+  <p class="note-box">${t(i.type==='group'?'groupNote':i.type==='class'?'classNote':'ride')}</p>
+  <div class="row"><a class="btn" href="#register/${id}">${t('register')}</a>
+  <button class="bell" data-remindall="${id}" aria-pressed="${allOn}">${allOn?t('reminderOn'):i.type==='group'?t('remindAll'):t('remindOne')}</button></div>
+  </div></div>`;
+}
+
+function viewRegister(pre){
+  const opt=(name,val,label,checked,sub)=>`<label class="opt"><input type="${name==='acts'?'checkbox':'radio'}" name="${name}" value="${esc(val)}"${checked?' checked':''}><span>${label}${sub?`<small>${sub}</small>`:''}</span></label>`;
+  const acts=ITEMS.map(i=>{const o=loc(i,'options').split('|').filter(Boolean);
+    return opt('acts',i.id,esc(loc(i,'title')),i.id===pre,esc(i.type==='group'?`${t('every',weekday(i.dates[0]))}, ${i.time} (${i.dates.map(fmtShort).join(', ')})`:`${fmtDay(i.dates[0])}, ${i.time}`))+
+    (o.length?`<div class="subopts pills" data-for="${i.id}">${o.map((x,n)=>opt('opt-'+i.id,n,esc(x))).join('')}</div>`:'')}).join('');
+  return `<a class="back" href="${pre?'#item-'+pre:'#catalog'}">${t('back')}</a>
+  <h1>${t('regTitle')}</h1><p class="sub">${esc(t('regSub'))}</p>
+  <form class="panel" id="regForm" novalidate>
+  <fieldset><legend>${t('contactInfo')}</legend>
+   <div class="field"><label for="f-name">${t('pName')} <span class="req">*</span></label><input id="f-name" autocomplete="name"></div>
+   <div class="field"><label for="f-rel">${t('rName')}</label><input id="f-rel"></div>
+   <div class="two"><div class="field"><label for="f-phone">${t('phone')} <span class="req">*</span></label><input id="f-phone" type="tel" autocomplete="tel"></div>
+   <div class="field"><label for="f-email">${t('email')}</label><input id="f-email" type="email" autocomplete="email"></div></div>
+   <div class="field"><span class="qlabel">${t('prefLang')}</span><div class="pills">${['English','Español','ASL',t('other')].map((x,n)=>opt('plang',x,x,n===(S.lang==='es'?1:0))).join('')}</div></div>
+   <div class="field"><span class="qlabel">${t('reach')}</span><div class="pills">${[t('call'),t('text'),t('email')].map((x,n)=>opt('reach',x,x,n===0)).join('')}</div></div>
+  </fieldset>
+  <fieldset><legend>${t('which')} <span class="req">*</span></legend><p class="hint" style="margin-top:-6px">${t('selectAll')}</p>${acts}</fieldset>
+  <fieldset><legend>${t('fundQ')} <span class="req">*</span></legend><p class="hint" style="margin-top:-6px">${t('fundHint')}</p>
+   ${opt('fund','SLS',t('fSLS'),0,t('soon'))}${opt('fund','DD',t('fDD'),0,t('soon'))}
+   <details class="waiver"><summary>${t('waiverQ')}</summary><ol>${t('waiver').map(x=>`<li>${x}</li>`).join('')}</ol><p class="hint" style="margin:0">${t('waiverMore')}</p></details>
+   ${opt('fund','Grant',t('fGrant'))}${opt('fund','Private pay',t('fPrivate'))}${opt('fund','Not sure',t('fUnsure'))}
+   <div class="field" style="margin-top:10px"><label for="f-cma">${t('cma')}</label><input id="f-cma"></div>
+  </fieldset>
+  <fieldset><div class="field"><label for="f-notes">${t('anything')}</label><textarea id="f-notes" rows="3"></textarea><span class="hint">${t('privacy')}</span></div>
+   <label class="opt"><input type="checkbox" id="f-ack"><span>${t('ack')} <span class="req">*</span></span></label></fieldset>
+  <div class="err" id="f-err" role="alert"></div>
+  <button class="btn gold" type="submit" id="f-send">${t('send')}</button>
+  </form>`;
+}
+function viewDone(ok,mail,sms,txt){
+  return ok?`<div class="panel done"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#1F4A2C"/><path d="M22 37l10 10 19-21" stroke="#E3A21A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="margin-top:12px">${t('thanks')}</h1><p>${esc(t('thanksSub'))}</p><div class="row" style="justify-content:center"><a class="btn" href="#my">${t('tabMy')}</a><a class="btn ghost" href="#catalog">${t('back')}</a></div></div>`
+  :`<div class="panel done"><h1>${t('failT')}</h1><p>${esc(t('failSub'))}</p><p><b style="font-size:22px">${PHONE}</b><br><span class="hint">${TO}</span></p><div class="row" style="justify-content:center">${txt?`<a class="btn gold" href="${esc(sms)}">${t('byText')}</a><a class="btn ghost" href="${esc(mail)}">${t('byEmail')}</a>`:`<a class="btn gold" href="${esc(mail)}">${t('byEmail')}</a><a class="btn ghost" href="${esc(sms)}">${t('byText')}</a>`}</div><p><a href="#catalog">${t('back')}</a></p></div>`;
+}
+
+function viewEvents(){
+  const rows=[];
+  ITEMS.forEach(i=>i.dates.forEach(d=>rows.push({d,i})));
+  DAYS.forEach(h=>h.dates.forEach(d=>rows.push({d,h})));
+  rows.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.h?-1:1));
+  let month='',out='';
+  for(const r of rows){
+    const D=dt(r.d),m=D.toLocaleDateString(L(),{month:'long',year:'numeric'});
+    if(m!==month){month=m;out+=`<div class="month">${esc(m.charAt(0).toUpperCase()+m.slice(1))}</div>`}
+    const day=`<div class="day"><b>${D.getDate()}</b><span>${esc(D.toLocaleDateString(L(),{weekday:'short'}))}</span></div>`;
+    if(r.h){out+=`<div class="ev hol${r.h.type==='closed'?' closed':''}">${day}<p>${esc(loc(r.h,'title'))}</p></div>`;continue}
+    const i=r.i,on=!!S.reminders[remKey(i.id,r.d)];
+    out+=`<div class="ev">${day}<div><h3><a href="#item-${i.id}">${esc(loc(i,'title'))}</a></h3><p>${esc(i.time)} · ${esc(kind(i))}${isReg(i.id)?` · <b style="color:var(--ok)">${t('pending')}</b>`:''}</p></div>
+    <button class="bell" data-remind="${i.id}" data-date="${r.d}" aria-pressed="${on}">${on?t('reminderOn'):t('remindOne')}</button></div>`;
+  }
+  return `<h1>${t('calTitle')}</h1><p class="sub">${t('calSub')}</p>
+  <div class="optin"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1F4A2C"/><path d="M16 21a8 8 0 1 1 16 0c0 8 3 10 3 10H13s3-2 3-10Z" fill="#F5EBDD"/><circle cx="24" cy="35" r="3" fill="#E3A21A"/></svg>
+  <div><b>${S.notify?t('notifOn'):t('notifOff')}</b><div class="hint">${S.notify?t('notifOnSub'):t('notifOffSub')}</div></div>
+  ${S.notify?`<button class="btn ghost" id="testNote">${t('test')}</button>`:`<button class="btn" id="optIn">${t('turnOn')}</button>`}</div>${out}`;
+}
+
+function viewMy(){
+  const regs=Object.keys(S.regs).map(id=>byId[id]).filter(Boolean);
+  const rem=Object.keys(S.reminders).map(k=>{const [id,d]=k.split('@');return byId[id]?{i:byId[id],d,k}:null}).filter(Boolean).sort((a,b)=>a.d<b.d?-1:1);
+  const row=(i,sub,extra)=>`<div class="mine">${art(i)}<div><h3><a href="#item-${i.id}" style="color:inherit">${esc(loc(i,'title'))}</a></h3><p>${esc(sub)}</p></div>${extra}</div>`;
+  return `<h1>${t('myTitle')}</h1><p class="sub">${t('mySub')}</p>
+  <div class="cols"><section><h2 style="margin-top:6px">${t('signups')} (${regs.length})</h2><div class="list">${regs.length?regs.map(i=>row(i,schedule(i),`<span class="tag ${S.regs[i.id].sent?'yes':''}">${S.regs[i.id].sent?t('pending'):t('notSent')}</span>`)).join(''):`<div class="empty">${t('noSign')} <a href="#catalog">${t('browse')}</a></div>`}</div></section>
+  <section><h2 style="margin-top:6px">${t('reminders')} (${rem.length})</h2><div class="list">${rem.length?rem.map(r=>row(r.i,`${fmtDay(r.d)} · ${r.i.time}`,`<button class="link" data-unrem="${esc(r.k)}">${t('remove')}</button>`)).join(''):`<div class="empty">${t('noRem')}</div>`}</div></section></div>
+  <p class="contact">${esc(t('questions'))}</p>`;
+}
+
+function toast(a,b){const h=document.getElementById('toastHost');h.innerHTML=`<div class="toast" role="status"><img src="icon-192.png" alt=""><div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`;clearTimeout(toast.h);toast.h=setTimeout(()=>h.innerHTML='',4500)}
+function notify(a,b){
+  S.inbox.unshift({t:a,b,at:new Date().toISOString(),read:false});save();badge();
+  try{if(S.notify&&'Notification' in window&&Notification.permission==='granted'){new Notification(a,{body:b,icon:'icon-192.png'});return}}catch(e){}
+  toast(a,b);
+}
+function badge(){const n=S.inbox.filter(x=>!x.read).length,el=document.getElementById('unread');el.hidden=!n;el.textContent=n}
+function drawer(open){
+  const d=document.getElementById('drawer');if(!open){d.hidden=true;return}
+  d.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${t('notifs')}</h2><button class="link" id="closeDrawer">${t('close')}</button></div>${S.inbox.map(n=>`<div class="note"><div><b>${esc(n.t)}</b><p>${esc(n.b)}</p></div><time>${esc(new Date(n.at).toLocaleDateString(L(),{month:'short',day:'numeric'}))}</time></div>`).join('')}`;
+  d.hidden=false;S.inbox.forEach(n=>n.read=true);save();badge();
+}
+if(!S.inbox.length)S.inbox=[{t:t('welcomeT'),b:t('welcomeB'),at:new Date().toISOString(),read:false}];
+
+let doneState=null;
+function render(keepScroll){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  document.getElementById('bellBtn').setAttribute('aria-label',t('notifs'));
+  const h=(location.hash||'#catalog').slice(1),[route,arg]=h.split('/');
+  let tab='catalog',html;
+  if(route.startsWith('item-'))html=viewItem(route.slice(5));
+  else if(route==='register')html=viewRegister(arg);
+  else if(route==='done')html=doneState?viewDone(doneState.ok,doneState.mail,doneState.sms,doneState.txt):viewCatalog();
+  else if(route==='events'){tab='events';html=viewEvents()}
+  else if(route==='my'){tab='my';html=viewMy()}
+  else html=viewCatalog();
+  document.getElementById('view').innerHTML=html;
+  document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(!keepScroll)window.scrollTo(0,0);
+}
+function setRem(id,d,on){const k=remKey(id,d);if(on)S.reminders[k]=true;else delete S.reminders[k]}
+async function optIn(){
+  try{if('Notification' in window)await Notification.requestPermission()}catch(e){}
+  S.notify=true;save();render(1);notify(t('notifT'),t('notifB'));
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-go],[data-tag],[data-remind],[data-remindall],[data-unrem],[data-lang],#optIn,#testNote,#bellBtn,#closeDrawer,#installBtn');
+  if(!el){if(!e.target.closest('#drawer'))drawer(false);return}
+  const ds=el.dataset;
+  if(ds.go)location.hash='item-'+ds.go;
+  else if(ds.tag){S.tag=ds.tag;save();if((location.hash||'#catalog').startsWith('#catalog'))render(1);else location.hash='catalog'}
+  else if(ds.lang){S.lang=ds.lang;save();render(1)}
+  else if(ds.remind){const i=byId[ds.remind],on=!S.reminders[remKey(i.id,ds.date)];setRem(i.id,ds.date,on);save();render(1);if(on)notify(t('setT'),t('setB',loc(i,'title'),fmtDay(ds.date)))}
+  else if(ds.remindall){const i=byId[ds.remindall],on=!i.dates.every(d=>S.reminders[remKey(i.id,d)]);i.dates.forEach(d=>setRem(i.id,d,on));save();render(1);if(on)notify(t('setT'),t('setB',loc(i,'title'),i.dates.map(fmtShort).join(', ')))}
+  else if(ds.unrem){delete S.reminders[ds.unrem];save();render(1)}
+  else if(el.id==='optIn')optIn();
+  else if(el.id==='testNote'){const k=Object.keys(S.reminders).sort((a,b)=>a.split('@')[1]<b.split('@')[1]?-1:1)[0];const i=k?byId[k.split('@')[0]]:ITEMS[0];notify(t('testT',loc(i,'title')),t('testB',i.time,i.place))}
+  else if(el.id==='bellBtn'){e.stopPropagation();drawer(document.getElementById('drawer').hidden)}
+  else if(el.id==='closeDrawer')drawer(false);
+  else if(el.id==='installBtn'){if(window._ip){window._ip.prompt();window._ip=null}else toast(t('install'),t('installHow'))}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;render(1);const q=document.getElementById('q');q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='regForm')return;e.preventDefault();
+  const f=e.target,v=id=>document.getElementById(id).value.trim(),err=document.getElementById('f-err');
+  const acts=[...f.querySelectorAll('input[name=acts]:checked')].map(x=>x.value);
+  const fund=f.querySelector('input[name=fund]:checked');
+  if(!v('f-name')||!v('f-phone')){err.textContent=t('eReq');return}
+  if(!acts.length){err.textContent=t('eAct');return}
+  for(const id of acts){const g=f.querySelector(`[data-for="${id}"]`);if(g&&!g.querySelector('input:checked')){err.textContent=t('eOpt');return}}
+  if(!fund){err.textContent=t('eFund');return}
+  if(!document.getElementById('f-ack').checked){err.textContent=t('eAck');return}
+  err.textContent='';
+  const pick=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
+  const actText=acts.map(id=>{const i=byId[id],g=f.querySelector(`[data-for="${id}"] input:checked`);return `${i.title_en}${g?' ('+i.options_en.split('|')[+g.value]+')':''} - ${i.type==='group'?i.dates.join(', '):i.dates[0]} ${i.time}`});
+  const data={_subject:'New sign-up: '+v('f-name'),_template:'table',_captcha:'false','Participant':v('f-name'),'Signed up by / relationship':v('f-rel'),'Phone':v('f-phone'),'Email':v('f-email'),'Preferred language':pick('plang'),'Best way to reach':pick('reach'),'Activities':actText.join('\n'),'Funding':fund.value,'Case management agency':v('f-cma'),'Notes':v('f-notes'),'App language':S.lang};
+  const btn=document.getElementById('f-send');btn.disabled=true;btn.textContent=t('sending');
+  let ok=false;
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl.signal});clearTimeout(tm);ok=r.ok}catch(x){ok=false}
+  acts.forEach(id=>S.regs[id]={sent:ok,at:new Date().toISOString()});save();
+  const body=Object.entries(data).filter(([k,x])=>!k.startsWith('_')&&x).map(([k,x])=>`${k}: ${x}`).join('\n');
+  doneState={ok,mail:`mailto:${TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`,sms:`sms:${TO}?&body=${encodeURIComponent(data._subject+'\n'+body)}`,txt:pick('reach')===t('text')};
+  if(ok)notify(t('sentT'),t('sentB'));
+  location.hash='done';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+window.addEventListener('hashchange',()=>render());
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._ip=e});
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+render();badge();
+const useCSV=x=>{if(x&&/^\ufeff?id,/.test(x)){try{load(x.replace(/^\ufeff/,''));if(ITEMS.length){render(1);return true}}catch(e){}}return false};
+const getCSV=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():null).catch(()=>null);
+getCSV('catalog.csv').then(x=>{useCSV(x);return SHEET_URL?getCSV(SHEET_URL):null}).then(useCSV);
+}
+</script>
+
+</body></html>

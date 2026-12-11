@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outings Planner · Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="An admin planner for a small community care agency's monthly outings catalog. Place outings and weekly groups on a month calendar, assign staff, vehicles and rosters, see conflicts with staff availability, closed days and ratios, confirm sign-ups, then copy a bilingual catalog file for the participant app. Quiet minimalist styling with serif titles and evergreen accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, assured, clinical-grade calm; a professional care practice, not an app for kids
+   COLOUR: near-white ground, ink text, one deep evergreen for actions, logo gold only as a hairline accent
+   TYPE: Newsreader (page titles only) + Inter (everything else), tabular figures for times */
+:root{color-scheme:light dark;
+--bg:light-dark(#fafaf8,#111412);--panel:light-dark(#fff,#171b18);--ink:light-dark(#1b201d,#eceeea);--mute:light-dark(#6a716c,#99a19b);
+--line:light-dark(#e8e6e1,#272c28);--soft:light-dark(#f3f2ee,#1d221e);
+--acc:light-dark(#173f2c,#b9d3c1);--on-acc:light-dark(#fff,#111412);--gold:#d49a1e;
+--ok:light-dark(#2f6b47,#86c79c);--warn:light-dark(#8a5d10,#e0b45e);--bad:light-dark(#a1392a,#f09684);
+--t-group:light-dark(#2f6b47,#86c79c);--t-outing:light-dark(#3b5f8f,#8fb0dc);--t-class:#d49a1e;--t-special:light-dark(#7a5a86,#c9a8d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow-x:clip}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:18px;padding:20px max(5vw,16px) 14px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.brand img{flex:none;height:56px;width:auto}
+.lg-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+.brand .rule{flex:none;width:1px;height:36px;background:var(--line)}
+.eyebrow{margin:0 0 2px;font-size:12px;color:var(--mute);font-weight:500}
+.brand .x{margin-left:auto;display:flex;gap:10px;align-items:center}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h3{font-weight:600;letter-spacing:-.005em;font-size:15px;margin:0 0 12px}
+header h1{font-size:24px;margin:0;line-height:1.15}
+header p.demo{margin:0;font-size:12px;color:var(--mute)}
+nav{display:flex;gap:28px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 0 12px;font-size:14px;font-weight:500;border-bottom:1.5px solid transparent;margin-bottom:-1px}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--acc)}
+nav a .n{font-size:11px;color:var(--bg);background:var(--bad);border-radius:99px;padding:0 6px;margin-left:6px;vertical-align:1px}
+main{max-width:1240px;margin:0 auto;padding:36px max(5vw,16px) 64px}
+h2{font-size:34px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.sub{font-size:14px;color:var(--mute);margin:0 0 24px;max-width:66ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
+.panel+.panel{margin-top:20px}
+.stick{position:sticky;top:16px}@media(max-width:960px){.stick{position:static}}
+label,.lab{display:block;font-weight:500;font-size:13px;color:var(--mute);margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);min-height:44px}
+textarea{min-height:88px;resize:vertical;line-height:1.5;font-size:15px}
+input:hover,select:hover,textarea:hover{border-color:light-dark(#cfccc4,#3a413c)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+@media(max-width:600px){.row,.row3{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;font-size:14px;color:var(--ink);margin:6px 0;cursor:pointer;min-height:32px}
+.check input{width:18px;min-height:18px;height:18px;flex:none;accent-color:var(--acc);margin:0}
+.check small{color:var(--mute)}
+button,.btn{font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+button:hover,.btn:hover{border-color:var(--ink)}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pri:hover{background:light-dark(#0f2e20,#cfe2d5)}
+.sm{min-height:34px;padding:4px 12px;font-size:13px}
+.link{border:0;background:none;padding:4px 2px;min-height:32px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.meta{font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid var(--line);color:var(--mute);margin:2px 4px 2px 0;line-height:22px;background:var(--panel)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--mute))}
+.ty-group{--c:var(--t-group)}.ty-outing{--c:var(--t-outing)}.ty-class{--c:var(--t-class)}.ty-special{--c:var(--t-special)}
+.st-draft{--c:var(--mute)}.st-ready{--c:var(--gold)}.st-published{--c:var(--ok)}
+button.chip{min-height:34px;cursor:pointer;font-size:13px;padding:0 12px}
+button.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+/* month */
+.mhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mhead h3{margin:0 auto 0 0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:24px;letter-spacing:-.01em}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .wd{font-size:11px;color:var(--mute);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:500}
+.cell{min-height:112px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 6px 8px;text-align:left;background:var(--panel);border-radius:0;display:block;font-weight:400;cursor:pointer;position:relative}
+.cell:hover{border-color:var(--line);background:var(--soft)}
+.cell.out{background:var(--bg);color:var(--mute)}
+.cell.sel{outline:2px solid var(--acc);outline-offset:-2px;z-index:1}
+.cell.closed{background:repeating-linear-gradient(135deg,var(--panel) 0 6px,var(--soft) 6px 12px)}
+.cell .d{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;align-items:center}
+.cell.today .d b{background:var(--ink);color:var(--bg);border-radius:99px;padding:0 6px}
+.cell .d i{font-style:normal;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--bad);color:var(--bad);font-size:10px;display:grid;place-items:center;font-weight:700}
+.cell .hol{font-size:11px;color:var(--mute);line-height:1.3;margin:2px 0 3px;font-style:italic}
+.cell .hol.x{color:var(--bad);font-style:normal;font-weight:500}
+.pill{display:flex;gap:5px;align-items:baseline;font-size:12px;line-height:1.3;margin-top:3px;color:var(--ink);overflow:hidden}
+.pill::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);transform:translateY(-1px)}
+.pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums;flex:none}
+.pill.draft span{color:var(--mute)}
+@media(max-width:640px){.cell{min-height:58px;padding:4px}.pill span,.pill em,.cell .hol{display:none}.pill{display:inline-flex;margin-right:2px}.cal .wd{padding:4px}}
+.legend{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mute)}
+.legend .chip{border:0;padding:0;background:none}
+/* lists */
+.item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .tm{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.35}.item .tm small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.item h4{margin:0;font-size:15px;font-weight:600}
+.item h4 a{color:inherit;text-decoration:none}.item h4 a:hover{text-decoration:underline;text-underline-offset:3px}
+.flags{list-style:none;padding:0;margin:8px 0 0}
+.flags li{display:flex;gap:8px;font-size:13px;padding:2px 0;line-height:1.45}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700;border:1.5px solid currentColor;margin-top:2px}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+.flags li span:last-child{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+td a{color:inherit;font-weight:500;text-decoration:none}td a:hover{text-decoration:underline}
+.bar{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.bar.over i{background:var(--bad)}
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search input{flex:1 1 240px;width:auto}
+.scroll{overflow-x:auto}
+/* editor */
+.sec{border-top:1px solid var(--line);margin-top:22px;padding-top:6px}
+.sec>h3{margin:14px 0 0}
+.dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.dates span{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:4px;padding:0 4px 0 10px;font-size:13px;font-variant-numeric:tabular-nums;background:var(--panel)}
+.dates span.x{border-color:var(--bad);color:var(--bad)}
+.dates button{min-height:30px;padding:0 6px;border:0;background:none;color:var(--mute)}
+.addd{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.addd input{width:auto;flex:0 1 190px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+@media(max-width:600px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.prep{display:flex;gap:8px;align-items:center}
+.prep input[type=text]{min-height:34px;padding:4px 8px;font-size:14px;border-color:transparent;background:none}
+.prep input[type=text]:hover,.prep input[type=text]:focus{border-color:var(--line)}
+.preview{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.preview .art{aspect-ratio:16/7;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:12px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.preview .art::after{content:"";position:absolute;left:50%;bottom:-38%;width:42%;aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);transform:translateX(-50%)}
+.preview .body{padding:14px 16px}
+.preview h4{margin:2px 0 4px;font-size:16px}
+.preview p{margin:0;font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:34px;font-size:13px;padding:4px 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* requests */
+.req{border:1px solid var(--line);border-radius:6px;padding:18px 20px;background:var(--panel);margin-bottom:14px}
+.req.done{opacity:.72}
+.req h4{margin:0;font-size:16px;font-weight:600}
+.req ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.big{font-size:38px;line-height:1;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-family:Newsreader,Georgia,serif}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin:0 0 24px}
+.stat span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:6px;font-size:14px}
+pre.csv{background:var(--soft);border-radius:4px;padding:14px;font-size:12px;line-height:1.5;max-height:300px;overflow:auto;white-space:pre;margin:12px 0 0}
+.box{border-left:2px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:0 4px 4px 0;margin-top:14px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:9}
+.toast.on{opacity:1}
+.backl{display:inline-block;color:var(--mute);text-decoration:none;font-size:14px;margin-bottom:12px}.backl:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.toast,button{transition:none}}
+@media(max-width:600px){.panel{padding:18px}.brand .rule{display:none}.brand img{height:44px}table{font-size:13px}.item{grid-template-columns:minmax(0,1fr);gap:2px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header><div class="brand"><img class="lg-l" src="logo-ink-on-light.png" alt="Rise &amp; Shine Community Supports"><img class="lg-d" src="logo-cream-on-dark.png" alt="Rise &amp; Shine Community Supports"><span class="rule" aria-hidden="true"></span><div><p class="eyebrow">Rise &amp; Shine Community Supports · Admin</p><h1>Outings Planner</h1><p class="demo">Plans save in this browser only. Publishing sends the catalog (never rosters) to the website.</p></div><div class="x"><button class="sm" id="undo" disabled>Undo</button><a class="btn sm" href="../" target="_blank" rel="noopener">View live catalog</a></div></div>
+<nav><a href="#month" data-r="month">Month plan</a><a href="#catalog" data-r="catalog">Catalog</a><a href="#staffing" data-r="staffing">Staffing</a><a href="#publish" data-r="publish">Publish</a></nav></header>
+<main id="view"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const KEY='rs-outings-admin-v1',REPO='RiseShineSupports/riseshine-catalog',TKEY='rs-gh-token';
+const TYPES={group:'Weekday group',outing:'Outing',class:'Library class',special:'Special event'};
+const TAGS=['Art','Cooking','Games','Recreation','Outdoors','Skill-Building','Mentorship','Volunteering','Culture','Theater & Music','Holiday'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const P=(id,type,dates,start,end,o)=>({id,type,dates,start,end,title_en:'',title_es:'',desc_en:'',desc_es:'',place:'',cost_en:'',cost_es:'',bring_en:'',bring_es:'',options_en:'',options_es:'',image:'',tags:[],within:'',cap:4,ratio:4,staff:[],vehicle:'',costpp:0,status:'published',roster:[],prep:[],...o});
+const tue=['2026-12-01','2026-12-08','2026-12-15','2026-12-22','2026-12-29'],wed=['2026-12-02','2026-12-09','2026-12-16','2026-12-23','2026-12-30'];
+const SEED=()=>({
+ month:'2026-12',sel:'2026-12-11',
+ staff:[{id:'ally',name:'Ally J.',role:'Founder',days:[1,2,3,4,5,6],max:30},{id:'marisol',name:'Marisol R.',role:'DSP',days:[2,3,6],max:24},{id:'devon',name:'Devon K.',role:'DSP · casual',days:[5,6,0],max:16},{id:'priya',name:'Priya S.',role:'DSP',days:[1,2,3,4],max:24}],
+ vehicles:[{id:'car',name:'Staff car',seats:4},{id:'van',name:'Minivan',seats:7}],
+ people:[['p1','Avery L.','SLS waiver'],['p2','Ben T.','SLS waiver'],['p3','Carmen D.','DD waiver'],['p4','Dylan W.','Private pay'],['p5','Esme R.','SLS waiver'],['p6','Felix O.','Grant (FSSP)'],['p7','Gia N.','DD waiver'],['p8','Hugo M.','Private pay']].map(([id,name,fund])=>({id,name,fund})),
+ days:[['2026-12-04','holiday','Hanukkah begins at sundown','Janucá empieza al atardecer'],['2026-12-12','holiday','Last day of Hanukkah','Último día de Janucá'],['2026-12-16','holiday','Las Posadas begin','Empiezan Las Posadas'],['2026-12-21','holiday','Winter Solstice','Solsticio'],['2026-12-24','holiday','Christmas Eve','Nochebuena'],['2026-12-25','closed','Christmas · no services','Navidad · sin servicios'],['2026-12-26','holiday','Boxing Day · Kwanzaa begins','Boxing Day · Empieza Kwanzaa'],['2026-12-31','holiday',"New Year's Eve",'Nochevieja'],['2027-01-01','closed',"New Year's Day · no services",'Año Nuevo · sin servicios'],['2027-01-18','holiday','Martin Luther King Jr. Day','Día de Martin Luther King Jr.']].map(([date,type,en,es])=>({date,type,title_en:en,title_es:es})),
+ outings:[
+  P('creative-connections','group',tue,'10:00','14:00',{title_en:'Creative Connections',title_es:'Conexiones Creativas',desc_en:'A hands-on art and making group. Each week we try something different, like painting, crafts, clay, or cooking, at our own pace and with no experience needed.',desc_es:'Un grupo práctico de arte y manualidades. Cada semana probamos algo diferente, como pintura, manualidades, barro o cocina, a nuestro ritmo y sin necesidad de experiencia.',image:'creative-connections.jpg',tags:['Art','Skill-Building'],staff:['marisol'],vehicle:'car',roster:['p1','p2','p3'],costpp:8}),
+  P('adventure-club','group',wed,'10:00','14:00',{title_en:'Adventure Club',title_es:'Club de Aventura',desc_en:'A get-out-and-explore group. Each Wednesday we head somewhere new around Boulder County and the Front Range, with lunch out along the way.',desc_es:'Un grupo para salir y explorar. Cada miércoles vamos a un lugar nuevo en el condado de Boulder y el Front Range, y almorzamos fuera.',place:'Around Boulder County and the Front Range',bring_en:'Water bottle, money for lunch or a packed lunch, and warm layers',bring_es:'Botella de agua, dinero para el almuerzo o un almuerzo empacado, y ropa abrigada',image:'adventure-club.jpg',tags:['Recreation','Outdoors','Skill-Building'],staff:['ally'],vehicle:'van',roster:['p2','p4','p5','p6'],costpp:5}),
+  P('holiday-market','outing',['2026-12-05'],'15:00','19:00',{title_en:'Holiday Market & Ice Show',title_es:'Mercado y show sobre hielo',desc_en:'Watch the holiday ice skating show at the Longmont Ice Pavilion and skate if you like, then walk down to the holiday market.',desc_es:'Vemos el show navideño de patinaje en el Longmont Ice Pavilion, puede patinar si quiere, y luego caminamos al mercado navideño.',place:'Longmont Ice Pavilion, 725 8th Ave (Roosevelt Park)',cost_en:'Show is free · skating entry $12–$14 (optional)',cost_es:'Show gratis · entrada para patinar $12–$14 (opcional)',bring_en:'A warm coat, hat, gloves and boots',bring_es:'Abrigo, gorro, guantes y botas',image:'holiday-market.jpg',tags:['Recreation','Outdoors','Holiday'],staff:['devon'],vehicle:'car',roster:['p1','p3','p7'],prep:[{t:'Confirm show time',done:true}]}),
+  P('loteria','special',['2026-12-06'],'13:00','16:00',{title_en:'Lotería Mexicana',title_es:'Lotería Mexicana',desc_en:'Traditional Mexican bingo with colorful picture cards. Bilingual, and you don’t need to know Spanish to play.',desc_es:'Bingo tradicional mexicano con cartas de colores. Es bilingüe y no hace falta hablar español para jugar.',place:'Longmont Public Library, 355 Emery St',cost_en:'Free',cost_es:'Gratis',image:'loteria.jpg',tags:['Games','Culture'],staff:['ally'],vehicle:'car',roster:['p5','p8']}),
+  P('scrooge','outing',['2026-12-11'],'17:00','21:00',{title_en:'Dinner + Scrooge at Jesters Theater',title_es:'Cena + Scrooge en el teatro Jesters',desc_en:'A holiday classic on stage at Jesters in downtown Longmont. The show starts at 7:30pm.',desc_es:'Un clásico navideño en el escenario de Jesters, en el centro de Longmont. La función empieza a las 7:30pm.',place:'Jesters Theater, downtown Longmont',cost_en:'Show only $33/pp · Dinner + show $60/pp',cost_es:'Solo función $33 por persona · Cena + función $60 por persona',options_en:'Show only ($33/pp)|Dinner + show ($60/pp)',options_es:'Solo función ($33 por persona)|Cena + función ($60 por persona)',image:'scrooge.jpg',tags:['Theater & Music','Holiday'],cap:6,staff:['devon'],vehicle:'van',roster:['p1','p2','p4','p6','p7'],costpp:33,prep:[{t:'Buy tickets',done:false},{t:'Dinner reservation',done:false}]}),
+  P('christkindlmarket','outing',['2026-12-19'],'10:00','14:00',{title_en:'Denver Christkindlmarket',title_es:'Christkindlmarket de Denver',desc_en:'Denver’s German-style holiday market, with craft and food vendors, free live entertainment, hot cocoa, and a carousel.',desc_es:'El mercado navideño de estilo alemán de Denver, con puestos de artesanías y comida, música en vivo gratis, chocolate caliente y un carrusel.',place:'Tivoli Quad, Auraria Campus, Denver',cost_en:'Free admission · food and shopping on your own',cost_es:'Entrada gratis · comida y compras por su cuenta',image:'christkindlmarket.jpg',tags:['Holiday','Culture','Recreation'],staff:['marisol'],vehicle:'car',roster:['p3','p5'],prep:[{t:'Plan parking',done:false}]}),
+  P('chocolate-pinecones','class',['2026-12-01'],'12:30','13:30',{title_en:'Holiday No-Cook: Chocolate Pinecones',title_es:'Cocina sin estufa: Piñas de chocolate',desc_en:'Build kitchen skills on a budget using only a microwave. Creative Connections members join this class as part of their Tuesday group.',desc_es:'Aprenda habilidades de cocina con poco dinero usando solo un microondas. Los miembros de Conexiones Creativas toman esta clase como parte de su grupo del martes.',place:'Longmont Public Library, 355 Emery St · Meeting Room A/B',cost_en:'Free · all supplies included',cost_es:'Gratis · todos los materiales incluidos',image:'chocolate-pinecones.jpg',tags:['Cooking','Skill-Building','Holiday'],within:'creative-connections',cap:12,ratio:4,staff:['marisol'],roster:['p1','p2','p3']}),
+  P('butter-candles','class',['2026-12-15'],'12:30','13:30',{title_en:'Holiday No-Cook: Butter Candles',title_es:'Cocina sin estufa: Velas de mantequilla',desc_en:'Build kitchen skills on a budget using only a microwave. We make herb butter shaped like a candle, for dipping bread.',desc_es:'Aprenda habilidades de cocina con poco dinero usando solo un microondas. Hacemos mantequilla de hierbas en forma de vela, para mojar pan.',place:'Longmont Public Library, 355 Emery St · Meeting Room A/B',cost_en:'Free · all supplies included',cost_es:'',image:'butter-candles.jpg',tags:['Cooking','Skill-Building','Holiday'],within:'creative-connections',cap:12,staff:['marisol'],roster:['p1','p2','p3']}),
+  P('volunteer-food-bank','outing',['2026-12-17'],'13:00','16:00',{title_en:'Volunteer at the Food Bank',title_es:'',desc_en:'Sort and pack holiday food boxes with the OUR Center team.',place:'OUR Center, Longmont',cost_en:'Free',tags:['Volunteering','Skill-Building'],staff:['marisol'],vehicle:'car',roster:[],status:'draft',prep:[{t:'Book volunteer slot',done:false}]})
+ ],
+ requests:[
+  {id:'r1',name:'Jordan P.',by:'Parent',fund:'SLS waiver',at:'2026-12-10',acts:[{id:'adventure-club'},{id:'christkindlmarket'}],status:'new'},
+  {id:'r2',name:'Sam T.',by:'',fund:'Private pay',at:'2026-12-10',acts:[{id:'scrooge',opt:'Dinner + show ($60/pp)'}],status:'new'},
+  {id:'r3',name:'Lena M.',by:'Guardian',fund:'Not sure yet',at:'2026-12-11',acts:[{id:'butter-candles'},{id:'creative-connections'}],status:'new'}
+ ]
+});
+const START=()=>{const x=SEED();const m=new Date();x.month=m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0');x.sel=x.month+'-'+String(m.getDate()).padStart(2,'0');x.staff=[{id:'ally',name:'Ally J.',role:'Founder',days:[1,2,3,4,5,6],max:30}];x.vehicles=[{id:'car',name:'Staff car',seats:4}];x.people=[];x.requests=[];x.outings=[];x.days=[];return x};
+let S,FRESH=false;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||!S.outings){S=START();FRESH=true}
+const undo=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}document.getElementById('undo').disabled=!undo.length};
+const snap=()=>JSON.stringify(S);
+const mut=fn=>{undo.push(snap());if(undo.length>60)undo.shift();fn();save();render(1)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const TODAY=ymd(new Date());
+const wdOf=s=>pd(s).getDay();
+const fmtD=s=>pd(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const fmtS=s=>pd(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const mins=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return h*60+(m||0)};
+const h12=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return{s:h+(m?':'+pad(m):''),ap}};
+const tt=(a,b)=>{if(!a)return '';const x=h12(a);if(!b)return x.s+x.ap;const y=h12(b);return (x.ap===y.ap?x.s:x.s+x.ap)+'–'+y.s+y.ap};
+const short=t=>{const x=h12(t);return x.s+(x.ap==='am'?'a':'p')};
+const byId=id=>S.outings.find(o=>o.id===id);
+const staffN=id=>(S.staff.find(s=>s.id===id)||{name:id}).name;
+const person=id=>S.people.find(p=>p.id===id);
+const dayOf=d=>S.days.find(x=>x.date===d);
+const linked=(a,b)=>a.within===b.id||b.within===a.id;
+const overlap=(a,b)=>mins(a.start)<mins(b.end)&&mins(b.start)<mins(a.end);
+const need=o=>Math.max(1,Math.ceil(o.roster.length/(+o.ratio||4)));
+const monthOf=s=>s.slice(0,7);
+const mLabel=m=>pd(m+'-01').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const addM=(m,k)=>{const d=pd(m+'-01');d.setMonth(d.getMonth()+k);return ymd(d).slice(0,7)};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+function issues(o){
+  const out=[],seen=new Set(),add=(lvl,msg)=>{if(!seen.has(msg)){seen.add(msg);out.push({lvl,msg})}};
+  if(!o.dates.length)add('bad','No dates yet');
+  const n=need(o);
+  if(o.staff.length<n)add('bad',`Needs ${n} staff for ${o.roster.length} people at 1:${o.ratio}; ${o.staff.length} assigned`);
+  if(o.roster.length>o.cap)add('bad',`Roster is ${o.roster.length}, over the cap of ${o.cap}`);
+  const v=S.vehicles.find(x=>x.id===o.vehicle);
+  if(v&&!o.within&&o.roster.length+o.staff.length>v.seats)add('warn',`${v.name} seats ${v.seats}; ${o.roster.length+o.staff.length} riding`);
+  for(const d of o.dates){
+    const day=dayOf(d);
+    if(day&&day.type==='closed')add('bad',`${fmtS(d)} is a closed day (${day.title_en.split('·')[0].trim()})`);
+    for(const s of o.staff){const st=S.staff.find(x=>x.id===s);if(st&&!st.days.includes(wdOf(d)))add('warn',`${st.name} isn't usually available on ${WDL[wdOf(d)]}s`)}
+    for(const x of S.outings){
+      if(x===o||x.status==='draft'&&o.status!=='draft'||!x.dates.includes(d)||!overlap(o,x)||linked(o,x))continue;
+      const ss=o.staff.filter(s=>x.staff.includes(s));
+      if(ss.length)add('bad',`${fmtS(d)}: ${ss.map(staffN).join(', ')} also on ${x.title_en} (${tt(x.start,x.end)})`);
+      if(o.vehicle&&o.vehicle===x.vehicle)add('bad',`${fmtS(d)}: ${v?v.name:'vehicle'} also booked for ${x.title_en}`);
+      const pp=o.roster.filter(p=>x.roster.includes(p));
+      if(pp.length)add('bad',`${fmtS(d)}: ${pp.length===1?person(pp[0])?.name:pp.length+' people'} also on ${x.title_en}`);
+    }
+  }
+  if(!o.title_es||!o.desc_es||(o.cost_en&&!o.cost_es)||(o.bring_en&&!o.bring_es)||(o.options_en&&!o.options_es))add('warn','Spanish text is missing for the catalog');
+  if(!o.desc_en)add('warn','No description yet');
+  if(o.type!=='group'&&!o.place)add('warn','No location yet');
+  const open=o.prep.filter(p=>!p.done),next=o.dates.filter(d=>d>=TODAY).sort()[0];
+  if(open.length&&next){const days=Math.round((pd(next)-pd(TODAY))/864e5);if(days<=7)add(days<=2?'bad':'warn',`${open.length} prep item${open.length>1?'s':''} open (${open.map(p=>p.t.toLowerCase()).join(', ')}); next date ${days===0?'is today':'in '+days+' day'+(days>1?'s':'')}`)}
+  return out.sort((a,b)=>a.lvl===b.lvl?0:a.lvl==='bad'?-1:1);
+}
+const flags=list=>list.length?`<ul class="flags">${list.map(i=>`<li><span class="dot ${i.lvl}">${i.lvl==='bad'?'!':'·'}</span><span>${esc(i.msg)}</span></li>`).join('')}</ul>`:`<ul class="flags"><li><span class="dot ok">✓</span><span>No conflicts</span></li></ul>`;
+const chip=(cls,txt)=>`<span class="chip ${cls}">${esc(txt)}</span>`;
+const badCount=()=>S.outings.reduce((n,o)=>n+(o.status!=='draft'&&issues(o).some(i=>i.lvl==='bad')?1:0),0);
+
+/* ---------- Month plan ---------- */
+function vMonth(){
+  const m=S.month,first=pd(m+'-01'),start=new Date(first);start.setDate(1-first.getDay());
+  let cells='';
+  for(let i=0;i<42;i++){
+    const D=new Date(start);D.setDate(start.getDate()+i);const d=ymd(D);
+    if(i>=35&&monthOf(d)!==m)break;
+    const items=S.outings.filter(o=>o.dates.includes(d)).sort((a,b)=>mins(a.start)-mins(b.start));
+    const day=dayOf(d),bad=items.some(o=>o.status!=='draft'&&issues(o).some(x=>x.lvl==='bad'&&(x.msg.startsWith(fmtS(d))||!/^[A-Z][a-z]{2} \d/.test(x.msg))));
+    cells+=`<button class="cell${monthOf(d)!==m?' out':''}${d===S.sel?' sel':''}${d===TODAY?' today':''}${day?.type==='closed'?' closed':''}" data-day="${d}" aria-label="${esc(fmtD(d))}, ${items.length} item${items.length===1?'':'s'}"><span class="d"><b>${D.getDate()}</b>${bad?'<i title="Has conflicts">!</i>':''}</span>${day?`<div class="hol${day.type==='closed'?' x':''}">${esc(day.title_en)}</div>`:''}${items.map(o=>`<div class="pill ty-${o.type}${o.status==='draft'?' draft':''}"><em>${short(o.start)}</em><span>${esc(o.title_en||'Untitled')}</span></div>`).join('')}</button>`;
+  }
+  const sel=S.sel,items=S.outings.filter(o=>o.dates.includes(sel)).sort((a,b)=>mins(a.start)-mins(b.start)),day=dayOf(sel);
+  const inMonth=S.outings.filter(o=>o.dates.some(d=>monthOf(d)===m));
+  const nGroups=inMonth.filter(o=>o.type==='group').length,nDates=inMonth.reduce((n,o)=>n+o.dates.filter(d=>monthOf(d)===m).length,0);
+  return `<h2>${esc(mLabel(m))}</h2><p class="sub">${inMonth.length} activities on ${nDates} dates. Tap a day to see what's on, check conflicts, or add an outing. Weekly groups repeat on their weekday and skip closed days.</p>
+  <div class="grid"><div class="panel">
+   <div class="mhead"><h3>${esc(mLabel(m))}</h3><button class="sm" data-mon="-1" aria-label="Previous month">‹ Prev</button><button class="sm" data-mon="0">This month</button><button class="sm" data-mon="1" aria-label="Next month">Next ›</button></div>
+   <div class="cal">${WD.map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div>
+   <div class="legend">${Object.entries(TYPES).map(([k,v])=>chip('ty-'+k,v)).join('')}<span>Grey title = draft, not in catalog</span></div>
+   <div class="btns"><button id="copyNext">Copy ${nGroups} weekly group${nGroups===1?'':'s'} to ${esc(mLabel(addM(m,1)).split(' ')[0])}</button><a class="btn" href="#publish">Review and publish</a></div>
+  </div>
+  <div class="stick"><div class="panel"><h3 style="font-family:Newsreader,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 4px">${esc(pd(sel).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</h3>
+   ${day?`<p class="meta" style="margin:0 0 6px">${day.type==='closed'?'<b class="bad">Closed</b> · ':''}${esc(day.title_en)} <button class="link" data-delday="${sel}">Remove</button></p>`:''}
+   ${items.length?items.map(o=>`<div class="item"><div class="tm">${esc(tt(o.start,o.end))}<small>${esc(TYPES[o.type])}</small></div><div><h4><a href="#edit-${esc(o.id)}">${esc(o.title_en||'Untitled')}</a></h4><div class="meta">${o.staff.length?o.staff.map(staffN).map(esc).join(', '):'No staff'} · ${o.roster.length}/${o.cap} people${o.vehicle?' · '+esc(S.vehicles.find(v=>v.id===o.vehicle)?.name||''):''}</div>${chip('st-'+o.status,o.status[0].toUpperCase()+o.status.slice(1))}${flags(issues(o).filter(x=>!/^[A-Z][a-z]{2} \d/.test(x.msg)||x.msg.startsWith(fmtS(sel))))}</div></div>`).join(''):`<p class="meta">Nothing planned.</p>`}
+   <div class="btns"><button class="pri" data-new="${sel}">Add outing on ${esc(fmtS(sel))}</button></div>
+   ${day?'':`<details style="margin-top:16px"><summary class="meta" style="cursor:pointer">Mark as holiday or closed day</summary><div class="row"><div><label for="hd-en">Name (English)</label><input id="hd-en"></div><div><label for="hd-es">Name (Spanish)</label><input id="hd-es"></div></div><label class="check"><input type="checkbox" id="hd-closed"> Closed, no services</label><button class="sm" id="hdAdd">Add to calendar</button></details>`}
+  </div></div></div>`;
+}
+
+/* ---------- Catalog ---------- */
+let cq='',ct='all';
+function vCatalog(){
+  const q=cq.toLowerCase(),list=S.outings.filter(o=>(ct==='all'||o.type===ct||o.status===ct)&&(!q||[o.title_en,o.title_es,o.place,o.tags.join(' ')].join(' ').toLowerCase().includes(q))).sort((a,b)=>(a.dates[0]||'9')<(b.dates[0]||'9')?-1:1);
+  const est=o=>o.costpp*o.roster.length*o.dates.length;
+  return `<h2>Catalog</h2><p class="sub">Every activity, its staffing and readiness. Only Ready and Published items go into the participant catalog.</p>
+  <div class="search"><input type="search" id="cq" placeholder="Search activities, places, tags" value="${esc(cq)}" aria-label="Search activities"><button class="pri" data-new="${S.sel}">New outing</button></div>
+  <div class="btns" style="margin:0 0 16px">${[['all','All'],...Object.entries(TYPES).map(([k,v])=>[k,v+'s']),['draft','Drafts']].map(([k,v])=>`<button class="chip ${k in TYPES?'ty-'+k:k==='draft'?'st-draft':''}" data-ct="${k}" aria-pressed="${ct===k}">${esc(v)}</button>`).join('')}</div>
+  <div class="panel" style="padding:8px 20px">${list.length?`<table class="stack"><thead><tr><th>Activity</th><th>When</th><th>Staff</th><th class="n">People</th><th class="n">Est. cost</th><th>Status</th></tr></thead><tbody>${list.map(o=>{const is=issues(o),b=is.filter(i=>i.lvl==='bad').length,w=is.length-b;return `<tr class="click" data-go="${esc(o.id)}"><td><a href="#edit-${esc(o.id)}">${esc(o.title_en||'Untitled')}</a><div class="meta">${chip('ty-'+o.type,TYPES[o.type])}${b?`<span class="bad">${b} conflict${b>1?'s':''}</span> `:''}${w?`<span class="warn">${w} note${w>1?'s':''}</span>`:''}</div></td><td>${o.type==='group'&&o.dates.length?'Every '+WDL[wdOf(o.dates[0])]:o.dates.map(fmtS).join(', ')||'—'}<div class="meta">${esc(tt(o.start,o.end))}${o.type==='group'?' · '+o.dates.length+' dates':''}</div></td><td>${o.staff.map(staffN).map(esc).join(', ')||'<span class="bad">None</span>'}</td><td class="n">${o.roster.length}/${o.cap}</td><td class="n">${est(o)?'$'+est(o).toLocaleString():'—'}</td><td>${chip('st-'+o.status,o.status[0].toUpperCase()+o.status.slice(1))}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty" style="margin:12px 0">No activities match.</div>`}</div>
+  <p class="meta" style="margin-top:12px">Est. cost is what the agency pays: cost per person × people × dates (tickets, admission, supplies).</p>`;
+}
+
+/* ---------- Editor ---------- */
+function vEdit(id){
+  const o=byId(id);if(!o)return `<a class="backl" href="#catalog">← Catalog</a><div class="empty">That activity was removed.</div>`;
+  const f=(k,lab,type='text')=>`<div><label for="f-${k}">${lab}</label><input id="f-${k}" data-f="${k}" type="${type}" value="${esc(o[k])}"></div>`;
+  const ta=(k,lab)=>`<div><label for="f-${k}">${lab}</label><textarea id="f-${k}" data-f="${k}">${esc(o[k])}</textarea></div>`;
+  const groups=S.outings.filter(x=>x.type==='group'&&x!==o);
+  const wd=o.dates.length?wdOf(o.dates[0]):null;
+  return `<a class="backl" href="#month">← Month plan</a>
+  <h2>${esc(o.title_en||'New outing')}</h2><p class="sub">Changes save as you type. ${o.type==='group'&&wd!=null?'Runs every '+WDL[wd]+'.':''}</p>
+  <div class="grid"><div>
+  <div class="panel">
+   <div class="row"><div><label for="f-type">Type</label><select id="f-type" data-f="type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${o.type===k?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div><label for="f-status">Status</label><select id="f-status" data-f="status">${['draft','ready','published'].map(k=>`<option value="${k}"${o.status===k?' selected':''}>${k[0].toUpperCase()+k.slice(1)}${k==='draft'?' (hidden from catalog)':''}</option>`).join('')}</select></div></div>
+   <div class="cols2">${f('title_en','Title (English)')}${f('title_es','Title (Spanish)')}${ta('desc_en','Description (English)')}${ta('desc_es','Description (Spanish)')}</div>
+   <div class="sec"><h3>When</h3>
+    <div class="dates">${o.dates.map(d=>`<span class="${dayOf(d)?.type==='closed'?'x':''}">${esc(fmtD(d))}<button data-rmdate="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`).join('')||'<span class="meta" style="border:0;padding:0">No dates yet</span>'}</div>
+    <div class="addd"><input type="date" id="nd" aria-label="Add a date" value="${esc(S.sel)}"><button class="sm" id="addDate">Add date</button>${wd!=null?`<button class="sm" id="fillWd">Every ${WDL[wd]} in ${esc(mLabel(monthOf(o.dates[0])).split(' ')[0])}</button>`:''}</div>
+    <div class="row3">${f('start','Start','time')}${f('end','End','time')}<div><label for="f-within">Part of a group</label><select id="f-within" data-f="within"><option value="">No</option>${groups.map(g=>`<option value="${esc(g.id)}"${o.within===g.id?' selected':''}>${esc(g.title_en)}</option>`).join('')}</select></div></div>
+    <p class="meta" style="margin:6px 0 0">Catalog shows: ${esc(tt(o.start,o.end))}. Times include travel. A class that's part of a group shares that group's staff without counting as a double booking.</p>
+   </div>
+   <div class="sec"><h3>Where and cost</h3>${f('place','Place')}
+    <div class="cols2">${f('cost_en','Cost (English)')}${f('cost_es','Cost (Spanish)')}${f('bring_en','What to bring (English)')}${f('bring_es','What to bring (Spanish)')}${f('options_en','Choices, split with | (English)')}${f('options_es','Choices, split with | (Spanish)')}</div>
+    <div class="row">${f('costpp','Agency cost per person ($)','number')}<div><label for="f-image">Cover photo</label><div style="display:flex;gap:8px"><input id="f-image" data-f="image" value="${esc(o.image)}" aria-label="Cover photo file"><label class="btn sm" style="margin:0;flex:none;color:var(--ink);font-size:13px;min-height:44px">Upload<input type="file" id="imgUp" accept="image/*" hidden></label></div></div></div>
+   </div>
+   <div class="sec"><h3>Tags</h3><div class="btns" style="margin-top:4px">${TAGS.map(t=>`<button class="chip" data-tag="${esc(t)}" aria-pressed="${o.tags.includes(t)}">${esc(t)}</button>`).join('')}</div></div>
+   <div class="sec"><h3>Staffing and rides</h3>
+    <div class="row3">${f('cap','Spots','number')}<div><label for="f-ratio">Ratio</label><select id="f-ratio" data-f="ratio">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${+o.ratio===n?' selected':''}>1 staff : ${n}</option>`).join('')}</select></div><div><label for="f-vehicle">Vehicle</label><select id="f-vehicle" data-f="vehicle"><option value="">Meet at the activity</option>${S.vehicles.map(v=>`<option value="${v.id}"${o.vehicle===v.id?' selected':''}>${esc(v.name)} (${v.seats} seats)</option>`).join('')}</select></div></div>
+    <span class="lab">Staff (needs ${need(o)})</span>${S.staff.map(s=>{const off=o.dates.some(d=>!s.days.includes(wdOf(d)));return `<label class="check"><input type="checkbox" data-staff="${s.id}"${o.staff.includes(s.id)?' checked':''}> ${esc(s.name)} <small>${esc(s.role)} · ${s.days.map(d=>WD[d]).join(', ')}${off?' · <span class="warn">off some dates</span>':''}</small></label>`}).join('')}
+   </div>
+   <div class="sec"><h3>Roster (${o.roster.length}/${o.cap})</h3>${S.people.map(p=>`<label class="check"><input type="checkbox" data-ros="${p.id}"${o.roster.includes(p.id)?' checked':''}> ${esc(p.name)} <small>${esc(p.fund)}</small></label>`).join('')}</div>
+   <div class="sec"><h3>Prep checklist</h3>${o.prep.map((p,i)=>`<div class="prep"><input type="checkbox" class="check" style="width:18px;min-height:18px;accent-color:var(--acc)" data-prep="${i}"${p.done?' checked':''} aria-label="Done"><input type="text" data-prept="${i}" value="${esc(p.t)}" aria-label="Prep item"><button class="link" data-rmprep="${i}">Remove</button></div>`).join('')||'<p class="meta">Nothing to prep.</p>'}
+    <div class="btns" style="margin-top:8px">${['Buy tickets','Reservation','Confirm venue','Plan parking','Check weather'].filter(t=>!o.prep.some(p=>p.t===t)).map(t=>`<button class="sm" data-addprep="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>
+   </div>
+   <div class="btns" style="border-top:1px solid var(--line);padding-top:18px;margin-top:22px"><button id="dup">Duplicate</button><button id="del" style="color:var(--bad)">Delete activity</button></div>
+  </div></div>
+  <div class="stick"><div class="panel"><h3>Checks</h3><div id="chk">${flags(issues(o))}</div></div>
+   <div class="panel"><h3>Catalog card preview</h3><div class="seg" role="group" aria-label="Preview language"><button data-pl="en" aria-pressed="${pl==='en'}">EN</button><button data-pl="es" aria-pressed="${pl==='es'}">ES</button></div><div id="pv" style="margin-top:12px">${preview(o)}</div></div></div></div>`;
+}
+let pl='en';
+function preview(o){
+  const g=k=>o[k+'_'+pl]||(pl==='es'?'':o[k+'_en']);
+  const when=o.type==='group'&&o.dates.length?(pl==='es'?'Cada ':'Every ')+pd(o.dates[0]).toLocaleDateString(pl==='es'?'es-US':'en-US',{weekday:'long'}):o.dates[0]?pd(o.dates[0]).toLocaleDateString(pl==='es'?'es-US':'en-US',{weekday:'short',month:'short',day:'numeric'}):'';
+  return `<div class="preview"><div class="art">${/^[\w\/.-]+\.(jpe?g|png|webp)$/i.test(o.image||'')?`<img src="../${esc(o.image)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:''}${esc(o.image||'Cover image')}</div><div class="body"><span class="meta">${esc(TYPES[o.type])}</span><h4>${esc(g('title'))||'<span class="warn">Missing title</span>'}</h4><p>${esc(when)} · ${esc(tt(o.start,o.end))}</p><p>${esc((g('cost')||(pl==='es'?'Pregúntenos sobre el financiamiento':'Ask us about funding')).split('·')[0])}</p></div></div>`;
+}
+
+/* ---------- Sign-ups ---------- */
+function vSignups(){
+  const open=S.requests.filter(r=>r.status==='new'),done=S.requests.filter(r=>r.status!=='new');
+  const rq=r=>`<div class="req${r.status!=='new'?' done':''}"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h4>${esc(r.name)}</h4><div class="meta">${r.by?esc(r.by)+' signed up · ':''}${esc(r.fund)} · received ${esc(fmtS(r.at))}</div></div>${r.status!=='new'?chip(r.status==='confirmed'?'st-published':r.status==='waitlist'?'st-ready':'st-draft',r.status[0].toUpperCase()+r.status.slice(1)):''}</div>
+   <ul>${r.acts.map(a=>{const o=byId(a.id);if(!o)return '<li class="meta">Removed activity</li>';const full=o.roster.length>=o.cap;return `<li>${esc(o.title_en)}${a.opt?' · '+esc(a.opt):''} <span class="meta">${o.type==='group'?'every '+WDL[wdOf(o.dates[0])]:esc(fmtS(o.dates[0]))} · ${o.roster.length}/${o.cap}${full&&r.status==='new'?' · <span class="bad">full</span>':''}</span></li>`}).join('')}</ul>
+   ${r.status==='new'?`<div class="btns"><button class="pri sm" data-rq="confirm" data-id="${r.id}">Confirm and add to rosters</button><button class="sm" data-rq="waitlist" data-id="${r.id}">Waitlist</button><button class="sm" data-rq="declined" data-id="${r.id}">Decline</button></div><p class="meta" style="margin:10px 0 0">Funding check comes next: for waiver sign-ups, confirm SCC units with the case manager before the first date.</p>`:''}</div>`;
+  return `<h2>Sign-ups</h2><p class="sub">Requests from the participant catalog's sign-up form. Confirming adds the person to each activity's roster; anything already full goes to the waitlist.</p>
+  <div class="grid"><div><h3>${open.length} waiting</h3>${open.map(rq).join('')||'<div class="empty">All caught up.</div>'}${done.length?`<h3 style="margin-top:28px">Handled</h3>${done.map(rq).join('')}`:''}</div>
+  <div class="stick"><div class="panel"><h3>Rosters for ${esc(mLabel(S.month))}</h3>${S.outings.filter(o=>o.status!=='draft'&&o.dates.some(d=>monthOf(d)===S.month)).map(o=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><div><h4><a href="#edit-${esc(o.id)}">${esc(o.title_en)}</a></h4><div class="meta">${o.roster.map(p=>esc(person(p)?.name||p)).join(', ')||'No one yet'}${o.wait&&o.wait.length?' · waitlist: '+o.wait.map(esc).join(', '):''}</div><div class="bar${o.roster.length>o.cap?' over':''}"><i style="width:${Math.min(100,o.roster.length/o.cap*100)}%"></i></div></div><div class="tm" style="font-variant-numeric:tabular-nums">${o.roster.length}/${o.cap}</div></div>`).join('')}</div></div></div>`;
+}
+
+/* ---------- Staffing ---------- */
+function vStaffing(){
+  const m=S.month;
+  const rows=S.staff.map(s=>{let hrs=0,days=new Set(),conf=0,off=0;
+    for(const o of S.outings){if(o.status==='draft'||!o.staff.includes(s.id))continue;
+      for(const d of o.dates){if(monthOf(d)!==m)continue;
+        const parent=o.within&&byId(o.within);if(!(parent&&parent.staff.includes(s.id)&&parent.dates.includes(d)))hrs+=(mins(o.end)-mins(o.start))/60;
+        days.add(d);if(!s.days.includes(wdOf(d)))off++;}
+      conf+=issues(o).filter(i=>i.lvl==='bad'&&i.msg.includes(s.name)).length}
+    return{s,hrs,days:days.size,conf,off}});
+  const weeks=[];{const f=pd(m+'-01'),st=new Date(f);st.setDate(1-f.getDay());for(let w=0;w<6;w++){const a=new Date(st);a.setDate(st.getDate()+w*7);if(w&&monthOf(ymd(a))!==m)break;weeks.push(a)}}
+  return `<h2>Staffing</h2><p class="sub">Who is on which outing in ${esc(mLabel(m))}, against the days each person usually works. Hours count outing time including travel; a class inside a group isn't counted twice.</p>
+  <div class="panel" style="padding:8px 20px"><table class="stack"><thead><tr><th>Staff</th><th>Usual days</th><th class="n">Outing days</th><th>Hours this month</th><th class="n">Flags</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b style="font-weight:600">${esc(r.s.name)}</b><div class="meta">${esc(r.s.role)}</div></td><td>${r.s.days.map(d=>WD[d]).join(', ')}</td><td class="n">${r.days}</td><td><span style="font-variant-numeric:tabular-nums">${r.hrs.toFixed(1)} of ${r.s.max*weeks.length} planned max</span><div class="bar${r.hrs>r.s.max*weeks.length?' over':''}"><i style="width:${Math.min(100,r.hrs/(r.s.max*weeks.length)*100)}%"></i></div></td><td class="n">${r.conf?`<span class="bad">${r.conf} double-booked</span>`:''}${r.off?`<div class="warn">${r.off} on usual day off</div>`:''}${!r.conf&&!r.off?'<span class="ok">Clear</span>':''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="panel"><h3>Week by week</h3><div class="scroll"><table><thead><tr><th>Week of</th>${S.staff.map(s=>`<th>${esc(s.name)}</th>`).join('')}</tr></thead><tbody>${weeks.map(a=>{const ds=[...Array(7)].map((_,i)=>{const x=new Date(a);x.setDate(a.getDate()+i);return ymd(x)});return `<tr><td style="white-space:nowrap">${esc(fmtS(ds[0]))}</td>${S.staff.map(s=>`<td>${ds.flatMap(d=>S.outings.filter(o=>o.status!=='draft'&&o.dates.includes(d)&&o.staff.includes(s.id)).map(o=>`<div class="meta" style="color:var(--ink)">${WD[wdOf(d)]} ${short(o.start)} <span style="color:var(--mute)">${esc(o.title_en)}</span></div>`)).join('')||'<span class="meta">—</span>'}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+  </div>
+  <div class="grid" style="margin-top:20px"><div class="panel"><h3>Staff and vehicles</h3>${S.staff.map(x=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><div><h4>${esc(x.name)}</h4><div class="meta">${esc(x.role)} · ${x.days.map(d=>WD[d]).join(', ')||'no usual days'} · up to ${x.max} h/week</div></div><button class="link" data-rmstaff="${esc(x.id)}">Remove</button></div>`).join('')}
+   <div class="row" style="margin-top:6px"><div><label for="ns-name">New staff name</label><input id="ns-name"></div><div><label for="ns-role">Role</label><input id="ns-role" placeholder="DSP"></div></div><span class="lab">Usual days</span><div class="btns" style="margin-top:0">${WD.map((w,i)=>`<label class="check" style="margin:0 8px 0 0"><input type="checkbox" data-nsd="${i}">${w}</label>`).join('')}</div><div class="row"><div><label for="ns-max">Max hours a week</label><input id="ns-max" type="number" value="20"></div></div><div class="btns"><button id="addStaff">Add staff</button></div>
+   <div class="sec"><h3>Vehicles</h3>${S.vehicles.map(v=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><div><h4>${esc(v.name)}</h4><div class="meta">${v.seats} seats</div></div><button class="link" data-rmveh="${esc(v.id)}">Remove</button></div>`).join('')}<div class="row"><div><label for="nv-name">Vehicle name</label><input id="nv-name"></div><div><label for="nv-seats">Seats</label><input id="nv-seats" type="number" value="4"></div></div><div class="btns"><button id="addVeh">Add vehicle</button></div></div></div>
+  <div class="panel"><h3>Participants for rosters</h3><p class="meta" style="margin:0">First name and last initial is enough. These stay in this browser and are never published.</p>${S.people.map(x=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><div><h4>${esc(x.name)}</h4></div><button class="link" data-rmperson="${esc(x.id)}">Remove</button></div>`).join('')||'<p class="meta">No one added yet.</p>'}<label for="np-name">Name</label><input id="np-name" placeholder="e.g. Avery L."><div class="btns"><button id="addPerson">Add participant</button></div></div></div>`;
+}
+
+/* ---------- Publish ---------- */
+const COLS=['id','type','dates','start','time','title_en','title_es','desc_en','desc_es','place','cost_en','cost_es','bring_en','bring_es','options_en','options_es','image','tags'];
+const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function csvFor(m){
+  const rows=[COLS.join(',')];
+  for(const o of S.outings){if(o.status==='draft')continue;const ds=o.dates.filter(d=>monthOf(d)===m);if(!ds.length)continue;
+    rows.push(COLS.map(k=>q(k==='dates'?ds.join(';'):k==='time'?tt(o.start,o.end):k==='tags'?o.tags.join(';'):o[k])).join(','))}
+  for(const d of S.days){if(monthOf(d.date)!==m)continue;rows.push(COLS.map(k=>q(k==='id'?(d.type+'-'+d.date):k==='type'?d.type:k==='dates'?d.date:k==='title_en'?d.title_en:k==='title_es'?d.title_es:'')).join(','))}
+  return rows.join('\n');
+}
+function parseCSV(x){const rows=[];let row=[],f='',iq=false;for(let i=0;i<x.length;i++){const c=x[i];if(iq){if(c==='"'){if(x[i+1]==='"'){f+='"';i++}else iq=false}else f+=c}else if(c==='"')iq=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&x[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
+function vPublish(){
+  const m=S.month,inM=S.outings.filter(o=>o.dates.some(d=>monthOf(d)===m));
+  const live=inM.filter(o=>o.status!=='draft'),drafts=inM.filter(o=>o.status==='draft');
+  const blk=live.map(o=>({o,is:issues(o)})).filter(x=>x.is.length);
+  const nb=blk.reduce((n,x)=>n+x.is.filter(i=>i.lvl==='bad').length,0),nes=live.filter(o=>issues(o).some(i=>i.msg.startsWith('Spanish'))).length;
+  const csv=csvFor(m);
+  return `<h2>Publish ${esc(mLabel(m).split(' ')[0])}</h2><p class="sub">The participant catalog app reads one file, catalog.csv, in English and Spanish. Publish sends it to your website, which updates within a few minutes. Drafts and rosters never leave this browser.</p>
+  <div class="stats"><div class="stat"><div class="big">${live.length}</div><span>going into the catalog</span></div><div class="stat"><div class="big">${drafts.length}</div><span>drafts held back</span></div><div class="stat"><div class="big ${nb?'bad':''}">${nb}</div><span>conflicts to fix</span></div><div class="stat"><div class="big ${nes?'warn':''}">${nes}</div><span>missing Spanish</span></div></div>
+  <div class="grid"><div class="panel"><h3>Before you publish</h3>${blk.length?blk.map(x=>`<div class="item" style="grid-template-columns:minmax(0,1fr)"><div><h4><a href="#edit-${esc(x.o.id)}">${esc(x.o.title_en)}</a></h4>${flags(x.is)}</div></div>`).join(''):'<p class="ok">Everything checks out.</p>'}
+   ${drafts.length?`<p class="meta" style="margin-top:14px">Held back as drafts: ${drafts.map(o=>`<a href="#edit-${esc(o.id)}" style="color:inherit">${esc(o.title_en||'Untitled')}</a>`).join(', ')}</p>`:''}</div>
+  <div class="stick"><div class="panel"><h3>catalog.csv for ${esc(mLabel(m))}</h3><p class="meta" style="margin:0">${csv.split('\n').length-1} rows, including holidays and closed days.</p>
+   <div class="btns"><button class="pri" id="pubSite"${tok()?'':' disabled'}>Publish ${esc(mLabel(m).split(' ')[0])} to website</button><button id="copyCsv">Copy catalog.csv</button></div>
+   ${tok()?`<p class="meta" style="margin:10px 0 0">Connected to GitHub. Last published: ${S.lastPub?esc(new Date(S.lastPub).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})):'not yet from this browser'}. <button class="link" id="forget">Disconnect</button></p>`:`<div class="box"><b>Connect once to publish.</b> Paste the GitHub key you made for the catalog (it only works on the riseshine-catalog repo). It stays in this browser.<label for="tk">GitHub key</label><input id="tk" type="password" autocomplete="off" placeholder="github_pat_…"><div class="btns" style="margin-top:10px"><button class="sm" id="saveTk">Save key</button></div></div>`}
+   <pre class="csv" id="csvOut">${esc(csv)}</pre></div>
+   <div class="panel"><h3>Load an existing catalog</h3><p class="meta" style="margin:0 0 8px">Paste a catalog.csv to bring its activities in. Matching ids are updated; staff and rosters you set here are kept.</p><textarea id="imp" aria-label="Paste catalog CSV" placeholder="id,type,dates,start,time,title_en,…"></textarea><div class="btns"><button id="doImp">Load</button><button id="reloadLive">Reload from website</button></div></div>
+   <div class="panel"><h3>Backup</h3><p class="meta" style="margin:0 0 8px">Your plan, staff and rosters live in this browser. Save a backup file now and then, or to move to another computer.</p><div class="btns" style="margin-top:0"><button id="bkSave">Download backup</button><label class="btn" style="margin:0;color:var(--ink);font-size:14px">Restore backup<input type="file" id="bkLoad" accept=".json,application/json" hidden></label></div></div></div></div>`;
+}
+
+/* ---------- GitHub publishing ---------- */
+const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
+const b64=str=>{const b=new TextEncoder().encode(str);let x='';for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(x)};
+async function gh(path,content,msg){
+  const url=`https://api.github.com/repos/${REPO}/contents/${path}`,H={Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'};
+  let sha;const g=await fetch(url+'?ref=main',{headers:H,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;else if(g.status===401||g.status===403)throw new Error('GitHub refused the key. It may have expired.');
+  const r=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:msg,content,branch:'main',...(sha?{sha}:{})})});
+  if(!r.ok)throw new Error(r.status===401||r.status===403||r.status===404?'GitHub refused the key. Check it has Contents read and write on riseshine-catalog.':'GitHub error '+r.status);
+}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82).split(',')[1])};img.onerror=()=>rej(new Error('That file isn\u2019t a photo this browser can read'));img.src=URL.createObjectURL(file)})}
+async function loadLive(replace){
+  try{const r=await fetch('../catalog.csv',{cache:'no-store'});if(!r.ok)return 0;const txt=await r.text();return importCSV(txt,replace)}catch(e){return 0}
+}
+function importCSV(txt,replace){
+  const rows=parseCSV(txt.replace(/^\ufeff/,'').trim()),h=rows.shift().map(x=>x.trim().toLowerCase());if(!h.includes('id')||!h.includes('dates'))throw 0;let n=0;
+  for(const r of rows){if(r.length<2||!r[0].trim())continue;const x=Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()]));const dates=x.dates.split(/[;,]/).map(s=>s.trim()).filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s));
+    if(x.type==='holiday'||x.type==='closed'){for(const d of dates)if(!dayOf(d))S.days.push({date:d,type:x.type,title_en:x.title_en,title_es:x.title_es||x.title_en});continue}
+    if(!TYPES[x.type])continue;const id=x.id.replace(/[^\w-]/g,'');let o2=byId(id);const tm=(x.time||'').split(/[–-]/);
+    const fields={type:x.type,dates,start:x.start||'10:00',tags:(x.tags||'').split(';').map(s=>s.trim()).filter(Boolean)};for(const k of COLS.slice(5))if(k!=='tags')fields[k]=x[k]||'';
+    const mm=(tm[1]||'').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])m$/i);let end;if(mm){let hh=+mm[1];if(mm[3].toLowerCase()==='p'&&hh<12)hh+=12;end=pad(hh)+':'+(mm[2]||'00')}else end=pad(Math.min(23,+fields.start.split(':')[0]+2))+':'+fields.start.split(':')[1];
+    if(o2){Object.assign(o2,fields);if(replace)o2.end=end}else S.outings.push({...P(id,x.type,dates,fields.start,end),...fields,end,status:'published'});n++}
+  return n;
+}
+
+/* ---------- router ---------- */
+function route(){return (location.hash||'#month').slice(1)}
+function render(keep){
+  const r=route(),v=document.getElementById('view');let tab=r;
+  if(r.startsWith('edit-')){tab='catalog';v.innerHTML=vEdit(r.slice(5))}
+  else if(r==='catalog')v.innerHTML=vCatalog();
+  else if(r==='signups')v.innerHTML=vSignups();
+  else if(r==='staffing')v.innerHTML=vStaffing();
+  else if(r==='publish')v.innerHTML=vPublish();
+  else{tab='month';v.innerHTML=vMonth()}
+  const nb=badCount(),nr=S.requests.filter(x=>x.status==='new').length;
+  document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('on',a.dataset.r===tab);if(a.dataset.r==='catalog')a.innerHTML='Catalog'+(nb?`<span class="n" title="Activities with conflicts">${nb}</span>`:'');if(a.dataset.r==='signups')a.innerHTML='Sign-ups'+(nr?`<span class="n" style="background:var(--acc);color:var(--on-acc)">${nr}</span>`:'')});
+  document.getElementById('undo').disabled=!undo.length;
+  if(!keep)window.scrollTo(0,0);
+}
+const cur=()=>{const r=route();return r.startsWith('edit-')?byId(r.slice(5)):null};
+const slug=t=>(t||'outing').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'outing';
+const uniq=b=>{let id=b,n=2;while(byId(id))id=b+'-'+n++;return id};
+const everyWd=(m,wd)=>{const out=[],d=pd(m+'-01');while(monthOf(ymd(d))===m){const s=ymd(d);if(d.getDay()===wd&&dayOf(s)?.type!=='closed')out.push(s);d.setDate(d.getDate()+1)}return out};
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,[data-go]');if(!el)return;const ds=el.dataset,o=cur();
+  if(ds.day){S.sel=ds.day;if(monthOf(ds.day)!==S.month)S.month=monthOf(ds.day);save();render(1)}
+  else if(ds.mon!=null){S.month=ds.mon==='0'?TODAY.slice(0,7):addM(S.month,+ds.mon);S.sel=S.month===TODAY.slice(0,7)?TODAY:S.month+'-01';save();render(1)}
+  else if(ds.new){let id;mut(()=>{id=uniq('new-outing');S.outings.push({...P(id,'outing',[ds.new],'10:00','14:00'),status:'draft',title_en:''})});location.hash='edit-'+id}
+  else if(ds.go&&el.tagName==='TR'){if(!e.target.closest('a'))location.hash='edit-'+ds.go}
+  else if(ds.delday)mut(()=>{S.days=S.days.filter(d=>d.date!==ds.delday)})
+  else if(el.id==='hdAdd'){const en=document.getElementById('hd-en').value.trim();if(!en){toast('Add a name first');return}mut(()=>S.days.push({date:S.sel,type:document.getElementById('hd-closed').checked?'closed':'holiday',title_en:en,title_es:document.getElementById('hd-es').value.trim()||en}))}
+  else if(el.id==='copyNext'){const nm=addM(S.month,1);let n=0;mut(()=>{for(const g of S.outings.filter(x=>x.type==='group'&&x.dates.some(d=>monthOf(d)===S.month))){const ds2=everyWd(nm,wdOf(g.dates[0])),base=g.id.replace(/-\d{6}$/,'')+'-'+nm.replace('-','');if(byId(base))continue;S.outings.push({...JSON.parse(JSON.stringify(g)),id:base,dates:ds2,status:'draft',prep:[],wait:[]});n++}});toast(n?`${n} group${n>1?'s':''} copied to ${mLabel(nm)} as drafts`:'Already copied')}
+  else if(ds.ct){ct=ds.ct;render(1)}
+  else if(ds.pl){pl=ds.pl;document.querySelectorAll('[data-pl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pl===pl));if(o)document.getElementById('pv').innerHTML=preview(o)}
+  else if(o&&ds.rmdate)mut(()=>{o.dates=o.dates.filter(d=>d!==ds.rmdate)})
+  else if(o&&el.id==='addDate'){const v=document.getElementById('nd').value;if(!v)return;if(o.dates.includes(v)){toast('Already on that date');return}mut(()=>{o.dates.push(v);o.dates.sort()});if(dayOf(v)?.type==='closed')toast('Heads up: that is a closed day')}
+  else if(o&&el.id==='fillWd'){const m=monthOf(o.dates[0]);mut(()=>{o.dates=[...new Set([...o.dates.filter(d=>monthOf(d)!==m),...everyWd(m,wdOf(o.dates[0]))])].sort()});toast('Filled every '+WDL[wdOf(o.dates[0])]+', skipping closed days')}
+  else if(o&&ds.tag)mut(()=>{o.tags=o.tags.includes(ds.tag)?o.tags.filter(t=>t!==ds.tag):[...o.tags,ds.tag]})
+  else if(o&&ds.rmprep!=null)mut(()=>o.prep.splice(+ds.rmprep,1))
+  else if(o&&ds.addprep)mut(()=>o.prep.push({t:ds.addprep,done:false}))
+  else if(o&&el.id==='dup'){let id;mut(()=>{id=uniq(o.id+'-copy');S.outings.push({...JSON.parse(JSON.stringify(o)),id,status:'draft',title_en:o.title_en+' (copy)'})});location.hash='edit-'+id}
+  else if(o&&el.id==='del'){if(el.dataset.sure){mut(()=>{S.outings=S.outings.filter(x=>x!==o)});location.hash='catalog';toast('Deleted. Undo brings it back.')}else{el.dataset.sure=1;el.textContent='Tap again to delete'}}
+  else if(ds.rq){const r=S.requests.find(x=>x.id===ds.id);let wl=[];mut(()=>{
+    if(ds.rq==='confirm'){let p=S.people.find(x=>x.name===r.name);if(!p){p={id:'p'+(S.people.length+1)+'-'+Date.now().toString(36),name:r.name,fund:r.fund};S.people.push(p)}
+      for(const a of r.acts){const x=byId(a.id);if(!x)continue;if(x.roster.includes(p.id))continue;if(x.roster.length>=x.cap){(x.wait=x.wait||[]).push(r.name);wl.push(x.title_en)}else x.roster.push(p.id)}
+      r.status=wl.length===r.acts.length?'waitlist':'confirmed'}
+    else r.status=ds.rq});toast(ds.rq==='confirm'?(wl.length?`Added. Waitlisted for ${wl.join(', ')} (full)`:`${r.name} added to rosters`):`Marked ${ds.rq}`)}
+  else if(el.id==='copyCsv'){const t=document.getElementById('csvOut').textContent;navigator.clipboard.writeText(t).then(()=>toast('catalog.csv copied'),()=>{const rg=document.createRange();rg.selectNodeContents(document.getElementById('csvOut'));const s=getSelection();s.removeAllRanges();s.addRange(rg);toast('Selected. Press Ctrl+C or ⌘C to copy')})}
+  else if(el.id==='markPub')mut(()=>S.outings.forEach(x=>{if(x.status==='ready'&&x.dates.some(d=>monthOf(d)===S.month))x.status='published'}))
+  else if(el.id==='doImp'){const txt=document.getElementById('imp').value.trim();if(!txt)return;try{let n;mut(()=>{n=importCSV(txt)});toast(`Loaded ${n} activities`)}catch(err){toast('That doesn\u2019t look like a catalog.csv')}}
+  else if(el.id==='undo'){if(!undo.length)return;S=JSON.parse(undo.pop());save();render(1);toast('Undone')}
+  else if(el.id==='reloadLive'){undo.push(snap());loadLive(true).then(n=>{save();render(1);toast(n?`Loaded ${n} activities from the website`:'Couldn\u2019t read the website catalog')})}
+  else if(el.id==='saveTk'){const v=document.getElementById('tk').value.trim();if(!/^(github_pat_|ghp_)/.test(v)){toast('That doesn\u2019t look like a GitHub key');return}try{localStorage.setItem(TKEY,v)}catch(e){}render(1);toast('Key saved in this browser')}
+  else if(el.id==='forget'){try{localStorage.removeItem(TKEY)}catch(e){}render(1)}
+  else if(el.id==='pubSite'){const m=S.month,bad=S.outings.filter(o=>o.status!=='draft'&&o.dates.some(d=>monthOf(d)===m)&&issues(o).some(i=>i.lvl==='bad'));if(bad.length&&!el.dataset.sure){el.dataset.sure=1;el.textContent=`${bad.length} with conflicts. Publish anyway?`;return}
+    el.disabled=true;el.textContent='Publishing…';gh('catalog.csv',b64(csvFor(m)),'Publish '+mLabel(m)+' catalog').then(()=>{mut(()=>{S.lastPub=new Date().toISOString();S.outings.forEach(x=>{if(x.status==='ready'&&x.dates.some(d=>monthOf(d)===m))x.status='published'})});toast('Published. The website updates in 1 to 5 minutes.')},e=>{toast(e.message);render(1)})}
+  else if(el.id==='bkSave'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='outings-plan-'+TODAY+'.json';a.click()}
+  else if(el.id==='addStaff'){const n=document.getElementById('ns-name').value.trim();if(!n){toast('Add a name');return}const days=[...document.querySelectorAll('[data-nsd]:checked')].map(x=>+x.dataset.nsd);mut(()=>S.staff.push({id:'s'+Date.now().toString(36),name:n,role:document.getElementById('ns-role').value.trim()||'DSP',days,max:+document.getElementById('ns-max').value||20}))}
+  else if(ds.rmstaff){if(el.dataset.sure){mut(()=>{S.staff=S.staff.filter(x=>x.id!==ds.rmstaff);S.outings.forEach(o=>o.staff=o.staff.filter(x=>x!==ds.rmstaff))})}else{el.dataset.sure=1;el.textContent='Tap again'}}
+  else if(el.id==='addVeh'){const n=document.getElementById('nv-name').value.trim();if(!n){toast('Add a name');return}mut(()=>S.vehicles.push({id:'v'+Date.now().toString(36),name:n,seats:+document.getElementById('nv-seats').value||4}))}
+  else if(ds.rmveh)mut(()=>{S.vehicles=S.vehicles.filter(x=>x.id!==ds.rmveh);S.outings.forEach(o=>{if(o.vehicle===ds.rmveh)o.vehicle=''})})
+  else if(el.id==='addPerson'){const n=document.getElementById('np-name').value.trim();if(!n){toast('Add a name');return}mut(()=>S.people.push({id:'p'+Date.now().toString(36),name:n,fund:''}))}
+  else if(ds.rmperson){if(el.dataset.sure){mut(()=>{S.people=S.people.filter(x=>x.id!==ds.rmperson);S.outings.forEach(o=>o.roster=o.roster.filter(x=>x!==ds.rmperson))})}else{el.dataset.sure=1;el.textContent='Tap again'}}
+});
+let pre=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('[data-f],[data-prept]'))pre=snap()});
+document.addEventListener('input',e=>{
+  const t=e.target,o=cur();
+  if(t.id==='cq'){cq=t.value;const p=t.selectionStart;render(1);const n=document.getElementById('cq');n.focus();n.setSelectionRange(p,p);return}
+  if(!o)return;
+  if(t.dataset.f){const k=t.dataset.f;o[k]=['cap','ratio','costpp'].includes(k)?Math.max(0,+t.value||0):t.value;if(k==='cap'&&!o[k])o[k]=1}
+  else if(t.dataset.prept!=null)o.prep[+t.dataset.prept].t=t.value;
+  else return;
+  save();document.getElementById('chk').innerHTML=flags(issues(o));document.getElementById('pv').innerHTML=preview(o);
+});
+document.addEventListener('change',e=>{
+  const t=e.target,o=cur();
+  if(t.id==='bkLoad'&&t.files[0]){t.files[0].text().then(x=>{const d=JSON.parse(x);if(!d.outings)throw 0;undo.push(snap());S=d;save();render(1);toast('Backup restored')}).catch(()=>toast('That isn\u2019t a planner backup'));return}
+  if(!o)return;
+  if(t.id==='imgUp'&&t.files[0]){if(!tok()){toast('Connect GitHub on the Publish tab first');return}toast('Uploading photo…');const path='images/'+o.id+'-'+Date.now().toString(36)+'.jpg';shrink(t.files[0]).then(c=>gh(path,c,'Add photo for '+(o.title_en||o.id))).then(()=>{mut(()=>{o.image=path});toast('Photo uploaded. It shows on the website after you publish.')},err=>toast(err.message));return}
+  if(t.dataset.f||t.dataset.prept!=null){if(pre&&pre!==snap()){undo.push(pre);pre=snap()}save();if(t.tagName==='SELECT'||['title_en','start','end','cap'].includes(t.dataset.f))render(1)}
+  else if(t.dataset.staff)mut(()=>{o.staff=t.checked?[...o.staff,t.dataset.staff]:o.staff.filter(x=>x!==t.dataset.staff)})
+  else if(t.dataset.ros)mut(()=>{o.roster=t.checked?[...o.roster,t.dataset.ros]:o.roster.filter(x=>x!==t.dataset.ros)})
+  else if(t.dataset.prep!=null)mut(()=>{o.prep[+t.dataset.prep].done=t.checked})
+});
+window.addEventListener('hashchange',()=>render());
+render();
+if(FRESH)loadLive(true).then(n=>{if(n){const f=S.outings.flatMap(o=>o.dates).sort()[0];if(f){S.month=monthOf(f);S.sel=f}save();render(1);toast(`Loaded ${n} activities from your website catalog`)}});
+}
+</script>
+</body></html>

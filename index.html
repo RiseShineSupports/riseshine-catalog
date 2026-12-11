@@ -227,7 +227,7 @@ butter-candles,class,2026-12-15,12:30,12:30–1:30pm,Holiday No-Cook: Butter Can
 const SHEET_URL='';
 const PHONE='720-378-8442', CONTACT='Ally', TO='ajoel@riseshinesupports.com', ENDPOINT='https://formsubmit.co/ajax/'+TO;
 const T={
-en:{tabCatalog:'Catalog',tabEvents:'Calendar',tabMy:'My stuff',group:'Weekday group',outing:'Outing',class:'Free library class',classNote:'Free and open to everyone, all abilities. No cooking experience needed. Spots are limited, so please sign up ahead.',special:'Special event',all:'All',groups:'Weekday groups',outings:'Outings',specials:'Special events',
+en:{tabCatalog:'Catalog',monthQ:'Choose a month',tabEvents:'Calendar',tabMy:'My stuff',group:'Weekday group',outing:'Outing',class:'Free library class',classNote:'Free and open to everyone, all abilities. No cooking experience needed. Spots are limited, so please sign up ahead.',special:'Special event',all:'All',groups:'Weekday groups',outings:'Outings',specials:'Special events',
 catTitle:m=>`${m} activities`,catSub:'These are our supported community outings: small groups out in the community, with support to navigate our social environment. Pick a type below, or tap an activity to learn more and sign up.',noTag:k=>`No ${k} activities this month. Check back next month, or call us to ask.`,typeQ:'What are you into?',search:'Search activities',searchPh:'Search: art, market, bingo…',none:q=>`Nothing matches “${q}”. Try another word.`,
 every:d=>`Every ${d}`,when:'When',time:'Time',where:'Where',cost:'Cost',bring:'What to bring',dates:'Dates',funding:'Ask us about funding',ride:'Rides to and from home are included. Times include travel. Small groups of 3–4.',groupNote:'Each day is its own group. Sign up for one or both.',
 register:'Sign up',remindAll:'Remind me before each group',remindOne:'Remind me',reminderOn:'✓ Reminder on',back:'← Back to catalog',
@@ -242,14 +242,14 @@ ack:`I understand Rise & Shine will contact me to confirm my spot.`,send:'Send s
 eReq:'Please fill in the required fields marked *.',eAct:'Please choose at least one activity.',eFund:'Please choose a funding option.',eAck:'Please check the box at the bottom.',eOpt:'Please choose show only or dinner + show.',eContact:'Please add a phone number or email.',
 addCal:'Add to my calendar',gcal:'Google Calendar',calHint:'Save the dates to your phone or computer calendar so you can find them later.',openFull:'Open the catalog in its own page',thanks:'Thank you! Your sign-up was sent.',thanksSub:`${CONTACT} will contact you soon to confirm your spot. Questions? Call ${PHONE}.`,
 failT:'We couldn’t send that automatically.',failSub:`Tap a button below to send it from your phone instead, or call ${CONTACT} at ${PHONE}.`,byEmail:'Send by email',byText:'Send by text',
-calTitle:'Calendar',calSub:'Every activity and holiday this month. Tap Remind me to get a heads-up the day before.',
+calTitle:'Calendar',calSub:'Every activity and holiday in the month you pick. Tap Remind me to get a heads-up the day before.',
 notifOn:'Reminders are on',notifOff:'Get reminders on this phone',notifOnSub:'We’ll remind you the day before each activity you pick.',notifOffSub:'Reminders for activities you pick, plus a note when next month’s catalog is ready.',turnOn:'Turn on reminders',test:'Send a test reminder',
 myTitle:'My stuff',mySub:'Your sign-ups and reminders, saved on this phone.',signups:'Sign-ups',reminders:'Reminders',noSign:'No sign-ups yet.',noRem:'No reminders yet.',browse:'Browse the catalog',pending:'Waiting for confirmation',notSent:'Not sent yet',remove:'Remove',
 welcomeT:'Welcome to Rise & Shine',welcomeB:'Browse this month’s activities and turn on reminders so you never miss a group.',setT:'Reminder set',setB:(t,d)=>`We’ll remind you the day before ${t} on ${d}.`,notifT:'Reminders are on',notifB:'You’ll get a heads-up the day before your activities.',
 testT:t=>`Tomorrow: ${t}`,testB:(tm,p)=>`${tm}${p?' · '+p:''}. Tap for details.`,sentT:'Sign-up sent',sentB:`${CONTACT} will contact you to confirm your spot.`,
 installB:'<b>Get the free app.</b> On your phone, open this page and choose Add to Home Screen (in the Safari share menu or the Chrome menu). No app store needed.',install:'Install',installHow:/iPhone|iPad|iPod/.test(navigator.userAgent)?'Tap the Share button (square with an arrow), then Add to Home Screen.':'Open your browser menu (⋮), then Add to Home Screen or Install app.',
 notifs:'Notifications',close:'Close',questions:`Questions? Call or text ${CONTACT} at ${PHONE}.`,other:'Other'},
-es:{tabCatalog:'Catálogo',tabEvents:'Calendario',tabMy:'Lo mío',group:'Grupo entre semana',outing:'Salida',class:'Clase gratis en la biblioteca',classNote:'Gratis y abierta a todos, de todas las capacidades. No se necesita experiencia en la cocina. Los lugares son limitados, así que inscríbase con anticipación.',special:'Evento especial',all:'Todo',groups:'Grupos entre semana',outings:'Salidas',specials:'Eventos especiales',
+es:{tabCatalog:'Catálogo',monthQ:'Elija un mes',tabEvents:'Calendario',tabMy:'Lo mío',group:'Grupo entre semana',outing:'Salida',class:'Clase gratis en la biblioteca',classNote:'Gratis y abierta a todos, de todas las capacidades. No se necesita experiencia en la cocina. Los lugares son limitados, así que inscríbase con anticipación.',special:'Evento especial',all:'Todo',groups:'Grupos entre semana',outings:'Salidas',specials:'Eventos especiales',
 catTitle:m=>`Actividades de ${m}`,catSub:'Estas son nuestras salidas comunitarias con apoyo: grupos pequeños en la comunidad, con apoyo para desenvolverse en nuestro entorno social. Elija un tipo abajo, o toque una actividad para ver más e inscribirse.',noTag:k=>`No hay actividades de ${k} este mes. Vuelva el próximo mes, o llámenos para preguntar.`,typeQ:'¿Qué le interesa?',search:'Buscar actividades',searchPh:'Buscar: arte, mercado, lotería…',none:q=>`No hay resultados para “${q}”. Pruebe otra palabra.`,
 every:d=>`Cada ${d}`,when:'Cuándo',time:'Hora',where:'Dónde',cost:'Costo',bring:'Qué traer',dates:'Fechas',funding:'Pregúntenos sobre el financiamiento',ride:'El transporte de ida y vuelta a casa está incluido. Los horarios incluyen el viaje. Grupos de 3 a 4.',groupNote:'Cada día es un grupo distinto. Inscríbase en uno o en los dos.',
 register:'Inscribirme',remindAll:'Recordarme antes de cada grupo',remindOne:'Recordarme',reminderOn:'✓ Recordatorio activo',back:'← Volver al catálogo',
@@ -264,7 +264,7 @@ ack:'Entiendo que Rise & Shine se comunicará conmigo para confirmar mi lugar.',
 eReq:'Complete los campos obligatorios marcados con *.',eAct:'Elija al menos una actividad.',eFund:'Elija una opción de financiamiento.',eAck:'Marque la casilla al final.',eOpt:'Elija solo función o cena + función.',eContact:'Agregue un teléfono o correo.',
 addCal:'Agregar a mi calendario',gcal:'Google Calendar',calHint:'Guarde las fechas en el calendario de su teléfono o computadora para encontrarlas después.',openFull:'Abrir el catálogo en su propia página',thanks:'¡Gracias! Su inscripción fue enviada.',thanksSub:`${CONTACT} se comunicará con usted pronto para confirmar su lugar. ¿Preguntas? Llame al ${PHONE}.`,
 failT:'No pudimos enviarlo automáticamente.',failSub:`Toque un botón para enviarlo desde su teléfono, o llame a ${CONTACT} al ${PHONE}.`,byEmail:'Enviar por correo',byText:'Enviar por mensaje',
-calTitle:'Calendario',calSub:'Todas las actividades y días festivos del mes. Toque Recordarme para recibir un aviso el día antes.',
+calTitle:'Calendario',calSub:'Todas las actividades y días festivos del mes que elija. Toque Recordarme para recibir un aviso el día antes.',
 notifOn:'Los recordatorios están activos',notifOff:'Reciba recordatorios en este teléfono',notifOnSub:'Le recordaremos el día antes de cada actividad que elija.',notifOffSub:'Recordatorios de las actividades que elija, y un aviso cuando salga el catálogo del próximo mes.',turnOn:'Activar recordatorios',test:'Enviar un recordatorio de prueba',
 myTitle:'Lo mío',mySub:'Sus inscripciones y recordatorios, guardados en este teléfono.',signups:'Inscripciones',reminders:'Recordatorios',noSign:'Todavía no hay inscripciones.',noRem:'Todavía no hay recordatorios.',browse:'Ver el catálogo',pending:'Esperando confirmación',notSent:'Sin enviar',remove:'Quitar',
 welcomeT:'Bienvenidos a Rise & Shine',welcomeB:'Vea las actividades del mes y active los recordatorios para no perderse ningún grupo.',setT:'Recordatorio listo',setB:(t,d)=>`Le recordaremos el día antes de ${t}, el ${d}.`,notifT:'Recordatorios activos',notifB:'Recibirá un aviso el día antes de sus actividades.',
@@ -329,16 +329,27 @@ function card(i){
   return `<button class="card" data-go="${i.id}">${art(i)}<div class="body"><span class="kind">${esc(kind(i))}</span><h3>${esc(loc(i,'title'))}</h3>
   <div class="meta"><b>${esc(schedule(i))}</b><br>${esc(costShort(i))}</div>${i.tags.length?`<div class="tagrow">${i.tags.map(k=>`<span class="tag">${esc(tagName(k))}</span>`).join('')}</div>`:''}${isReg(i.id)?`<span class="tag yes">${t('pending')}</span>`:''}</div></button>`;
 }
-const monthName=()=>{const d=ITEMS[0]?.dates[0];return d?dt(d).toLocaleDateString(L(),{month:'long'}):''};
+const ym=d=>d.slice(0,7);
+const nowYM=(()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')})();
+const todayStr=(()=>{const n=new Date();return nowYM+'-'+String(n.getDate()).padStart(2,'0')})();
+const MONTHS=()=>{const all=[...new Set(ITEMS.flatMap(i=>i.dates.map(ym)))].sort(),up=all.filter(m=>m>=nowYM);return up.length?up:all.slice(-1)};
+const curMonth=()=>{const ms=MONTHS();if(!ms.includes(S.month))S.month=ms[0]||nowYM;return S.month};
+const inMonth=(i,m)=>i.dates.some(d=>ym(d)===m);
+const onlyMonth=(i,m)=>({...i,dates:i.dates.filter(d=>ym(d)===m)});
+const mLong=m=>dt(m+'-01').toLocaleDateString(L(),{month:'long'});
+const mFull=m=>{const x=dt(m+'-01').toLocaleDateString(L(),{month:'long',year:'numeric'});return x.charAt(0).toUpperCase()+x.slice(1)};
+function monthBar(){const ms=MONTHS(),c=curMonth();if(ms.length<2)return '';const yr=new Set(ms.map(m=>m.slice(0,4))).size>1;
+  return `<div class="chips" role="group" aria-label="${esc(t('monthQ'))}" style="margin-bottom:16px">${ms.map(m=>`<button class="chip" data-month="${m}" aria-pressed="${m===c}">${esc(yr?mFull(m):(x=>x.charAt(0).toUpperCase()+x.slice(1))(mLong(m)))}</button>`).join('')}</div>`}
+const monthName=()=>mLong(curMonth());
 function viewCatalog(){
   const used=[...new Set(ITEMS.flatMap(i=>i.tags))],tags=['all',...Object.keys(TAGS).filter(k=>used.includes(k)||k==='Mentorship'||k==='Skill-Building'),...used.filter(k=>!TAGS[k])];
   if(!tags.includes(S.tag))S.tag='all';
   const q=S.q.trim().toLowerCase();
-  const list=ITEMS.filter(i=>(S.tag==='all'||i.tags.includes(S.tag))&&(!q||[i.title_en,i.title_es,i.desc_en,i.desc_es,i.place,...i.tags,...i.tags.map(k=>(TAGS[k]||[]).join(' '))].join(' ').toLowerCase().includes(q)))
+  const cm=curMonth(),list=ITEMS.filter(i=>inMonth(i,cm)).map(i=>onlyMonth(i,cm)).filter(i=>(S.tag==='all'||i.tags.includes(S.tag))&&(!q||[i.title_en,i.title_es,i.desc_en,i.desc_es,i.place,...i.tags,...i.tags.map(k=>(TAGS[k]||[]).join(' '))].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>{const ka=(a.type==='group'?'0':'1')+a.dates[0],kb=(b.type==='group'?'0':'1')+b.dates[0];return ka<kb?-1:ka>kb?1:0});
   const m=monthName();
   return `${window.top!==window?`<div class="install"><img src="icon-192.png" alt="" width="40" height="40" style="border-radius:9px"><p>${t('installB')}</p><a class="btn ghost" href="${esc(location.href.split('#')[0])}#catalog" target="_blank" rel="noopener">${t('install')}</a></div>`:`<div class="install"><img src="icon-192.png" alt="" width="40" height="40" style="border-radius:9px"><p>${t('installB')}</p><button class="btn ghost" id="installBtn">${t('install')}</button></div>`}
-  <h1>${esc(t('catTitle',m.charAt(0).toUpperCase()+m.slice(1)))}</h1><p class="sub">${t('catSub')}</p>
+  <h1>${esc(t('catTitle',m.charAt(0).toUpperCase()+m.slice(1)))}</h1><p class="sub">${t('catSub')}</p>${monthBar()}
   <div class="search"><input id="q" type="search" placeholder="${esc(t('searchPh'))}" value="${esc(S.q)}" aria-label="${esc(t('search'))}"></div>
   <p class="qlabel" style="margin:4px 0 8px">${t('typeQ')}</p><div class="chips" role="group" aria-label="${esc(t('typeQ'))}">${tags.map(k=>`<button class="chip" data-tag="${esc(k)}" aria-pressed="${S.tag===k}">${esc(k==='all'?t('all'):tagName(k))}</button>`).join('')}</div>
   <div class="grid">${list.length?list.map(card).join(''):`<div class="empty">${esc(q?t('none',S.q):t('noTag',tagName(S.tag)))}</div>`}</div>
@@ -367,7 +378,8 @@ function viewItem(id){
 
 function viewRegister(pre){
   const opt=(name,val,label,checked,sub)=>`<label class="opt"><input type="${name==='acts'?'checkbox':'radio'}" name="${name}" value="${esc(val)}"${checked?' checked':''}><span>${label}${sub?`<small>${sub}</small>`:''}</span></label>`;
-  const acts=ITEMS.map(i=>{const o=loc(i,'options').split('|').filter(Boolean);
+  const up=ITEMS.map(i=>({...i,dates:i.dates.filter(d=>d>=todayStr)})).filter(i=>i.dates.length).sort((a,b)=>a.dates[0]<b.dates[0]?-1:1);
+  const acts=(up.length?up:ITEMS).map(i=>{const o=loc(i,'options').split('|').filter(Boolean);
     return opt('acts',i.id,esc(loc(i,'title')),i.id===pre,esc(i.type==='group'?`${t('every',weekday(i.dates[0]))}, ${i.time} (${i.dates.map(fmtShort).join(', ')})`:`${fmtDay(i.dates[0])}, ${i.time}`))+
     (o.length?`<div class="subopts pills" data-for="${i.id}">${o.map((x,n)=>opt('opt-'+i.id,n,esc(x))).join('')}</div>`:'')}).join('');
   return `<a class="back" href="${pre?'#item-'+pre:'#catalog'}">${t('back')}</a>
@@ -413,8 +425,9 @@ function viewDone(ok,mail,sms,txt,ids){
 
 function viewEvents(){
   const rows=[];
-  ITEMS.forEach(i=>i.dates.forEach(d=>rows.push({d,i})));
-  DAYS.forEach(h=>h.dates.forEach(d=>rows.push({d,h})));
+  const cm=curMonth();
+  ITEMS.forEach(i=>i.dates.forEach(d=>{if(ym(d)===cm)rows.push({d,i})}));
+  DAYS.forEach(h=>h.dates.forEach(d=>{if(ym(d)===cm)rows.push({d,h})}));
   rows.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.h?-1:1));
   let month='',out='';
   for(const r of rows){
@@ -426,7 +439,7 @@ function viewEvents(){
     out+=`<div class="ev">${day}<div><h3><a href="#item-${i.id}">${esc(loc(i,'title'))}</a></h3><p>${esc(i.time)} · ${esc(kind(i))}${isReg(i.id)?` · <b style="color:var(--ok)">${t('pending')}</b>`:''}</p></div>
     <button class="bell" data-remind="${i.id}" data-date="${r.d}" aria-pressed="${on}">${on?t('reminderOn'):t('remindOne')}</button></div>`;
   }
-  return `<h1>${t('calTitle')}</h1><p class="sub">${t('calSub')}</p>
+  return `<h1>${t('calTitle')}</h1><p class="sub">${t('calSub')}</p>${monthBar()}
   <div class="optin"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1F4A2C"/><path d="M16 21a8 8 0 1 1 16 0c0 8 3 10 3 10H13s3-2 3-10Z" fill="#F5EBDD"/><circle cx="24" cy="35" r="3" fill="#E3A21A"/></svg>
   <div><b>${S.notify?t('notifOn'):t('notifOff')}</b><div class="hint">${S.notify?t('notifOnSub'):t('notifOffSub')}</div></div>
   ${S.notify?`<button class="btn ghost" id="testNote">${t('test')}</button>`:`<button class="btn" id="optIn">${t('turnOn')}</button>`}</div>${out}`;
@@ -481,12 +494,13 @@ async function optIn(){
 }
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-go],[data-tag],[data-remind],[data-remindall],[data-unrem],[data-lang],[data-ics],#optIn,#testNote,#bellBtn,#closeDrawer,#installBtn');
+  const el=e.target.closest('[data-go],[data-tag],[data-remind],[data-remindall],[data-unrem],[data-lang],[data-ics],[data-month],#optIn,#testNote,#bellBtn,#closeDrawer,#installBtn');
   if(!el){if(!e.target.closest('#drawer'))drawer(false);return}
   const ds=el.dataset;
   if(ds.go)location.hash='item-'+ds.go;
   else if(ds.tag){S.tag=ds.tag;save();if((location.hash||'#catalog').startsWith('#catalog'))render(1);else location.hash='catalog'}
   else if(ds.lang){S.lang=ds.lang;save();render(1)}
+  else if(ds.month){S.month=ds.month;save();render(1)}
   else if(ds.remind){const i=byId[ds.remind],on=!S.reminders[remKey(i.id,ds.date)];setRem(i.id,ds.date,on);save();render(1);if(on)notify(t('setT'),t('setB',loc(i,'title'),fmtDay(ds.date)))}
   else if(ds.remindall){const i=byId[ds.remindall],on=!i.dates.every(d=>S.reminders[remKey(i.id,d)]);i.dates.forEach(d=>setRem(i.id,d,on));save();render(1);if(on)notify(t('setT'),t('setB',loc(i,'title'),i.dates.map(fmtShort).join(', ')))}
   else if(ds.unrem){delete S.reminders[ds.unrem];save();render(1)}

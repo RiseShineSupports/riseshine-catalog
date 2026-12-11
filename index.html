@@ -155,8 +155,23 @@ nav.bottom a[aria-current=page]{color:var(--greenink)}
 .subopts{margin-left:12px}
 }
 @media(prefers-reduced-motion:reduce){.card,.toast{transition:none;animation:none}}
+
+/* Embedded on the Wix site: the site already shows the logo, so drop the green bar and keep a light toolbar */
+.embed header.top{background:transparent;color:var(--ink);margin-top:0;padding-top:10px;border-bottom:1px solid var(--line)}
+.embed .logo{display:none}
+.embed .bar{justify-content:flex-end}
+.embed nav.tabs{margin-right:auto}
+.embed nav.tabs a,.embed .iconbtn{color:var(--ink)}
+.embed nav.tabs a[aria-current=page]{background:var(--green);color:#fff}
+.embed nav.tabs a:hover,.embed .iconbtn:hover{background:var(--tint)}
+.embed nav.tabs a[aria-current=page]:hover{background:var(--green)}
+.embed .lang{border-color:var(--line)}
+.embed .lang button{color:var(--ink)}
+.embed .lang button[aria-pressed=true]{color:#1B1F1C}
+@media(max-width:760px){.embed nav.tabs{display:flex;gap:2px}.embed nav.tabs a{padding:8px 10px;font-size:15px}.embed nav.bottom{display:none}.embed main{padding-bottom:40px}.embed .bar{gap:6px}.embed #bellBtn{display:none}}
 </style>
 
+<script>if(window.top!==window)document.documentElement.classList.add('embed')</script>
 <header class="top pad">
   <div class="wrap bar">
     <a class="logo" href="#catalog" aria-label="Rise & Shine Community Supports">

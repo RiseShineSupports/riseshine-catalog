@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guiding Principles · Rise &amp; Shine Community Supports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<style>
+/* Website look (riseshinesupports.com): white ground, Jost capitals, sharp 1px outlined rectangles, selected = filled black */
+:root{--ink:#1a1a1a;--muted:#555b5e;--line:#1a1a1a;--hair:#e4e4e0;--tint:#f6f6f4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Jost,'Helvetica Neue',Arial,sans-serif}
+html[lang="en"] .es,html[lang="es"] .en{display:none}
+.lang{display:flex;justify-content:flex-end;padding:12px clamp(14px,3vw,40px) 0}
+.lang button{font:400 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:34px;padding:4px 12px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);cursor:pointer}
+.lang button+button{border-left:0}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.wrap{width:100%;padding:12px clamp(14px,3vw,40px) 28px;display:grid;grid-template-columns:minmax(260px,0.8fr) minmax(0,1.6fr);grid-auto-rows:auto;column-gap:clamp(20px,3vw,48px);row-gap:10px;align-items:stretch}
+.pbtn{all:unset;box-sizing:border-box;grid-column:1;display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px 18px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);min-height:64px;transition:background .2s,color .2s}
+.pbtn:hover{background:var(--tint)}
+.pbtn[aria-expanded="true"]{background:var(--ink);color:#fff}
+.pbtn:focus-visible,.dnav button:focus-visible,.lang button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.num{font:400 13px Jost,sans-serif;letter-spacing:.06em;opacity:.7;min-width:22px}
+.ptitle{flex:1;font:400 15px Jost,sans-serif;letter-spacing:.07em;text-transform:uppercase;line-height:1.3}
+.chev{flex:none;transition:transform .2s}
+.pbtn[aria-expanded="true"] .chev{transform:translateX(3px)}
+.pdetail{grid-column:2;grid-row:1 / span 5;background:var(--tint);border:1px solid var(--hair);border-left:2px solid var(--ink);border-radius:0;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;animation:fade .3s ease-out}
+.pdetail[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dicon{color:var(--ink);width:84px;height:84px;border-radius:0;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}
+.dnum{margin:18px 0 4px;font:400 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pdetail h2{margin:0 0 14px;font:400 clamp(24px,3vw,34px) Jost,sans-serif;color:var(--ink);line-height:1.15;text-transform:uppercase;letter-spacing:.05em}
+.dtext{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.65;max-width:760px}
+.dnav{margin-top:auto;padding-top:22px;display:flex;gap:10px;justify-content:space-between}
+.dnav button{font:400 13px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:8px 18px;border-radius:0;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.dnav button:hover{background:var(--tint)}
+.dnav .next{background:var(--ink);color:#fff}
+.dnav .next:hover{background:var(--ink);opacity:.88}
+@media (max-width:760px){
+ .wrap{grid-template-columns:1fr}
+ .pbtn,.pdetail{grid-column:1;grid-row:auto!important}
+ .pdetail{margin:-4px 0 6px}
+ .dicon{width:64px;height:64px}.dicon svg{width:40px;height:40px}
+ .pbtn[aria-expanded="true"] .chev{transform:rotate(90deg)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" aria-pressed="false">Español</button></div>
+<div class="wrap">
+<button type="button" class="pbtn" id="b-community" aria-expanded="true" aria-controls="d-community" style="grid-row:1">
+<span class="num">01</span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"/><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/></svg><span class="ptitle"><span class="en">Community Integration</span><span class="es">Integración comunitaria</span></span>
+<svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+<section class="pdetail" id="d-community" role="region" aria-labelledby="b-community">
+<div class="dicon"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"/><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/></svg></div>
+<p class="dnum"><span class="en">Principle</span><span class="es">Principio</span> 01 / 05</p>
+<h2><span class="en">Community Integration</span><span class="es">Integración comunitaria</span></h2>
+<p class="dtext"><span class="en">Community integration means sharing the same spaces and experiences as everyone else, not a parallel version of them. We go where everyone else goes: local parks, restaurants, festivals, shops, and community spaces, using everyday vehicles, everyday settings, and everyday experiences.</span><span class="es">Integración comunitaria significa compartir los mismos espacios y experiencias que todas las demás personas, no una versión paralela. Vamos a donde va todo el mundo: parques locales, restaurantes, festivales, tiendas y espacios comunitarios, en vehículos comunes, entornos comunes y experiencias cotidianas.</span></p>
+<div class="dnav"><button type="button" class="prev" data-to="4"><span class="en">← Previous</span><span class="es">← Anterior</span></button><button type="button" class="next" data-to="1"><span class="en">Next →</span><span class="es">Siguiente →</span></button></div>
+</section>
+<button type="button" class="pbtn" id="b-relationships" aria-expanded="false" aria-controls="d-relationships" style="grid-row:2">
+<span class="num">02</span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/><path d="M8.5 11.5h7"/></svg><span class="ptitle"><span class="en">Building Meaningful Relationships</span><span class="es">Construir relaciones significativas</span></span>
+<svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+<section class="pdetail" id="d-relationships" role="region" aria-labelledby="b-relationships" hidden>
+<div class="dicon"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/><path d="M8.5 11.5h7"/></svg></div>
+<p class="dnum"><span class="en">Principle</span><span class="es">Principio</span> 02 / 05</p>
+<h2><span class="en">Building Meaningful Relationships</span><span class="es">Construir relaciones significativas</span></h2>
+<p class="dtext"><span class="en">Relationships take trust to build, and trust is built through reliability, positive experiences, and emotional safety. That safety starts with the group itself and we think carefully about who’s grouped together so each person is set up to meaningfully connect, not just attend.</span><span class="es">Las relaciones requieren confianza, y la confianza se construye con constancia, experiencias positivas y seguridad emocional. Esa seguridad empieza con el propio grupo, y pensamos con cuidado en quiénes forman cada grupo para que cada persona pueda conectar de verdad, no solo asistir.</span></p>
+<div class="dnav"><button type="button" class="prev" data-to="0"><span class="en">← Previous</span><span class="es">← Anterior</span></button><button type="button" class="next" data-to="2"><span class="en">Next →</span><span class="es">Siguiente →</span></button></div>
+</section>
+<button type="button" class="pbtn" id="b-person" aria-expanded="false" aria-controls="d-person" style="grid-row:3">
+<span class="num">03</span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6"/><circle cx="12" cy="12" r="10.5" stroke-dasharray="2.5 2.5"/></svg><span class="ptitle"><span class="en">Person Centered</span><span class="es">Centrado en la persona</span></span>
+<svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+<section class="pdetail" id="d-person" role="region" aria-labelledby="b-person" hidden>
+<div class="dicon"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6"/><circle cx="12" cy="12" r="10.5" stroke-dasharray="2.5 2.5"/></svg></div>
+<p class="dnum"><span class="en">Principle</span><span class="es">Principio</span> 03 / 05</p>
+<h2><span class="en">Person Centered</span><span class="es">Centrado en la persona</span></h2>
+<p class="dtext"><span class="en">Every participant has a different history, different strengths, and different support needs. Our intake process is how we learn about each person we support before we work with them, so we know how to meet their individuality.</span><span class="es">Cada participante tiene una historia distinta, fortalezas distintas y necesidades de apoyo distintas. Nuestro proceso de admisión es la forma en que conocemos a cada persona antes de trabajar con ella, para saber cómo responder a su individualidad.</span></p>
+<div class="dnav"><button type="button" class="prev" data-to="1"><span class="en">← Previous</span><span class="es">← Anterior</span></button><button type="button" class="next" data-to="3"><span class="en">Next →</span><span class="es">Siguiente →</span></button></div>
+</section>
+<button type="button" class="pbtn" id="b-risk" aria-expanded="false" aria-controls="d-risk" style="grid-row:4">
+<span class="num">04</span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 4 6.5 2.5-3.5L21 20z"/><path d="M9.5 9V3.5l4 1.5-4 1.5"/></svg><span class="ptitle"><span class="en">Dignity of Risk</span><span class="es">Dignidad del riesgo</span></span>
+<svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+<section class="pdetail" id="d-risk" role="region" aria-labelledby="b-risk" hidden>
+<div class="dicon"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 4 6.5 2.5-3.5L21 20z"/><path d="M9.5 9V3.5l4 1.5-4 1.5"/></svg></div>
+<p class="dnum"><span class="en">Principle</span><span class="es">Principio</span> 04 / 05</p>
+<h2><span class="en">Dignity of Risk</span><span class="es">Dignidad del riesgo</span></h2>
+<p class="dtext"><span class="en">Every person deserves the chance to try new things, take on new challenges, and experience life fully, and that the right support makes all the difference. We support people in stepping outside of their comfort zones, and taking risks safely so they can grow, gain confidence, and live life to its fullest.</span><span class="es">Toda persona merece la oportunidad de probar cosas nuevas, asumir nuevos retos y vivir la vida plenamente, y el apoyo adecuado hace toda la diferencia. Apoyamos a las personas para salir de su zona de confort y tomar riesgos de forma segura, para que puedan crecer, ganar confianza y vivir la vida al máximo.</span></p>
+<div class="dnav"><button type="button" class="prev" data-to="2"><span class="en">← Previous</span><span class="es">← Anterior</span></button><button type="button" class="next" data-to="4"><span class="en">Next →</span><span class="es">Siguiente →</span></button></div>
+</section>
+<button type="button" class="pbtn" id="b-safety" aria-expanded="false" aria-controls="d-safety" style="grid-row:5">
+<span class="num">05</span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.8-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="ptitle"><span class="en">Safety Without Restriction</span><span class="es">Seguridad sin restricciones</span></span>
+<svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+<section class="pdetail" id="d-safety" role="region" aria-labelledby="b-safety" hidden>
+<div class="dicon"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.8-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+<p class="dnum"><span class="en">Principle</span><span class="es">Principio</span> 05 / 05</p>
+<h2><span class="en">Safety Without Restriction</span><span class="es">Seguridad sin restricciones</span></h2>
+<p class="dtext"><span class="en">We take safety seriously <em>and</em> we don’t let it become a reason to say no. Our job is to find a way to make things work, not to avoid risk at the expense of experience. We plan carefully, communicate openly with families, and show up prepared so participants can experience more out of life.</span><span class="es">Tomamos la seguridad en serio <em>y</em> no dejamos que se convierta en una razón para decir que no. Nuestro trabajo es encontrar la manera de que las cosas funcionen, no evitar riesgos a costa de la experiencia. Planificamos con cuidado, nos comunicamos abiertamente con las familias y llegamos preparados para que los participantes vivan más la vida.</span></p>
+<div class="dnav"><button type="button" class="prev" data-to="3"><span class="en">← Previous</span><span class="es">← Anterior</span></button><button type="button" class="next" data-to="0"><span class="en">Next →</span><span class="es">Siguiente →</span></button></div>
+</section>
+</div>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.pbtn'));
+  function open(i,focus){
+    btns.forEach(function(b,j){var on=j===i; b.setAttribute('aria-expanded',on); document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});
+    if(focus) btns[i].focus();
+    if(window.matchMedia('(max-width:760px)').matches){ btns[i].scrollIntoView({block:'nearest',behavior:'smooth'}); }
+  }
+  btns.forEach(function(b,i){
+    b.addEventListener('click',function(){open(i);});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0; if(d){e.preventDefault(); open((i+d+btns.length)%btns.length,true);}});
+  });
+  [].forEach.call(document.querySelectorAll('.dnav button'),function(n){ n.addEventListener('click',function(){ open(+n.getAttribute('data-to'),true); }); });
+  var lang='en'; try{ if(localStorage.getItem('rscsLang')==='es') lang='es'; }catch(e){}
+  function setLang(l){ lang=l; document.documentElement.lang=l;
+    [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l);}); }
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.addEventListener('click',function(){ var l=b.getAttribute('data-lang'); try{localStorage.setItem('rscsLang',l);}catch(e){} setLang(l); }); });
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

@@ -47,6 +47,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .done h2{font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
 .done p{font-size:19px;line-height:1.6;margin:0 0 12px}
 .err{color:#a1262b}
+.btn.ghost{background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
 .hp{position:absolute;left:-5000px}
 </style>
 </head>
@@ -87,6 +88,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn" id="send" type="submit"><span class="en">Send message</span><span class="es">Enviar mensaje</span></button>
   <p class="status" id="status" role="status" aria-live="polite"></p>
+  <a class="btn ghost" id="mailBtn" hidden href="#"><span class="en">Send by email instead</span><span class="es">Enviar por correo</span></a>
 </form>
 <div class="done" id="done" hidden tabindex="-1">
   <h2><span class="en">Thank you!</span><span class="es">¡Gracias!</span></h2>
@@ -109,8 +111,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 (function(){
   var TO='ajoel@riseshinesupports.com', ENDPOINT='https://formsubmit.co/ajax/'+TO;
   var lang='en'; try{ if(localStorage.getItem('rscsLang')==='es') lang='es'; }catch(e){}
-  var T={en:{need:'Please add your name, a message, and an email or phone so we can reach you.',bademail:'Please check your email address.',sending:'Sending…',fail:'Sorry, it did not send. Please call or text 720-378-8442, or email ajoel@riseshinesupports.com.'},
-         es:{need:'Agregue su nombre, un mensaje y un correo o teléfono para poder contactarle.',bademail:'Revise su correo electrónico.',sending:'Enviando…',fail:'Lo sentimos, no se envió. Llame o envíe un texto al 720-378-8442, o escriba a ajoel@riseshinesupports.com.'}};
+  var T={en:{need:'Please add your name, a message, and an email or phone so we can reach you.',bademail:'Please check your email address.',sending:'Sending…',fail:'Sorry, the form did not send. Tap "Send by email instead" to send the same message from your email, or call or text 720-378-8442.'},
+         es:{need:'Agregue su nombre, un mensaje y un correo o teléfono para poder contactarle.',bademail:'Revise su correo electrónico.',sending:'Enviando…',fail:'Lo sentimos, el formulario no se envió. Toque "Enviar por correo" para mandar el mismo mensaje desde su correo, o llame o envíe un texto al 720-378-8442.'}};
   function $(id){return document.getElementById(id)}
   function setLang(l){ lang=l; document.documentElement.lang=l;
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
@@ -129,12 +131,14 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     var data={_subject:'Website message from '+name,_template:'table',_captcha:'false',
       'Name':name,'Email':email||'(none)','Phone':phone||'(none)','I am':$('who').value,'Best way to reach':reach,'Language':lang==='es'?'Spanish':'English','Message':msg};
     if(email) data._replyto=email;
-    $('send').disabled=true; st.textContent=T[lang].sending;
+    $('send').disabled=true; $('mailBtn').hidden=true; st.textContent=T[lang].sending;
     var ctl=new AbortController(), tm=setTimeout(function(){ctl.abort()},12000);
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl.signal})
-      .then(function(r){clearTimeout(tm); return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok||j.success==='false'||j.success===false) throw new Error('x'); });})
+      .then(function(r){clearTimeout(tm); return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok||j.success==='false'||j.success===false) throw new Error(j.message||'x'); });})
       .then(function(){ $('f').hidden=true; $('f').reset(); st.textContent=''; $('done').hidden=false; $('done').focus(); })
-      .catch(function(){ st.textContent=T[lang].fail; st.className='status err'; })
+      .catch(function(){ st.textContent=T[lang].fail; st.className='status err';
+        var body='Name: '+name+'\nEmail: '+(email||'-')+'\nPhone: '+(phone||'-')+'\nI am: '+$('who').value+'\nBest way to reach: '+reach+'\n\n'+msg;
+        var mb=$('mailBtn'); mb.href='mailto:'+TO+'?subject='+encodeURIComponent('Website message from '+name)+'&body='+encodeURIComponent(body); mb.target='_top'; mb.hidden=false; })
       .then(function(){ $('send').disabled=false; });
   });
   $('again').addEventListener('click',function(){ $('done').hidden=true; $('f').hidden=false; $('name').focus(); });

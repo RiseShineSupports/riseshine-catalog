@@ -329,7 +329,8 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
   window.addEventListener('resize',fit); window.addEventListener('load',fit);
   document.addEventListener('click',function(e){ if(e.target.closest('.lang button,[role=tab]')) setTimeout(fit,30); });
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
-  fit();
+  fit(); setTimeout(fit,400); setTimeout(fit,1500);
+  if(window.ResizeObserver){ var m=document.querySelector('.wrap > main'); if(m) new ResizeObserver(function(){ if(!sum.parentNode.open) fit(); }).observe(m); }
 })();
 </script>
 </body>

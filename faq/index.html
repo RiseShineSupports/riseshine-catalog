@@ -18,11 +18,16 @@ html[lang="en"] .es,html[lang="es"] .en{display:none}
 .lang button+button{border-left:0}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 h1{font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(30px,5vw,44px);margin:18px 0 10px}
-.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 28px}
-@media(max-width:600px){.rate{grid-template-columns:1fr}}
-.rate>div{border:1px solid var(--ink);padding:14px 18px}
-.rate b{display:block;font-weight:400;font-size:30px;letter-spacing:.02em}
-.rate>div>span{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 30px}
+@media(max-width:700px){.rate{grid-template-columns:1fr}}
+.plan{border:1px solid var(--ink);padding:22px 24px}
+.plan h2{font-weight:400;font-size:20px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.price{margin:0 0 14px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.price b{font-weight:400;font-size:34px;letter-spacing:.02em;color:var(--ink);text-transform:none}
+.tag{border:1px solid var(--ink);color:var(--ink);padding:4px 10px;font-size:13px}
+.plan ul{margin:0;padding:0 0 0 18px}
+.plan li{font-size:18px;line-height:1.55;margin:0 0 8px}
+.soon{background:var(--tint)}
 .list{display:grid;gap:10px}
 .qa{border:1px solid var(--ink)}
 .qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 20px;min-height:58px}
@@ -49,9 +54,26 @@ h1{font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:clamp
 <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button></div>
 <h1><span class="en">Rates &amp; FAQ</span><span class="es">Tarifas y preguntas frecuentes</span></h1>
 <div class="rate">
-  <div><b>$30</b><span class="en">per hour, per participant</span><span class="es">por hora, por participante</span></div>
-  <div><b>$120</b><span class="en">typical 4-hour outing</span><span class="es">salida típica de 4 horas</span></div>
-  <div><b><span class="en">Free</span><span class="es">Gratis</span></b><span class="en">ride from and back home</span><span class="es">transporte de ida y vuelta a casa</span></div>
+  <section class="plan">
+    <h2><span class="en">Private pay</span><span class="es">Pago privado</span></h2>
+    <p class="price"><b>$30</b> <span class="en">per hour, per participant</span><span class="es">por hora, por participante</span></p>
+    <ul>
+      <li><span class="en">Most outings run 4 hours: about $120 per session</span><span class="es">La mayoría de las salidas duran 4 horas: unos $120 por sesión</span></li>
+      <li><span class="en">Pickup from home and drop-off back home included</span><span class="es">Incluye recogerle en casa y llevarle de regreso</span></li>
+      <li><span class="en">Small extra costs (entry fees, supplies) are kept low and shared in advance</span><span class="es">Los pequeños costos adicionales (entradas, materiales) se mantienen bajos y se avisan con anticipación</span></li>
+      <li><span class="en">Billed monthly. We accept check or Venmo</span><span class="es">Facturación mensual. Aceptamos cheque o Venmo</span></li>
+      <li><span class="en">Boulder County families may qualify for FSSP or ASD grant funding</span><span class="es">Las familias del condado de Boulder pueden calificar para fondos FSSP o ASD</span></li>
+    </ul>
+  </section>
+  <section class="plan soon">
+    <h2><span class="en">Medicaid waivers</span><span class="es">Exenciones de Medicaid</span></h2>
+    <p class="price"><b>SLS &amp; DD</b> <span class="tag"><span class="en">Coming soon</span><span class="es">Próximamente</span></span></p>
+    <ul>
+      <li><span class="en">For people on Colorado HCBS waivers (Supported Living Services or Developmental Disabilities)</span><span class="es">Para personas con exenciones HCBS de Colorado (Servicios de Vida con Apoyo o Discapacidades del Desarrollo)</span></li>
+      <li><span class="en">Use waiver funding for our services, if you choose</span><span class="es">Use los fondos de su exención para nuestros servicios, si así lo desea</span></li>
+      <li><span class="en">We'll let all current participants know as soon as it's available</span><span class="es">Avisaremos a todos los participantes actuales en cuanto esté disponible</span></li>
+    </ul>
+  </section>
 </div>
 <div class="list">
 <details class="qa" open><summary><span class="q"><span class="en">How much does it cost?</span><span class="es">¿Cuánto cuesta?</span></span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p><span class="en">$30 per hour, per participant. Most outings run 4 hours, so a typical session is $120 per participant. Some outings may include small additional costs for entry fees, supplies, or activity expenses. These are kept as low as possible and families are notified in advance when they apply. Billing is monthly and we accept check or Venmo.</span><span class="es">$30 por hora, por participante. La mayoría de las salidas duran 4 horas, así que una sesión típica cuesta $120 por participante. Algunas salidas pueden tener pequeños costos adicionales por entradas, materiales o gastos de la actividad. Los mantenemos lo más bajos posible y avisamos a las familias con anticipación. Facturamos mensualmente y aceptamos cheque o Venmo.</span></p><p><span class="en"><em>See below for details on Medicaid waiver options.</em></span><span class="es"><em>Vea abajo los detalles sobre las opciones de exención de Medicaid.</em></span></p></div></details>

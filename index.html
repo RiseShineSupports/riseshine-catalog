@@ -229,6 +229,18 @@ nav.bottom a{font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing
 
 /* always the white website look, even when the phone is in dark mode */
 :root,:root[data-theme]{color-scheme:light!important}
+
+/* phone: every tab label fits on one line inside its box */
+@media(max-width:760px){
+ .embed .bar{flex-wrap:wrap;row-gap:8px}
+ .embed nav.tabs{display:flex!important;gap:4px;flex:1 1 100%;margin-right:0}
+ .embed nav.tabs a{flex:1 1 auto}
+ .embed nav.tabs a{justify-content:center;text-align:center;white-space:nowrap;min-width:0;padding:10px 6px!important;font-size:12px!important;letter-spacing:.03em!important}
+ .embed .lang{margin-left:auto}
+ nav.bottom a{white-space:nowrap;font-size:12px;letter-spacing:.02em}
+ .btn,.chip,button{overflow-wrap:normal}
+}
+@media(max-width:340px){.embed nav.tabs a{font-size:11px!important;letter-spacing:0!important}nav.bottom a{font-size:11px;letter-spacing:0}}
 </style>
 
 <script>if(window.top!==window)document.documentElement.classList.add('embed')</script>

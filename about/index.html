@@ -193,6 +193,10 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
 .nav button{font-size:14px!important;min-height:46px}
 @media (max-width:600px){.name{font-size:24px!important}.role{font-size:14px!important}.dhead h2{font-size:26px!important}.dbody p{font-size:18px!important}.dbody p:first-of-type{font-size:19px!important}.facts li{font-size:13px!important}}
 @media (max-width:600px){.team{grid-template-columns:1fr}}
+
+/* photo bottom lines up with the Medicaid funding button (desktop, side by side) */
+.photo.fit{align-self:start;position:relative;overflow:hidden}
+.photo.fit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -307,6 +311,25 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
     b.addEventListener('click',function(){ var l=b.getAttribute('data-lang'); try{localStorage.setItem('rscsLang',l);}catch(err){} setLang(l); });
   });
   setLang(lang);
+})();
+</script>
+<script>
+(function(){
+  var fig=document.querySelector('.wrap > .photo'), sum=document.querySelector('details.fund > summary');
+  if(!fig||!sum) return;
+  function fit(){
+    fig.classList.remove('fit'); fig.style.height='';
+    var main=document.querySelector('.wrap > main'); if(!main) return;
+    var side=fig.getBoundingClientRect().left >= main.getBoundingClientRect().right - 1;
+    if(!side) return;
+    fig.classList.add('fit');
+    var h=sum.getBoundingClientRect().bottom - fig.getBoundingClientRect().top;
+    if(h>120) fig.style.height=Math.round(h)+'px';
+  }
+  window.addEventListener('resize',fit); window.addEventListener('load',fit);
+  document.addEventListener('click',function(e){ if(e.target.closest('.lang button,[role=tab]')) setTimeout(fit,30); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 })();
 </script>
 </body>

@@ -1,12 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Rise & Shine App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#1F4A2C">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Syne:wght@700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: warm, calm, plain-language app for the IDD and autism community and their families
    IDEA the Rise & Shine logo's sunrise over mountains: forest green bands, a gold sun for what matters, sky blue for calm surfaces
@@ -169,13 +169,63 @@ nav.bottom a[aria-current=page]{color:var(--greenink)}
 .embed .lang button{color:var(--ink)}
 .embed .lang button[aria-pressed=true]{color:#1B1F1C}
 @media(max-width:760px){.embed nav.tabs{display:flex;gap:2px}.embed nav.tabs a{padding:8px 10px;font-size:15px}.embed nav.bottom{display:none}.embed main{padding-bottom:40px}.embed .bar{gap:6px}.embed #bellBtn{display:none}}
+
+/* Website look (matches riseshinesupports.com): white ground, Jost capitals, sharp outlined rectangles */
+:root{--ink:light-dark(#1a1a1a,#f2f2f0);--bg:light-dark(#ffffff,#121212);--card:light-dark(#ffffff,#181818);--line:light-dark(#1a1a1a,#d8d8d4);--hair:light-dark(#e4e4e0,#2c2c2a);--tint:light-dark(#f6f6f4,#1e1e1e)}
+h1,h2,.month,.day b,legend,.logo span{font-family:Jost,'Atkinson Hyperlegible',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.15}
+h2{font-size:22px}
+.day b{font-size:30px;color:var(--ink)!important;letter-spacing:0}
+.month{color:var(--ink);border-bottom:1px solid var(--line);font-size:17px}
+header.top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--hair)}
+.logo{color:var(--ink)}.logo img{height:64px}.logo span{display:none}
+nav.tabs{gap:10px}
+nav.tabs a,.iconbtn{color:var(--ink);border:1px solid var(--line);border-radius:0;font:400 15px Jost,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:9px 20px}
+.iconbtn{border-color:transparent;padding:9px 11px}
+nav.tabs a[aria-current=page],nav.tabs a[aria-current=page]:hover{background:var(--ink);color:var(--bg)}
+nav.tabs a:hover,.iconbtn:hover{background:var(--tint)}
+.lang{border:1px solid var(--line);border-radius:0}
+.lang button{color:var(--ink);font:400 14px Jost,sans-serif;letter-spacing:.05em}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dot{border-radius:0}
+.btn,.chip,.bell,.link,.tag,.search input,.field input,.field select,.field textarea,.opt,.card,.panel,.install,.optin,.note-box,.empty,.mine,.fact,details.waiver,.toast,.dates b,.detail .art,.mine .art{border-radius:0!important}
+.btn,.chip,.bell{font:400 15px Jost,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.btn{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn:hover,.chip:hover,.bell:hover{background:var(--tint);filter:none}
+.btn.gold,a.btn[href^="#register"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.gold:hover,a.btn[href^="#register"]:hover{background:var(--ink);opacity:.88}
+.btn.ghost{border-color:var(--line)}
+.chip{border:1px solid var(--line);background:var(--bg)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bell{border:1px solid var(--line)}
+.bell[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{border:1px solid var(--hair)}.card:hover{transform:none;border-color:var(--line)}
+.kind{color:var(--soft);font:500 13px Jost,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.meta b{color:var(--ink)}
+.tag{background:none;border:1px solid var(--hair);font-weight:400}
+.install{background:var(--bg);border:1px solid var(--line)}
+.optin{background:var(--tint)}
+.optin svg circle:first-child{fill:var(--ink)}
+.note-box{background:var(--tint);border-left:2px solid var(--ink)}
+.fact{background:var(--tint)}
+.opt{border:1px solid var(--hair)}.opt:has(input:checked){border-color:var(--line);background:var(--tint)}
+.opt input{accent-color:var(--ink)}
+.back{color:var(--ink);font:400 14px Jost,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ink)}
+.embed header.top{border-bottom:1px solid var(--hair)}
+.embed nav.tabs a[aria-current=page],.embed nav.tabs a[aria-current=page]:hover{background:var(--ink);color:var(--bg)}
+.embed .lang button[aria-pressed=true]{color:var(--bg)}
+nav.bottom a[aria-current=page]{color:var(--ink)}
+nav.bottom a{font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-weight:400}
+.done svg circle{fill:var(--ink)}
+@media(max-width:760px){.embed nav.tabs a{padding:7px 10px;font-size:13px}.logo img{height:48px}}
 </style>
 
 <script>if(window.top!==window)document.documentElement.classList.add('embed')</script>
 <header class="top pad">
   <div class="wrap bar">
     <a class="logo" href="#catalog" aria-label="Rise & Shine Community Supports">
-      <img src="logo-light.png" alt="Rise & Shine Community Supports logo">
+      <img src="logo-ink.png" alt="Rise & Shine Community Supports logo">
       <span>Rise &amp; Shine<small>Community Supports</small></span>
     </a>
     <nav class="tabs" aria-label="Main">
